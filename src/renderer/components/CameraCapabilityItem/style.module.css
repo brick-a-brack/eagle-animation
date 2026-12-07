@@ -2,6 +2,7 @@
   align-items: center;
   background-color: var(--color-theme-medium);
   border-radius: 44px;
+  box-sizing: border-box;
   display: flex;
   gap: var(--space-small);
   height: 42px;
