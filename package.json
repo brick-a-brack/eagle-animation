@@ -83,7 +83,7 @@
     "react-select": "^5.10.2",
     "react-tooltip": "^6.0.13",
     "rimraf": "^6.1.4",
-    "sharp": "^0.35.5",
+    "sharp": "^0.35.6",
     "source-map-support": "^0.5.21",
     "uuid": "^14.0.3",
     "web-gphoto2": "^0.4.1"
