@@ -9,7 +9,7 @@
   background: transparent;
   border: none;
   border-left: 3px solid transparent;
-  border-radius: 0 var(--border-radius-small) var(--border-radius-small) 0;
+  border-radius: var(--border-radius-small);
   box-sizing: border-box;
   color: var(--color-white);
   cursor: pointer;
