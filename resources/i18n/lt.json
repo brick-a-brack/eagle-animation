@@ -141,8 +141,6 @@
   "Other": "Kita",
   "Play / Pause": "Leisti / Pauzė",
   "Take picture": "Padaryti nuotrauką",
-  "Take {{count}} picture": "Padaryti {{count}} nuotrauką",
-  "Take {{count}} picture_plural": "Padaryti {{count}} nuotraukas",
   "Enable / Disable loop": "Įjungti / Išjungti kartojimą",
   "Enable / Disable short play": "Įjungti / Išjungti trumpą paleidimą",
   "Delete frame": "Ištrinti kadrą",

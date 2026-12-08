@@ -141,8 +141,6 @@
   "Other": "Other",
   "Play / Pause": "Play / Pause",
   "Take picture": "Take picture",
-  "Take {{count}} picture": "Take {{count}} picture",
-  "Take {{count}} picture_plural": "Take {{count}} picture",
   "Enable / Disable loop": "Enable / Disable loop",
   "Enable / Disable short play": "Enable / Disable short play",
   "Delete frame": "Delete frame",

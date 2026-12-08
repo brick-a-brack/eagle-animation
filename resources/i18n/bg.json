@@ -142,8 +142,6 @@
   "Other": "Други",
   "Play / Pause": "Пускане / Пауза",
   "Take picture": "Заснемане на снимка",
-  "Take {{count}} picture": "Заснемане на {{count}} снимка",
-  "Take {{count}} picture_plural": "Заснемане на {{count}} снимки",
   "Enable / Disable loop": "Активиране / Деактивиране на цикъл",
   "Enable / Disable short play": "Активиране / Деактивиране на бързо възпроизвеждане",
   "Delete frame": "Изтриване на кадър",

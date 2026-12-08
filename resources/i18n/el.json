@@ -142,8 +142,6 @@
   "Other": "Άλλο",
   "Play / Pause": "Αναπαραγωγή / Παύση",
   "Take picture": "Λήψη φωτογραφίας",
-  "Take {{count}} picture": "Λήψη {{count}} φωτογραφίας",
-  "Take {{count}} picture_plural": "Λήψη {{count}} φωτογραφιών",
   "Enable / Disable loop": "Ενεργοποίηση / Απενεργοποίηση της επανάληψης",
   "Enable / Disable short play": "Ενεργοποίηση / Απενεργοποίηση της γρήγορης αναπαραγωγής",
   "Delete frame": "Διαγραφή καρέ",

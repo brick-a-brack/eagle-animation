@@ -142,8 +142,6 @@
   "Other": "Andere",
   "Play / Pause": "Abspielen / Pause",
   "Take picture": "Foto machen",
-  "Take {{count}} picture": "{{count}} Foto machen",
-  "Take {{count}} picture_plural": "{{count}} Fotos machen",
   "Enable / Disable loop": "Schleife aktivieren / deaktivieren",
   "Enable / Disable short play": "Schnelle Wiedergabe aktivieren / deaktivieren",
   "Delete frame": "Bild löschen",

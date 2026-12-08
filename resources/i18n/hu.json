@@ -142,8 +142,6 @@
   "Other": "Egyéb",
   "Play / Pause": "Lejátszás / Szünet",
   "Take picture": "Fénykép készítése",
-  "Take {{count}} picture": "{{count}} fénykép készítése",
-  "Take {{count}} picture_plural": "{{count}} fénykép készítése",
   "Enable / Disable loop": "Hurok bekapcsolása / kikapcsolása",
   "Enable / Disable short play": "Gyors lejátszás bekapcsolása / kikapcsolása",
   "Delete frame": "Képkocka törlése",
