@@ -142,8 +142,6 @@
   "Other": "Muu",
   "Play / Pause": "Toista / Tauko",
   "Take picture": "Ota kuva",
-  "Take {{count}} picture": "Ota {{count}} kuva",
-  "Take {{count}} picture_plural": "Ota {{count}} kuvaa",
   "Enable / Disable loop": "Aktivoi / Poista silmukka käytöstä",
   "Enable / Disable short play": "Aktivoi / Poista pikatoisto käytöstä",
   "Delete frame": "Poista ruutu",

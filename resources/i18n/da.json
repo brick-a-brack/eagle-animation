@@ -142,8 +142,6 @@
   "Other": "Andet",
   "Play / Pause": "Afspil / Pause",
   "Take picture": "Tag et billede",
-  "Take {{count}} picture": "Tag {{count}} billede",
-  "Take {{count}} picture_plural": "Tag {{count}} billeder",
   "Enable / Disable loop": "Aktiver / Deaktiver loop",
   "Enable / Disable short play": "Aktiver / Deaktiver hurtig afspilning",
   "Delete frame": "Slet billede",

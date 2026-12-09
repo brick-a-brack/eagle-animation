@@ -142,8 +142,6 @@
   "Other": "Altro",
   "Play / Pause": "Riproduci / Pausa",
   "Take picture": "Scatta una foto",
-  "Take {{count}} picture": "Scatta {{count}} foto",
-  "Take {{count}} picture_plural": "Scatta {{count}} foto",
   "Enable / Disable loop": "Attiva / Disattiva loop",
   "Enable / Disable short play": "Attiva / Disattiva riproduzione breve",
   "Delete frame": "Elimina fotogramma",

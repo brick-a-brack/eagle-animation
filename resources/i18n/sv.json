@@ -142,8 +142,6 @@
   "Other": "Övrigt",
   "Play / Pause": "Spela / Pausa",
   "Take picture": "Ta bild",
-  "Take {{count}} picture": "Ta {{count}} bild",
-  "Take {{count}} picture_plural": "Ta {{count}} bilder",
   "Enable / Disable loop": "Aktivera / Inaktivera loop",
   "Enable / Disable short play": "Aktivera / Inaktivera snabb uppspelning",
   "Delete frame": "Radera bildruta",
