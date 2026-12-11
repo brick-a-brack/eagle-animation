@@ -142,8 +142,6 @@
   "Other": "Alia",
   "Play / Pause": "Ludi / Paŭzi",
   "Take picture": "Preni foton",
-  "Take {{count}} picture": "Preni {{count}} foton",
-  "Take {{count}} picture_plural": "Preni {{count}} fotojn",
   "Enable / Disable loop": "Aktivigi / Malaktivigi la ciklon",
   "Enable / Disable short play": "Aktivigi / Malaktivigi la rapidan ludon",
   "Delete frame": "Forigi kadron",
@@ -489,5 +487,7 @@
   "Expose the cameras so they can be used from other devices ({{hostname}}:{{port}}, using {{token}})": "Disponebligas la kameraojn por ke ili estu uzeblaj de aliaj aparatoj ({{hostname}}:{{port}}, uzante {{token}})",
   "Auto": "Aŭto",
   "Automatic rotation": "Aŭtomata turno",
-  "Rotation": "Turno"
+  "Rotation": "Turno",
+  "Workshops": "Laborkunvenoj",
+  "Saving...": "Konservado..."
 }

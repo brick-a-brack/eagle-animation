@@ -140,8 +140,6 @@
   "Other": "Autre",
   "Play / Pause": "Lecture / Pause",
   "Take picture": "Prendre une photo",
-  "Take {{count}} picture": "Prendre {{count}} photo",
-  "Take {{count}} picture_plural": "Prendre {{count}} photos",
   "Enable / Disable loop": "Activer / Désactiver la boucle",
   "Enable / Disable short play": "Activer / Désactiver la lecture rapide",
   "Delete frame": "Supprimer la photo",
@@ -498,5 +496,7 @@
   "Expose the cameras so they can be used from other devices ({{hostname}}:{{port}}, using {{token}})": "Expose les caméras pour qu'elles soient utilisables depuis d'autres appareils ({{hostname}}:{{port}}, avec {{token}})",
   "Auto": "Auto",
   "Automatic rotation": "Rotation automatique",
-  "Rotation": "Rotation"
+  "Rotation": "Rotation",
+  "Workshops": "Ateliers",
+  "Saving...": "Enregistrement..."
 }

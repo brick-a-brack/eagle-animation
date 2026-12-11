@@ -26,6 +26,7 @@ module.exports = {
     },
     nsSeparator: false,
     keySeparator: false,
+    compatibilityJSON: 'v4',
     interpolation: {
       prefix: '{{',
       suffix: '}}',

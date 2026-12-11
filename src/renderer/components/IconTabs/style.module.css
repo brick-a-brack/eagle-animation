@@ -3,53 +3,55 @@
   justify-content: center;
 
   --size: 45px;
+  --gap: 1px;
+  --frame: 3px;
   --icon-size: 22px;
 }
 
+/* Frame drawn via background + padding/gap: borders snap at fractional DPI and drift from the slider */
 .tabContainer {
-  border-bottom-right-radius: 3px;
+  background: var(--color-primary);
+  border-bottom-left-radius: 6px;
+  border-bottom-right-radius: 6px;
   display: flex;
+  gap: var(--gap);
+  padding: 0 var(--frame) var(--frame);
   position: relative;
 }
 
 .tab {
   align-items: center;
   background: var(--color-theme-medium);
-  border-bottom: 3px solid var(--color-primary);
-  border-left: 1px solid var(--color-primary);
   display: flex;
+  flex: 0 0 var(--size);
   height: var(--size);
   justify-content: center;
   overflow: hidden;
-  width: var(--size);
 }
 
 .tab svg {
   color: var(--color-white);
   height: var(--icon-size);
+  position: relative;
   width: var(--icon-size);
   z-index: 1;
 }
 
 .tabFirst {
-  border-bottom-left-radius: 6px;
-  border-left: 3px solid var(--color-primary);
+  border-bottom-left-radius: 3px;
 }
 
 .tabLast {
-  border-bottom-right-radius: 6px;
-  border-right: 3px solid var(--color-primary);
+  border-bottom-right-radius: 3px;
 }
 
 .backgroundTab {
   background: var(--color-primary);
   height: var(--size);
-  left: 0;
+  left: calc(var(--frame) + var(--index) * (var(--size) + var(--gap)));
   position: absolute;
   top: 0;
-  transform: translateX(0%);
-  transform: translateX(calc(var(--index) * (var(--size) + 1px) + 3px));
-  transition: transform 0.25s ease-in-out;
+  transition: left 0.25s ease-in-out;
   width: var(--size);
   z-index: 0;
 }

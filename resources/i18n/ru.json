@@ -142,9 +142,6 @@
   "Other": "Другое",
   "Play / Pause": "Воспроизведение / Пауза",
   "Take picture": "Сделать фотографию",
-  "Take {{count}} picture_0": "Сделать {{count}} фотографий",
-  "Take {{count}} picture_1": "Сделать {{count}} фотографию",
-  "Take {{count}} picture_2": "Сделать {{count}} фотографии",
   "Enable / Disable loop": "Включить / Отключить цикл",
   "Enable / Disable short play": "Включить / Отключить быстрое воспроизведение",
   "Delete frame": "Удалить кадр",
@@ -225,7 +222,7 @@
   "Build: {{id}}": "Сборка: {{id}}",
   "Create new project": "Создать новый проект",
   "Take {{count}} picture_one": "Сделать {{count}} фотографию",
-  "Take {{count}} picture_few": "Сделать {{count}} фотографий",
+  "Take {{count}} picture_few": "Сделать {{count}} фотографии",
   "Take {{count}} picture_many": "Сделать {{count}} фотографий",
   "Take {{count}} picture_other": "Сделать {{count}} фотографий",
   "Sync list": "Список синхронизации",
@@ -482,5 +479,7 @@
   "Expose the cameras so they can be used from other devices ({{hostname}}:{{port}}, using {{token}})": "Открывает доступ к камерам, чтобы их можно было использовать с других устройств ({{hostname}}:{{port}}, с {{token}})",
   "Auto": "Авто",
   "Automatic rotation": "Автоматический поворот",
-  "Rotation": "Поворот"
+  "Rotation": "Поворот",
+  "Workshops": "Мастерские",
+  "Saving...": "Сохранение..."
 }

@@ -142,8 +142,6 @@
   "Other": "Andere",
   "Play / Pause": "Abspielen / Pause",
   "Take picture": "Foto machen",
-  "Take {{count}} picture": "{{count}} Foto machen",
-  "Take {{count}} picture_plural": "{{count}} Fotos machen",
   "Enable / Disable loop": "Schleife aktivieren / deaktivieren",
   "Enable / Disable short play": "Schnelle Wiedergabe aktivieren / deaktivieren",
   "Delete frame": "Bild löschen",
@@ -238,8 +236,8 @@
   "Report on Github": "Auf Github melden",
   "Build: {{id}}": "Build: {{id}}",
   "Create new project": "Ein neues Projekt erstellen",
-  "Take {{count}} picture_one": "{{count}} Foto aufnehmen",
-  "Take {{count}} picture_other": "{{count}} Fotos aufnehmen",
+  "Take {{count}} picture_one": "{{count}} Foto machen",
+  "Take {{count}} picture_other": "{{count}} Fotos machen",
   "Sync list": "Sync-Liste",
   "Workshops features": "Funktionen für Workshops",
   "Enable workshop features": "Workshop-Funktionen aktivieren",
@@ -489,5 +487,7 @@
   "Expose the cameras so they can be used from other devices ({{hostname}}:{{port}}, using {{token}})": "Gibt die Kameras frei, damit sie von anderen Geräten verwendet werden können ({{hostname}}:{{port}}, mit {{token}})",
   "Auto": "Auto",
   "Automatic rotation": "Automatische Drehung",
-  "Rotation": "Drehung"
+  "Rotation": "Drehung",
+  "Workshops": "Workshops",
+  "Saving...": "Speichern..."
 }

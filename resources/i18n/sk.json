@@ -142,9 +142,6 @@
   "Other": "Iné",
   "Play / Pause": "Prehrať / Pauza",
   "Take picture": "Odfotiť obrázok",
-  "Take {{count}} picture_0": "Odfotiť {{count}} fotografií",
-  "Take {{count}} picture_1": "Odfotiť {{count}} fotografiu",
-  "Take {{count}} picture_2": "Odfotiť {{count}} fotografie",
   "Enable / Disable loop": "Aktivovať / Deaktivovať slučku",
   "Enable / Disable short play": "Aktivovať / Deaktivovať rýchle prehrávanie",
   "Delete frame": "Vymazať snímku",
@@ -227,7 +224,7 @@
   "Take {{count}} picture_one": "Odfotiť {{count}} fotografiu",
   "Take {{count}} picture_few": "Odfotiť {{count}} fotografie",
   "Take {{count}} picture_many": "Odfotiť {{count}} fotografie",
-  "Take {{count}} picture_other": "Odfotiť {{count}} fotografie",
+  "Take {{count}} picture_other": "Odfotiť {{count}} fotografií",
   "Sync list": "Zoznam synchronizácie",
   "Workshops features": "Funkcie pre dielne",
   "Enable workshop features": "Aktivovať funkcie pre dielne",
@@ -482,5 +479,7 @@
   "Expose the cameras so they can be used from other devices ({{hostname}}:{{port}}, using {{token}})": "Sprístupní kamery, aby sa dali používať z iných zariadení ({{hostname}}:{{port}}, pomocou {{token}})",
   "Auto": "Auto",
   "Automatic rotation": "Automatické otočenie",
-  "Rotation": "Otočenie"
+  "Rotation": "Otočenie",
+  "Workshops": "Dielne",
+  "Saving...": "Ukladanie..."
 }
