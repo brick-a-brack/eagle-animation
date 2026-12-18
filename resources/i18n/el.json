@@ -142,8 +142,6 @@
   "Other": "Άλλο",
   "Play / Pause": "Αναπαραγωγή / Παύση",
   "Take picture": "Λήψη φωτογραφίας",
-  "Take {{count}} picture": "Λήψη {{count}} φωτογραφίας",
-  "Take {{count}} picture_plural": "Λήψη {{count}} φωτογραφιών",
   "Enable / Disable loop": "Ενεργοποίηση / Απενεργοποίηση της επανάληψης",
   "Enable / Disable short play": "Ενεργοποίηση / Απενεργοποίηση της γρήγορης αναπαραγωγής",
   "Delete frame": "Διαγραφή καρέ",
@@ -223,8 +221,8 @@
   "Report on Github": "Αναφορά στο Github",
   "Build: {{id}}": "Δόμηση: {{id}}",
   "Create new project": "Δημιουργία νέου έργου",
-  "Take {{count}} picture_one": "Πάρε {{count}} φωτογραφία",
-  "Take {{count}} picture_other": "Πάρε {{count}} φωτογραφίες",
+  "Take {{count}} picture_one": "Λήψη {{count}} φωτογραφίας",
+  "Take {{count}} picture_other": "Λήψη {{count}} φωτογραφιών",
   "Sync list": "Λίστα συγχρονισμού",
   "Workshops features": "Χαρακτηριστικά για εργαστήρια",
   "Enable workshop features": "Ενεργοποίηση χαρακτηριστικών για τα εργαστήρια",
@@ -475,5 +473,7 @@
   "Expose the cameras so they can be used from other devices ({{hostname}}:{{port}}, using {{token}})": "Καθιστά τις κάμερες διαθέσιμες ώστε να μπορούν να χρησιμοποιηθούν από άλλες συσκευές ({{hostname}}:{{port}}, με {{token}})",
   "Auto": "Αυτόμ.",
   "Automatic rotation": "Αυτόματη περιστροφή",
-  "Rotation": "Περιστροφή"
+  "Rotation": "Περιστροφή",
+  "Workshops": "Εργαστήρια",
+  "Saving...": "Αποθήκευση..."
 }

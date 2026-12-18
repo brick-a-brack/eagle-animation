@@ -142,8 +142,6 @@
   "Other": "Egyéb",
   "Play / Pause": "Lejátszás / Szünet",
   "Take picture": "Fénykép készítése",
-  "Take {{count}} picture": "{{count}} fénykép készítése",
-  "Take {{count}} picture_plural": "{{count}} fénykép készítése",
   "Enable / Disable loop": "Hurok bekapcsolása / kikapcsolása",
   "Enable / Disable short play": "Gyors lejátszás bekapcsolása / kikapcsolása",
   "Delete frame": "Képkocka törlése",
@@ -223,8 +221,8 @@
   "Report on Github": "Jelentés a Githubon",
   "Build: {{id}}": "Build: {{id}}",
   "Create new project": "Új projekt létrehozása",
-  "Take {{count}} picture_one": "Készíts {{count}} fényképet",
-  "Take {{count}} picture_other": "Készíts {{count}} fényképet",
+  "Take {{count}} picture_one": "{{count}} fénykép készítése",
+  "Take {{count}} picture_other": "{{count}} fénykép készítése",
   "Sync list": "Szinkronizálási lista",
   "Workshops features": "Műhelyfunkciók",
   "Enable workshop features": "Műhelyfunkciók engedélyezése",
@@ -475,5 +473,7 @@
   "Expose the cameras so they can be used from other devices ({{hostname}}:{{port}}, using {{token}})": "Elérhetővé teszi a kamerákat, hogy más eszközökről is használhatók legyenek ({{hostname}}:{{port}}, ezzel: {{token}})",
   "Auto": "Auto",
   "Automatic rotation": "Automatikus elfordulás",
-  "Rotation": "Elfordulás"
+  "Rotation": "Elfordulás",
+  "Workshops": "Műhelyek",
+  "Saving...": "Mentés..."
 }

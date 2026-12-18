@@ -142,8 +142,6 @@
   "Other": "Övrigt",
   "Play / Pause": "Spela / Pausa",
   "Take picture": "Ta bild",
-  "Take {{count}} picture": "Ta {{count}} bild",
-  "Take {{count}} picture_plural": "Ta {{count}} bilder",
   "Enable / Disable loop": "Aktivera / Inaktivera loop",
   "Enable / Disable short play": "Aktivera / Inaktivera snabb uppspelning",
   "Delete frame": "Radera bildruta",
@@ -475,5 +473,7 @@
   "Expose the cameras so they can be used from other devices ({{hostname}}:{{port}}, using {{token}})": "Gör kamerorna tillgängliga så att de kan användas från andra enheter ({{hostname}}:{{port}}, med {{token}})",
   "Auto": "Auto",
   "Automatic rotation": "Automatisk rotation",
-  "Rotation": "Rotation"
+  "Rotation": "Rotation",
+  "Workshops": "Workshops",
+  "Saving...": "Sparar..."
 }
