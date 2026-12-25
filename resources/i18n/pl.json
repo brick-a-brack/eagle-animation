@@ -142,9 +142,6 @@
   "Other": "Inne",
   "Play / Pause": "Odtwarzaj / Pauza",
   "Take picture": "Zrób zdjęcie",
-  "Take {{count}} picture_0": "Ujęcie {{count}} fotografii",
-  "Take {{count}} picture_1": "Ujęcie {{count}} fotografia",
-  "Take {{count}} picture_2": "Ujęcie {{count}} fotografii",
   "Enable / Disable loop": "Włącz / Wyłącz pętlę",
   "Enable / Disable short play": "Włącz / Wyłącz szybkie odtwarzanie",
   "Delete frame": "Usuń klatkę",
@@ -496,5 +493,7 @@
   "Expose the cameras so they can be used from other devices ({{hostname}}:{{port}}, using {{token}})": "Udostępnia kamery, aby można było ich używać z innych urządzeń ({{hostname}}:{{port}}, przy użyciu {{token}})",
   "Auto": "Auto",
   "Automatic rotation": "Automatyczny obrót",
-  "Rotation": "Obrót"
+  "Rotation": "Obrót",
+  "Workshops": "Warsztaty",
+  "Saving...": "Zapisywanie..."
 }
