@@ -49,7 +49,7 @@
     "@electron-toolkit/preload": "^3.0.2",
     "@electron-toolkit/utils": "^4.0.0",
     "@ffmpeg/core": "^0.13.0",
-    "@ffmpeg/ffmpeg": "^0.12.15",
+    "@ffmpeg/ffmpeg": "^0.13.0",
     "@ffmpeg/util": "^0.13.0",
     "@fortawesome/fontawesome-svg-core": "^7.3.1",
     "@fortawesome/react-fontawesome": "^3.5.0",
