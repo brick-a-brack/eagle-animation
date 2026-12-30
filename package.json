@@ -93,7 +93,7 @@
     "@electron-toolkit/eslint-config": "1.0.2",
     "@electron-toolkit/eslint-config-prettier": "2.0.0",
     "@fontsource/open-sans": "^5.3.1",
-    "@vitejs/plugin-react": "^6.3.1",
+    "@vitejs/plugin-react": "^6.4.0",
     "buffer": "^6.0.3",
     "electron": "^45.8.2",
     "electron-builder": "^26.15.3",
