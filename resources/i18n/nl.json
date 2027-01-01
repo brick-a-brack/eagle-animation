@@ -475,5 +475,9 @@
   "Automatic rotation": "Automatische rotatie",
   "Rotation": "Rotatie",
   "Workshops": "Workshops",
-  "Saving...": "Opslaan..."
+  "Saving...": "Opslaan...",
+  "Update channel": "Updatekanaal",
+  "Beta versions give early access to new features but may be less stable": "Bètaversies geven vroege toegang tot nieuwe functies, maar kunnen minder stabiel zijn",
+  "Stable": "Stabiel",
+  "Beta": "Bèta"
 }

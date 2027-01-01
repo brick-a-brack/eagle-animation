@@ -82,6 +82,18 @@ const SettingsForm = ({ settings = {}, onUpdate = () => {}, section = null, onSe
               label={canBeUpdated ? t('Update to {{version}}', { version: latestVersion }) : t('Already up to date ({{version}})', { version: currentVersion || t('Unknown') })}
             />
           </FormGroup>
+          {appCapabilities.includes('UPDATE_CHANNEL') && (
+            <FormGroup label={t('Update channel')} description={t('Beta versions give early access to new features but may be less stable')}>
+              <Select
+                options={[
+                  { value: 'stable', label: t('Stable') },
+                  { value: 'beta', label: t('Beta') },
+                ]}
+                control={control}
+                register={register('UPDATE_CHANNEL')}
+              />
+            </FormGroup>
+          )}
           {appCapabilities.includes('LOCAL_DATA_FOLDER') && (
             <FormGroup label={t('Data folder')} description={dataFolderPath || t('(Unknown)')}>
               <Button size="small" label={t('Open folder')} onClick={dataFolderActions.openDataFolder} />

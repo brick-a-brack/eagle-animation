@@ -489,5 +489,9 @@
   "Automatic rotation": "Aŭtomata turno",
   "Rotation": "Turno",
   "Workshops": "Laborkunvenoj",
-  "Saving...": "Konservado..."
+  "Saving...": "Konservado...",
+  "Update channel": "Ĝisdatiga kanalo",
+  "Beta versions give early access to new features but may be less stable": "Beta-versioj donas fruan aliron al novaj funkcioj, sed povas esti malpli stabilaj",
+  "Stable": "Stabila",
+  "Beta": "Beta"
 }

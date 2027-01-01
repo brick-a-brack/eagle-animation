@@ -475,5 +475,9 @@
   "Automatic rotation": "Automaattinen kierto",
   "Rotation": "Kierto",
   "Workshops": "Työpajat",
-  "Saving...": "Tallennetaan..."
+  "Saving...": "Tallennetaan...",
+  "Update channel": "Päivityskanava",
+  "Beta versions give early access to new features but may be less stable": "Beetaversiot tarjoavat uudet ominaisuudet ennakkoon, mutta voivat olla epävakaampia",
+  "Stable": "Vakaa",
+  "Beta": "Beeta"
 }

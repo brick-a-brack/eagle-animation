@@ -478,5 +478,9 @@
   "Automatic rotation": "Automātiska pagriešana",
   "Rotation": "Pagriešana",
   "Workshops": "Darbnīcas",
-  "Saving...": "Saglabā..."
+  "Saving...": "Saglabā...",
+  "Update channel": "Atjauninājumu kanāls",
+  "Beta versions give early access to new features but may be less stable": "Beta versijas sniedz agrīnu piekļuvi jaunām funkcijām, bet var būt mazāk stabilas",
+  "Stable": "Stabila",
+  "Beta": "Beta"
 }

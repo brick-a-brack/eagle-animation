@@ -475,5 +475,9 @@
   "Automatic rotation": "Automatisk rotation",
   "Rotation": "Rotation",
   "Workshops": "Workshops",
-  "Saving...": "Gemmer..."
+  "Saving...": "Gemmer...",
+  "Update channel": "Opdateringskanal",
+  "Beta versions give early access to new features but may be less stable": "Betaversioner giver tidlig adgang til nye funktioner, men kan være mindre stabile",
+  "Stable": "Stabil",
+  "Beta": "Beta"
 }
