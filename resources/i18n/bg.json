@@ -475,5 +475,9 @@
   "Automatic rotation": "Автоматично завъртане",
   "Rotation": "Завъртане",
   "Workshops": "Работилници",
-  "Saving...": "Запазване..."
+  "Saving...": "Запазване...",
+  "Update channel": "Канал за актуализации",
+  "Beta versions give early access to new features but may be less stable": "Бета версиите дават ранен достъп до нови функции, но може да са по-малко стабилни",
+  "Stable": "Стабилна",
+  "Beta": "Бета"
 }

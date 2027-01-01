@@ -475,5 +475,9 @@
   "Automatic rotation": "Αυτόματη περιστροφή",
   "Rotation": "Περιστροφή",
   "Workshops": "Εργαστήρια",
-  "Saving...": "Αποθήκευση..."
+  "Saving...": "Αποθήκευση...",
+  "Update channel": "Κανάλι ενημερώσεων",
+  "Beta versions give early access to new features but may be less stable": "Οι εκδόσεις beta προσφέρουν πρώιμη πρόσβαση σε νέες λειτουργίες, αλλά μπορεί να είναι λιγότερο σταθερές",
+  "Stable": "Σταθερή",
+  "Beta": "Beta"
 }

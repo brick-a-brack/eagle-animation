@@ -500,5 +500,9 @@
   "Automatic rotation": "Automatinis pasukimas",
   "Rotation": "Pasukimas",
   "Workshops": "Dirbtuvės",
-  "Saving...": "Išsaugoma..."
+  "Saving...": "Išsaugoma...",
+  "Update channel": "Naujinimų kanalas",
+  "Beta versions give early access to new features but may be less stable": "Beta versijos suteikia ankstyvą prieigą prie naujų funkcijų, bet gali būti mažiau stabilios",
+  "Stable": "Stabili",
+  "Beta": "Beta"
 }

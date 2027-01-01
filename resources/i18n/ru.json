@@ -481,5 +481,9 @@
   "Automatic rotation": "Автоматический поворот",
   "Rotation": "Поворот",
   "Workshops": "Мастерские",
-  "Saving...": "Сохранение..."
+  "Saving...": "Сохранение...",
+  "Update channel": "Канал обновлений",
+  "Beta versions give early access to new features but may be less stable": "Бета-версии дают ранний доступ к новым функциям, но могут быть менее стабильными",
+  "Stable": "Стабильная",
+  "Beta": "Бета"
 }

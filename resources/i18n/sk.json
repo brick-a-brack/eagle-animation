@@ -481,5 +481,9 @@
   "Automatic rotation": "Automatické otočenie",
   "Rotation": "Otočenie",
   "Workshops": "Dielne",
-  "Saving...": "Ukladanie..."
+  "Saving...": "Ukladanie...",
+  "Update channel": "Kanál aktualizácií",
+  "Beta versions give early access to new features but may be less stable": "Beta verzie umožňujú skorší prístup k novým funkciám, ale môžu byť menej stabilné",
+  "Stable": "Stabilná",
+  "Beta": "Beta"
 }
