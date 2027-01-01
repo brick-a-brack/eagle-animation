@@ -6,22 +6,26 @@ import GridRatioPreview from '@components/GridRatioPreview';
 import Heading from '@components/Heading';
 import Input from '@components/Input';
 import NumberInput from '@components/NumberInput';
+import OscHelpWindow from '@components/OscHelpWindow';
 import SectionTabs from '@components/SectionTabs';
 import Select from '@components/Select';
 import Switch from '@components/Switch';
+import Window from '@components/Window';
 import { LANGUAGES, TOUCAN_CAMERA_SERVER_AVAILABLE } from '@config-web';
 import { formatFileSize } from '@core/format';
 import useAppCapabilities from '@hooks/useAppCapabilities';
 import useAppVersion from '@hooks/useAppVersion';
 import useCache from '@hooks/useCache';
 import useDataFolder from '@hooks/useDataFolder';
+import useOscStatus from '@hooks/useOscStatus';
 import useToucanCameraServer from '@hooks/useToucanCameraServer';
 import faCamera from '@icons/faCamera';
 import faCrosshairs from '@icons/faCrosshairs';
 import faListCheck from '@icons/faListCheck';
 import faPlay from '@icons/faPlay';
+import faRemote from '@icons/faRemote';
 import faSliders from '@icons/faSliders';
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { withTranslation } from 'react-i18next';
 
@@ -31,12 +35,19 @@ import gridMarginsIcon from './assets/margins.png';
 
 import * as style from './style.module.css';
 
+const LOCAL_HOSTS = ['localhost', '127.0.0.1', '::1'];
+
 const SettingsForm = ({ settings = {}, onUpdate = () => {}, section = null, onSectionChange = () => {}, t }) => {
   const { appCapabilities } = useAppCapabilities();
   const { path: dataFolderPath, actions: dataFolderActions } = useDataFolder();
   const { currentVersion, latestVersion, canBeUpdated, actions: appVersionActions } = useAppVersion();
   const { size: cacheSize, isClearing: isClearingCache, actions: cacheActions } = useCache(appCapabilities.includes('CLEAR_CACHE'));
   const { config: toucanCameraServerConfig } = useToucanCameraServer();
+  const { status: oscStatus } = useOscStatus(appCapabilities.includes('OSC'));
+  // The view is kept on close so the content doesn't vanish during the closing animation
+  const [oscWindow, setOscWindow] = useState({ isOpened: false, view: 'help' });
+  const openOscWindow = (view) => setOscWindow({ isOpened: true, view });
+  const closeOscWindow = () => setOscWindow((current) => ({ ...current, isOpened: false }));
   const form = useForm({
     mode: 'all',
     defaultValues: settings,
@@ -51,6 +62,16 @@ const SettingsForm = ({ settings = {}, onUpdate = () => {}, section = null, onSe
   }, [JSON.stringify(formValues)]);
 
   const LNGS_OPTIONS = [...LANGUAGES].sort((a, b) => (a.label > b.label ? 1 : -1));
+
+  // Two apps can't bind the same port on one machine, so equal ports only work with a remote target
+  const oscPortsConflict = Number(watch('OSC_LISTEN_PORT')) === Number(watch('OSC_TARGET_PORT')) && LOCAL_HOSTS.includes(`${watch('OSC_TARGET_HOST') || ''}`.trim().toLowerCase());
+
+  const oscStatusLabel = {
+    DISABLED: t('Disabled'),
+    STARTING: t('Starting…'),
+    LISTENING: t('Listening on {{addresses}}', { addresses: (oscStatus?.addresses || []).join(', ') || '-' }),
+    ERROR: t('Error: {{message}}', { message: oscStatus?.message || t('Unknown') }),
+  }[oscStatus?.state || 'DISABLED'];
 
   const toggleGridMode = (mode) => {
     const currentModes = watch('GRID_MODES') || [];
@@ -266,6 +287,78 @@ const SettingsForm = ({ settings = {}, onUpdate = () => {}, section = null, onSe
         </>
       ),
     },
+    ...(appCapabilities.includes('OSC')
+      ? [
+          {
+            id: 'osc',
+            label: t('OSC'),
+            icon: faRemote,
+            content: (
+              <>
+                <FormGroup label={t('Enable OSC')} description={t('Control the app and receive its events from OSC tools such as TouchOSC, Companion or QLC+')}>
+                  <div>
+                    <Switch register={register('OSC_ENABLED')} />
+                  </div>
+                </FormGroup>
+                <FormGroup label={t('How does it work?')} description={t('What OSC is and how to configure it')}>
+                  <div>
+                    <Button size="small" label={t('Show help')} onClick={() => openOscWindow('help')} />
+                  </div>
+                </FormGroup>
+                <FormGroup label={t('Supported messages')} description={t('Addresses to control the app, receive its events and read its state')}>
+                  <div className={style.buttons}>
+                    <Button size="small" label={t('Actions')} onClick={() => openOscWindow('actions')} />
+                    <Button size="small" label={t('Events')} onClick={() => openOscWindow('events')} />
+                    <Button size="small" label={t('State')} onClick={() => openOscWindow('state')} />
+                  </div>
+                </FormGroup>
+
+                {watch('OSC_ENABLED') && (
+                  <>
+                    <FormGroup label={t('Status')} description={<span className={oscStatus?.state === 'ERROR' ? style.error : ''}>{oscStatusLabel}</span>} />
+                    <FormGroup label={t('Protocol')} description={t('Network protocol used to send and receive OSC messages')}>
+                      <Select
+                        options={[
+                          { value: 'udp', label: 'UDP' },
+                          { value: 'tcp', label: 'TCP' },
+                        ]}
+                        control={control}
+                        register={register('OSC_PROTOCOL')}
+                      />
+                    </FormGroup>
+                    <FormGroup label={t('Listening host')} description={t('127.0.0.1 accepts messages from this computer only, 0.0.0.0 from any device on the network')}>
+                      <Input control={control} register={register('OSC_LISTEN_HOST')} />
+                    </FormGroup>
+                    <FormGroup label={t('Listening port')} description={t('Port on which Eagle Animation receives actions')}>
+                      <NumberInput register={register('OSC_LISTEN_PORT')} min={1} max={65535} />
+                    </FormGroup>
+                    <FormGroup label={t('Target host')} description={t('Address of the device that receives the events')}>
+                      <Input control={control} register={register('OSC_TARGET_HOST')} />
+                    </FormGroup>
+                    <FormGroup
+                      label={t('Target port')}
+                      description={
+                        oscPortsConflict ? (
+                          <span className={style.warning}>{t('The target is on this computer: both ports must be different, two apps can not listen on the same port')}</span>
+                        ) : (
+                          t('Port on which events are sent')
+                        )
+                      }
+                    >
+                      <NumberInput register={register('OSC_TARGET_PORT')} min={1} max={65535} />
+                    </FormGroup>
+                    <FormGroup label={t('Send played frames')} description={t('Send an event for every frame displayed during playback, can generate a lot of traffic')}>
+                      <div>
+                        <Switch register={register('OSC_SEND_FRAME_PLAYED')} />
+                      </div>
+                    </FormGroup>
+                  </>
+                )}
+              </>
+            ),
+          },
+        ]
+      : []),
     {
       id: 'workshops',
       label: t('Workshops'),
@@ -315,6 +408,9 @@ const SettingsForm = ({ settings = {}, onUpdate = () => {}, section = null, onSe
         <Heading h={1}>{currentSection.label}</Heading>
         {currentSection.content}
       </div>
+      <Window isOpened={oscWindow.isOpened} isPage showCloseButton={false} onClose={closeOscWindow}>
+        <OscHelpWindow view={oscWindow.view} onClose={closeOscWindow} />
+      </Window>
     </form>
   );
 };

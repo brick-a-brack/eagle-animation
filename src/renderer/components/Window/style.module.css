@@ -36,6 +36,15 @@
   min-height: 100vh;
 }
 
+.window.page {
+  border-top: none;
+  height: 100vh;
+  max-height: none;
+  padding: 0;
+  transform: none;
+  transition: none;
+}
+
 .content {
   box-sizing: border-box;
 }
