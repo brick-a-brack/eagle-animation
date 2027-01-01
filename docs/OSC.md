@@ -11,7 +11,7 @@ Typical uses:
 
 ## Enable and configure OSC
 
-Open **Settings → Remote control (OSC)** and turn on **Enable OSC**. The settings are applied immediately and the **Status** line shows whether Eagle Animation is listening, along with the addresses other devices can use to reach it.
+Open **Settings → OSC** and turn on **Enable OSC**. The settings are applied immediately and the **Status** line shows whether Eagle Animation is listening, along with the addresses other devices can use to reach it.
 
 | Setting | Default | Description |
 |---|---|---|

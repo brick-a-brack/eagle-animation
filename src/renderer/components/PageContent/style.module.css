@@ -11,11 +11,15 @@
 
 .pageContent::-webkit-scrollbar-thumb {
   background-clip: padding-box;
-  background-color: var(--color-primary);
+  background-color: var(--color-theme-light);
   border: 3px solid transparent;
   border-radius: var(--border-radius-small);
   cursor: pointer;
   min-height: 50px;
+}
+
+.pageContent::-webkit-scrollbar-thumb:hover {
+  background-color: var(--color-primary);
 }
 
 .pageContent::-webkit-scrollbar-track {

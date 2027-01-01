@@ -529,15 +529,12 @@
   "Sent to the target host and port. Frame and scene indexes start at 0.": "Изпращат се към целевия хост и порт. Индексите на кадрите и сцените започват от 0.",
   "State": "Състояние",
   "Send {{address}} to receive the current state. The reply is sent back to the sender as a bundle containing these messages:": "Изпратете {{address}}, за да получите текущото състояние. Отговорът се връща на подателя като пакет, съдържащ тези съобщения:",
-  "Full documentation": "Пълна документация",
   "Starting…": "Стартиране…",
   "Listening on {{addresses}}": "Слуша на {{addresses}}",
   "Error: {{message}}": "Грешка: {{message}}",
-  "Remote control (OSC)": "Дистанционно управление (OSC)",
   "Enable OSC": "Включване на OSC",
   "Control the app and receive its events from OSC tools such as TouchOSC, Companion or QLC+": "Управлявайте приложението и получавайте събитията му в OSC инструменти като TouchOSC, Companion или QLC+",
   "How does it work?": "Как работи?",
-  "Configuration, supported actions and events": "Конфигурация, поддържани действия и събития",
   "Show help": "Показване на помощ",
   "Status": "Състояние",
   "Protocol": "Протокол",
@@ -558,5 +555,10 @@
   "Update channel": "Канал за актуализации",
   "Beta versions give early access to new features but may be less stable": "Бета версиите дават ранен достъп до нови функции, но може да са по-малко стабилни",
   "Stable": "Стабилна",
-  "Beta": "Бета"
+  "Beta": "Бета",
+  "OSC": "OSC",
+  "What OSC is and how to configure it": "Какво е OSC и как да го настроите",
+  "Supported messages": "Поддържани съобщения",
+  "Addresses to control the app, receive its events and read its state": "Адреси за управление на приложението, получаване на събитията му и четене на състоянието му",
+  "Events": "Събития"
 }

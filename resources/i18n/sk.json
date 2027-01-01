@@ -535,15 +535,12 @@
   "Sent to the target host and port. Frame and scene indexes start at 0.": "Odosielané na cieľového hostiteľa a port. Indexy snímok a scén začínajú od 0.",
   "State": "Stav",
   "Send {{address}} to receive the current state. The reply is sent back to the sender as a bundle containing these messages:": "Odošlite {{address}} na získanie aktuálneho stavu. Odpoveď sa odošle späť odosielateľovi ako balík obsahujúci tieto správy:",
-  "Full documentation": "Úplná dokumentácia",
   "Starting…": "Spúšťanie…",
   "Listening on {{addresses}}": "Počúva na {{addresses}}",
   "Error: {{message}}": "Chyba: {{message}}",
-  "Remote control (OSC)": "Diaľkové ovládanie (OSC)",
   "Enable OSC": "Zapnúť OSC",
   "Control the app and receive its events from OSC tools such as TouchOSC, Companion or QLC+": "Ovládajte aplikáciu a prijímajte jej udalosti v nástrojoch OSC, ako sú TouchOSC, Companion alebo QLC+",
   "How does it work?": "Ako to funguje?",
-  "Configuration, supported actions and events": "Konfigurácia, podporované akcie a udalosti",
   "Show help": "Zobraziť pomocníka",
   "Status": "Stav",
   "Protocol": "Protokol",
@@ -564,5 +561,10 @@
   "Update channel": "Kanál aktualizácií",
   "Beta versions give early access to new features but may be less stable": "Beta verzie umožňujú skorší prístup k novým funkciám, ale môžu byť menej stabilné",
   "Stable": "Stabilná",
-  "Beta": "Beta"
+  "Beta": "Beta",
+  "OSC": "OSC",
+  "What OSC is and how to configure it": "Čo je OSC a ako ho nastaviť",
+  "Supported messages": "Podporované správy",
+  "Addresses to control the app, receive its events and read its state": "Adresy na ovládanie aplikácie, prijímanie jej udalostí a čítanie jej stavu",
+  "Events": "Udalosti"
 }

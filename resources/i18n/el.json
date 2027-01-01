@@ -529,15 +529,12 @@
   "Sent to the target host and port. Frame and scene indexes start at 0.": "Αποστέλλονται στον κεντρικό υπολογιστή και τη θύρα προορισμού. Οι δείκτες καρέ και σκηνών ξεκινούν από 0.",
   "State": "Κατάσταση",
   "Send {{address}} to receive the current state. The reply is sent back to the sender as a bundle containing these messages:": "Στείλτε {{address}} για να λάβετε την τρέχουσα κατάσταση. Η απάντηση επιστρέφεται στον αποστολέα ως δέσμη που περιέχει αυτά τα μηνύματα:",
-  "Full documentation": "Πλήρης τεκμηρίωση",
   "Starting…": "Εκκίνηση…",
   "Listening on {{addresses}}": "Ακρόαση σε {{addresses}}",
   "Error: {{message}}": "Σφάλμα: {{message}}",
-  "Remote control (OSC)": "Απομακρυσμένος έλεγχος (OSC)",
   "Enable OSC": "Ενεργοποίηση OSC",
   "Control the app and receive its events from OSC tools such as TouchOSC, Companion or QLC+": "Ελέγξτε την εφαρμογή και λάβετε τα συμβάντα της από εργαλεία OSC όπως το TouchOSC, το Companion ή το QLC+",
   "How does it work?": "Πώς λειτουργεί;",
-  "Configuration, supported actions and events": "Διαμόρφωση, υποστηριζόμενες ενέργειες και συμβάντα",
   "Show help": "Εμφάνιση βοήθειας",
   "Status": "Κατάσταση",
   "Protocol": "Πρωτόκολλο",
@@ -558,5 +555,10 @@
   "Update channel": "Κανάλι ενημερώσεων",
   "Beta versions give early access to new features but may be less stable": "Οι εκδόσεις beta προσφέρουν πρώιμη πρόσβαση σε νέες λειτουργίες, αλλά μπορεί να είναι λιγότερο σταθερές",
   "Stable": "Σταθερή",
-  "Beta": "Beta"
+  "Beta": "Beta",
+  "OSC": "OSC",
+  "What OSC is and how to configure it": "Τι είναι το OSC και πώς να το ρυθμίσετε",
+  "Supported messages": "Υποστηριζόμενα μηνύματα",
+  "Addresses to control the app, receive its events and read its state": "Διευθύνσεις για τον έλεγχο της εφαρμογής, τη λήψη των συμβάντων της και την ανάγνωση της κατάστασής της",
+  "Events": "Συμβάντα"
 }

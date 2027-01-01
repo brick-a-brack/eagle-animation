@@ -52,3 +52,10 @@
 .error {
   color: var(--color-alert);
 }
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-small);
+  justify-content: flex-end;
+}

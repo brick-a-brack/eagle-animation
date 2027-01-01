@@ -529,15 +529,12 @@
   "Sent to the target host and port. Frame and scene indexes start at 0.": "Skickas till målvärden och porten. Bild- och scenindex börjar på 0.",
   "State": "Tillstånd",
   "Send {{address}} to receive the current state. The reply is sent back to the sender as a bundle containing these messages:": "Skicka {{address}} för att få aktuellt tillstånd. Svaret skickas tillbaka till avsändaren som ett paket med dessa meddelanden:",
-  "Full documentation": "Fullständig dokumentation",
   "Starting…": "Startar…",
   "Listening on {{addresses}}": "Lyssnar på {{addresses}}",
   "Error: {{message}}": "Fel: {{message}}",
-  "Remote control (OSC)": "Fjärrstyrning (OSC)",
   "Enable OSC": "Aktivera OSC",
   "Control the app and receive its events from OSC tools such as TouchOSC, Companion or QLC+": "Styr appen och ta emot dess händelser från OSC-verktyg som TouchOSC, Companion eller QLC+",
   "How does it work?": "Hur fungerar det?",
-  "Configuration, supported actions and events": "Konfiguration, åtgärder och händelser som stöds",
   "Show help": "Visa hjälp",
   "Status": "Status",
   "Protocol": "Protokoll",
@@ -558,5 +555,10 @@
   "Update channel": "Uppdateringskanal",
   "Beta versions give early access to new features but may be less stable": "Betaversioner ger tidig tillgång till nya funktioner men kan vara mindre stabila",
   "Stable": "Stabil",
-  "Beta": "Beta"
+  "Beta": "Beta",
+  "OSC": "OSC",
+  "What OSC is and how to configure it": "Vad OSC är och hur man konfigurerar det",
+  "Supported messages": "Meddelanden som stöds",
+  "Addresses to control the app, receive its events and read its state": "Adresser för att styra appen, ta emot dess händelser och läsa dess tillstånd",
+  "Events": "Händelser"
 }

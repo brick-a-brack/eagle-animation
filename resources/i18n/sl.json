@@ -536,15 +536,12 @@
   "Sent to the target host and port. Frame and scene indexes start at 0.": "Poslani na ciljnega gostitelja in vrata. Indeksi sličic in prizorov se začnejo pri 0.",
   "State": "Stanje",
   "Send {{address}} to receive the current state. The reply is sent back to the sender as a bundle containing these messages:": "Pošljite {{address}} za prejem trenutnega stanja. Odgovor se pošlje nazaj pošiljatelju kot sveženj s temi sporočili:",
-  "Full documentation": "Celotna dokumentacija",
   "Starting…": "Zagon…",
   "Listening on {{addresses}}": "Posluša na {{addresses}}",
   "Error: {{message}}": "Napaka: {{message}}",
-  "Remote control (OSC)": "Daljinsko upravljanje (OSC)",
   "Enable OSC": "Omogoči OSC",
   "Control the app and receive its events from OSC tools such as TouchOSC, Companion or QLC+": "Upravljajte aplikacijo in prejemajte njene dogodke v orodjih OSC, kot so TouchOSC, Companion ali QLC+",
   "How does it work?": "Kako deluje?",
-  "Configuration, supported actions and events": "Konfiguracija, podprta dejanja in dogodki",
   "Show help": "Prikaži pomoč",
   "Status": "Stanje",
   "Protocol": "Protokol",
@@ -565,5 +562,10 @@
   "Update channel": "Kanal posodobitev",
   "Beta versions give early access to new features but may be less stable": "Različice beta omogočajo zgodnji dostop do novih funkcij, vendar so lahko manj stabilne",
   "Stable": "Stabilna",
-  "Beta": "Beta"
+  "Beta": "Beta",
+  "OSC": "OSC",
+  "What OSC is and how to configure it": "Kaj je OSC in kako ga nastaviti",
+  "Supported messages": "Podprta sporočila",
+  "Addresses to control the app, receive its events and read its state": "Naslovi za upravljanje aplikacije, prejemanje njenih dogodkov in branje njenega stanja",
+  "Events": "Dogodki"
 }

@@ -529,15 +529,12 @@
   "Sent to the target host and port. Frame and scene indexes start at 0.": "Verzonden naar de doelhost en -poort. Frame- en scène-indexen beginnen bij 0.",
   "State": "Toestand",
   "Send {{address}} to receive the current state. The reply is sent back to the sender as a bundle containing these messages:": "Stuur {{address}} om de huidige toestand te ontvangen. Het antwoord wordt teruggestuurd naar de afzender als een bundle met deze berichten:",
-  "Full documentation": "Volledige documentatie",
   "Starting…": "Bezig met starten…",
   "Listening on {{addresses}}": "Luistert op {{addresses}}",
   "Error: {{message}}": "Fout: {{message}}",
-  "Remote control (OSC)": "Afstandsbediening (OSC)",
   "Enable OSC": "OSC inschakelen",
   "Control the app and receive its events from OSC tools such as TouchOSC, Companion or QLC+": "Bedien de app en ontvang de gebeurtenissen ervan met OSC-tools zoals TouchOSC, Companion of QLC+",
   "How does it work?": "Hoe werkt het?",
-  "Configuration, supported actions and events": "Configuratie, ondersteunde acties en gebeurtenissen",
   "Show help": "Help tonen",
   "Status": "Status",
   "Protocol": "Protocol",
@@ -558,5 +555,10 @@
   "Update channel": "Updatekanaal",
   "Beta versions give early access to new features but may be less stable": "Bètaversies geven vroege toegang tot nieuwe functies, maar kunnen minder stabiel zijn",
   "Stable": "Stabiel",
-  "Beta": "Bèta"
+  "Beta": "Bèta",
+  "OSC": "OSC",
+  "What OSC is and how to configure it": "Wat OSC is en hoe je het instelt",
+  "Supported messages": "Ondersteunde berichten",
+  "Addresses to control the app, receive its events and read its state": "Adressen om de app te bedienen, de gebeurtenissen te ontvangen en de status op te vragen",
+  "Events": "Gebeurtenissen"
 }

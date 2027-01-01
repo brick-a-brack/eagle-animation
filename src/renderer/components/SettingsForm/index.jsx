@@ -23,7 +23,7 @@ import faCamera from '@icons/faCamera';
 import faCrosshairs from '@icons/faCrosshairs';
 import faListCheck from '@icons/faListCheck';
 import faPlay from '@icons/faPlay';
-import faSignal from '@icons/faSignal';
+import faRemote from '@icons/faRemote';
 import faSliders from '@icons/faSliders';
 import { useEffect, useState } from 'react';
 import { useForm } from 'react-hook-form';
@@ -44,7 +44,10 @@ const SettingsForm = ({ settings = {}, onUpdate = () => {}, section = null, onSe
   const { size: cacheSize, isClearing: isClearingCache, actions: cacheActions } = useCache(appCapabilities.includes('CLEAR_CACHE'));
   const { config: toucanCameraServerConfig } = useToucanCameraServer();
   const { status: oscStatus } = useOscStatus(appCapabilities.includes('OSC'));
-  const [showOscHelp, setShowOscHelp] = useState(false);
+  // The view is kept on close so the content doesn't vanish during the closing animation
+  const [oscWindow, setOscWindow] = useState({ isOpened: false, view: 'help' });
+  const openOscWindow = (view) => setOscWindow({ isOpened: true, view });
+  const closeOscWindow = () => setOscWindow((current) => ({ ...current, isOpened: false }));
   const form = useForm({
     mode: 'all',
     defaultValues: settings,
@@ -288,8 +291,8 @@ const SettingsForm = ({ settings = {}, onUpdate = () => {}, section = null, onSe
       ? [
           {
             id: 'osc',
-            label: t('Remote control (OSC)'),
-            icon: faSignal,
+            label: t('OSC'),
+            icon: faRemote,
             content: (
               <>
                 <FormGroup label={t('Enable OSC')} description={t('Control the app and receive its events from OSC tools such as TouchOSC, Companion or QLC+')}>
@@ -297,9 +300,16 @@ const SettingsForm = ({ settings = {}, onUpdate = () => {}, section = null, onSe
                     <Switch register={register('OSC_ENABLED')} />
                   </div>
                 </FormGroup>
-                <FormGroup label={t('How does it work?')} description={t('Configuration, supported actions and events')}>
+                <FormGroup label={t('How does it work?')} description={t('What OSC is and how to configure it')}>
                   <div>
-                    <Button size="small" label={t('Show help')} onClick={() => setShowOscHelp(true)} />
+                    <Button size="small" label={t('Show help')} onClick={() => openOscWindow('help')} />
+                  </div>
+                </FormGroup>
+                <FormGroup label={t('Supported messages')} description={t('Addresses to control the app, receive its events and read its state')}>
+                  <div className={style.buttons}>
+                    <Button size="small" label={t('Actions')} onClick={() => openOscWindow('actions')} />
+                    <Button size="small" label={t('Events')} onClick={() => openOscWindow('events')} />
+                    <Button size="small" label={t('State')} onClick={() => openOscWindow('state')} />
                   </div>
                 </FormGroup>
 
@@ -398,8 +408,8 @@ const SettingsForm = ({ settings = {}, onUpdate = () => {}, section = null, onSe
         <Heading h={1}>{currentSection.label}</Heading>
         {currentSection.content}
       </div>
-      <Window isOpened={showOscHelp} onClose={() => setShowOscHelp(false)}>
-        <OscHelpWindow />
+      <Window isOpened={oscWindow.isOpened} isPage showCloseButton={false} onClose={closeOscWindow}>
+        <OscHelpWindow view={oscWindow.view} onClose={closeOscWindow} />
       </Window>
     </form>
   );

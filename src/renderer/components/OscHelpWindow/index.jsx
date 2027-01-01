@@ -1,49 +1,60 @@
-import { getOscActionAddress, getOscEventAddress, getOscStateAddress, OSC_ACTIONS, OSC_ARG_TYPE_LABELS, OSC_DOC_LINK, OSC_EVENTS, OSC_GROUPS, OSC_STATE_ADDRESS, OSC_STATE_FIELDS } from '@common/osc';
-import Button from '@components/Button';
-import Divider from '@components/Divider';
-import Heading from '@components/Heading';
-import { Fragment } from 'react';
+import { getOscActionAddress, getOscEventAddress, getOscStateAddress, OSC_ACTIONS, OSC_ARG_TYPE_LABELS, OSC_EVENTS, OSC_GROUPS, OSC_STATE_ADDRESS, OSC_STATE_FIELDS } from '@common/osc';
+import DesktopNavigation from '@components/DesktopNavigation';
+import MobileNavigation from '@components/MobileNavigation';
+import PageContent from '@components/PageContent';
+import PageLayout from '@components/PageLayout';
+import faArrowLeft from '@icons/faArrowLeft';
 import { withTranslation } from 'react-i18next';
 
 import * as style from './style.module.css';
-
-const formatArgs = (args = []) => args.map(({ key, type }) => `${OSC_ARG_TYPE_LABELS[type] || type} ${key}`).join('  ');
 
 const groupBy = (items) =>
   Object.keys(OSC_GROUPS)
     .map((group) => ({ group, items: items.filter((item) => item.group === group) }))
     .filter(({ items }) => items.length > 0);
 
-const ReferenceTable = ({ t, items, getAddress }) =>
-  groupBy(items).map(({ group, items: groupItems }) => (
-    <Fragment key={group}>
-      <Heading h={3} className={style.group}>
-        {OSC_GROUPS[group](t)}
-      </Heading>
-      {groupItems.map((item) => (
-        <div key={item.name} className={style.line}>
-          <div>
-            <code className={style.address}>{getAddress(item.name)}</code>
-            {item.args?.length > 0 && <code className={style.args}>{formatArgs(item.args)}</code>}
-          </div>
-          <div>{item.description(t)}</div>
-        </div>
+const Args = ({ args = [] }) =>
+  args.length > 0 && (
+    <div className={style.args}>
+      {args.map(({ key, type }) => (
+        <span key={key} className={style.arg}>
+          <span className={style.argType}>{OSC_ARG_TYPE_LABELS[type] || type}</span>
+          {key}
+        </span>
       ))}
-    </Fragment>
+    </div>
+  );
+
+const Row = ({ address, args, description }) => (
+  <div className={style.row}>
+    <div className={style.signature}>
+      <code className={style.address}>{address}</code>
+      <Args args={args} />
+    </div>
+    <div className={style.description}>{description}</div>
+  </div>
+);
+
+const GroupedRows = ({ t, items, getAddress }) =>
+  groupBy(items).map(({ group, items: groupItems }) => (
+    <section key={group} className={style.group}>
+      <h3 className={style.groupTitle}>{OSC_GROUPS[group](t)}</h3>
+      {groupItems.map((item) => (
+        <Row key={item.name} address={getAddress(item.name)} args={item.args} description={item.description(t)} />
+      ))}
+    </section>
   ));
 
-const OscHelpWindow = ({ t }) => {
-  return (
-    <div className={style.container}>
-      <Heading h={1}>{t('OSC remote control')}</Heading>
-      <p className={style.text}>
-        {t(
-          'OSC (Open Sound Control) is a network protocol used by show control tools such as TouchOSC, Bitfocus Companion (Stream Deck), QLC+ or Arduino boards. It lets these tools control Eagle Animation and react to what happens in the app, for example to drive lights or a motion control rig.'
-        )}
-      </p>
-
-      <Heading h={2}>{t('Configuration')}</Heading>
-      <ul className={style.list}>
+const Help = ({ t }) => (
+  <>
+    <p className={style.text}>
+      {t(
+        'OSC (Open Sound Control) is a network protocol used by show control tools such as TouchOSC, Bitfocus Companion (Stream Deck), QLC+ or Arduino boards. It lets these tools control Eagle Animation and react to what happens in the app, for example to drive lights or a motion control rig.'
+      )}
+    </p>
+    <section className={style.group}>
+      <h3 className={style.groupTitle}>{t('Configuration')}</h3>
+      <ul className={style.tips}>
         <li>
           {t('Listening host and port: where Eagle Animation receives actions. Use 127.0.0.1 to accept messages from this computer only, or 0.0.0.0 to accept them from any device on the network.')}
         </li>
@@ -52,34 +63,56 @@ const OscHelpWindow = ({ t }) => {
         <li>{t('With TCP, packets are framed with SLIP (OSC 1.1).')}</li>
         <li>{t('Buttons sending 0 or False on release are ignored, so a press triggers the action only once.')}</li>
       </ul>
+    </section>
+  </>
+);
 
-      <Divider />
-      <Heading h={2}>{t('Actions (incoming)')}</Heading>
-      <p className={style.text}>{t('Send these addresses to Eagle Animation while a project is opened. Unknown addresses are ignored.')}</p>
-      <ReferenceTable t={t} items={OSC_ACTIONS} getAddress={getOscActionAddress} />
+// One window, several views: the reference lists are long, so each one gets its own entry point
+const VIEWS = {
+  help: {
+    title: (t) => t('OSC remote control'),
+    content: (t) => <Help t={t} />,
+  },
+  actions: {
+    title: (t) => t('Actions (incoming)'),
+    intro: (t) => t('Send these addresses to Eagle Animation while a project is opened. Unknown addresses are ignored.'),
+    content: (t) => <GroupedRows t={t} items={OSC_ACTIONS} getAddress={getOscActionAddress} />,
+  },
+  events: {
+    title: (t) => t('Events (outgoing)'),
+    intro: (t) => t('Sent to the target host and port. Frame and scene indexes start at 0.'),
+    content: (t) => <GroupedRows t={t} items={OSC_EVENTS} getAddress={getOscEventAddress} />,
+  },
+  state: {
+    title: (t) => t('State'),
+    intro: (t) => t('Send {{address}} to receive the current state. The reply is sent back to the sender as a bundle containing these messages:', { address: OSC_STATE_ADDRESS }),
+    content: (t) => (
+      <section className={style.group}>
+        {OSC_STATE_FIELDS.map((field) => (
+          <Row key={field.name} address={getOscStateAddress(field.name)} args={field.args} description={field.description(t)} />
+        ))}
+      </section>
+    ),
+  },
+};
 
-      <Divider />
-      <Heading h={2}>{t('Events (outgoing)')}</Heading>
-      <p className={style.text}>{t('Sent to the target host and port. Frame and scene indexes start at 0.')}</p>
-      <ReferenceTable t={t} items={OSC_EVENTS} getAddress={getOscEventAddress} />
+// Laid out like a regular page so the fullscreen window reads as one
+const OscHelpWindow = ({ t, view = 'help', onClose = () => {} }) => {
+  const current = VIEWS[view] || VIEWS.help;
+  const actions = [{ label: t('Back'), icon: faArrowLeft, onClick: onClose }];
 
-      <Divider />
-      <Heading h={2}>{t('State')}</Heading>
-      <p className={style.text}>{t('Send {{address}} to receive the current state. The reply is sent back to the sender as a bundle containing these messages:', { address: OSC_STATE_ADDRESS })}</p>
-      {OSC_STATE_FIELDS.map((field) => (
-        <div key={field.name} className={style.line}>
-          <div>
-            <code className={style.address}>{getOscStateAddress(field.name)}</code>
-            <code className={style.args}>{formatArgs(field.args)}</code>
+  return (
+    <div className={style.container}>
+      <PageLayout hasMobileLeftBar={true}>
+        <DesktopNavigation leftActions={actions} title={current.title(t)} />
+        <MobileNavigation topLeftActions={actions} showLeftActions={true} />
+        <PageContent key={view}>
+          <div className={style.inner}>
+            {current.intro && <p className={style.intro}>{current.intro(t)}</p>}
+            {current.content(t)}
           </div>
-          <div>{field.description(t)}</div>
-        </div>
-      ))}
-
-      <Divider />
-      <div className={style.actions}>
-        <Button size="small" color="primary" label={t('Full documentation')} onClick={() => window.EA('OPEN_LINK', { link: OSC_DOC_LINK })} />
-      </div>
+        </PageContent>
+      </PageLayout>
     </div>
   );
 };

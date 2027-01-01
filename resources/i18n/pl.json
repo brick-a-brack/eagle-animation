@@ -549,15 +549,12 @@
   "Sent to the target host and port. Frame and scene indexes start at 0.": "Wysyłane na host i port docelowy. Indeksy klatek i scen zaczynają się od 0.",
   "State": "Stan",
   "Send {{address}} to receive the current state. The reply is sent back to the sender as a bundle containing these messages:": "Wyślij {{address}}, aby otrzymać bieżący stan. Odpowiedź jest odsyłana do nadawcy jako pakiet zawierający te wiadomości:",
-  "Full documentation": "Pełna dokumentacja",
   "Starting…": "Uruchamianie…",
   "Listening on {{addresses}}": "Nasłuchiwanie na {{addresses}}",
   "Error: {{message}}": "Błąd: {{message}}",
-  "Remote control (OSC)": "Zdalne sterowanie (OSC)",
   "Enable OSC": "Włącz OSC",
   "Control the app and receive its events from OSC tools such as TouchOSC, Companion or QLC+": "Steruj aplikacją i odbieraj jej zdarzenia w narzędziach OSC, takich jak TouchOSC, Companion czy QLC+",
   "How does it work?": "Jak to działa?",
-  "Configuration, supported actions and events": "Konfiguracja, obsługiwane akcje i zdarzenia",
   "Show help": "Pokaż pomoc",
   "Status": "Stan",
   "Protocol": "Protokół",
@@ -578,5 +575,10 @@
   "Update channel": "Kanał aktualizacji",
   "Beta versions give early access to new features but may be less stable": "Wersje beta dają wczesny dostęp do nowych funkcji, ale mogą być mniej stabilne",
   "Stable": "Stabilna",
-  "Beta": "Beta"
+  "Beta": "Beta",
+  "OSC": "OSC",
+  "What OSC is and how to configure it": "Czym jest OSC i jak go skonfigurować",
+  "Supported messages": "Obsługiwane wiadomości",
+  "Addresses to control the app, receive its events and read its state": "Adresy do sterowania aplikacją, odbierania jej zdarzeń i odczytu jej stanu",
+  "Events": "Zdarzenia"
 }

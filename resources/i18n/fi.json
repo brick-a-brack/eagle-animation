@@ -529,15 +529,12 @@
   "Sent to the target host and port. Frame and scene indexes start at 0.": "Lähetetään kohdeisäntään ja -porttiin. Kuvien ja kohtausten indeksit alkavat nollasta.",
   "State": "Tila",
   "Send {{address}} to receive the current state. The reply is sent back to the sender as a bundle containing these messages:": "Lähetä {{address}} saadaksesi nykyisen tilan. Vastaus lähetetään takaisin lähettäjälle nippuna, joka sisältää nämä viestit:",
-  "Full documentation": "Täydellinen dokumentaatio",
   "Starting…": "Käynnistetään…",
   "Listening on {{addresses}}": "Kuunnellaan osoitteessa {{addresses}}",
   "Error: {{message}}": "Virhe: {{message}}",
-  "Remote control (OSC)": "Etäohjaus (OSC)",
   "Enable OSC": "Ota OSC käyttöön",
   "Control the app and receive its events from OSC tools such as TouchOSC, Companion or QLC+": "Ohjaa sovellusta ja vastaanota sen tapahtumia OSC-työkaluista, kuten TouchOSC, Companion tai QLC+",
   "How does it work?": "Miten se toimii?",
-  "Configuration, supported actions and events": "Määritykset, tuetut toiminnot ja tapahtumat",
   "Show help": "Näytä ohje",
   "Status": "Tila",
   "Protocol": "Protokolla",
@@ -558,5 +555,10 @@
   "Update channel": "Päivityskanava",
   "Beta versions give early access to new features but may be less stable": "Beetaversiot tarjoavat uudet ominaisuudet ennakkoon, mutta voivat olla epävakaampia",
   "Stable": "Vakaa",
-  "Beta": "Beeta"
+  "Beta": "Beeta",
+  "OSC": "OSC",
+  "What OSC is and how to configure it": "Mikä OSC on ja miten se määritetään",
+  "Supported messages": "Tuetut viestit",
+  "Addresses to control the app, receive its events and read its state": "Osoitteet sovelluksen ohjaamiseen, sen tapahtumien vastaanottamiseen ja sen tilan lukemiseen",
+  "Events": "Tapahtumat"
 }

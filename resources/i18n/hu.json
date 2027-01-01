@@ -529,15 +529,12 @@
   "Sent to the target host and port. Frame and scene indexes start at 0.": "A cél gazdagépre és portra kerülnek. A képkocka- és jelenetindexek 0-tól kezdődnek.",
   "State": "Állapot",
   "Send {{address}} to receive the current state. The reply is sent back to the sender as a bundle containing these messages:": "Küldje el a(z) {{address}} címet az aktuális állapot lekéréséhez. A válasz a küldőnek érkezik vissza egy csomagban, amely ezeket az üzeneteket tartalmazza:",
-  "Full documentation": "Teljes dokumentáció",
   "Starting…": "Indítás…",
   "Listening on {{addresses}}": "Figyelés: {{addresses}}",
   "Error: {{message}}": "Hiba: {{message}}",
-  "Remote control (OSC)": "Távvezérlés (OSC)",
   "Enable OSC": "OSC engedélyezése",
   "Control the app and receive its events from OSC tools such as TouchOSC, Companion or QLC+": "Vezérelje az alkalmazást és fogadja eseményeit OSC eszközökből, például TouchOSC, Companion vagy QLC+",
   "How does it work?": "Hogyan működik?",
-  "Configuration, supported actions and events": "Beállítás, támogatott műveletek és események",
   "Show help": "Súgó megjelenítése",
   "Status": "Állapot",
   "Protocol": "Protokoll",
@@ -558,5 +555,10 @@
   "Update channel": "Frissítési csatorna",
   "Beta versions give early access to new features but may be less stable": "A béta verziók korai hozzáférést adnak az új funkciókhoz, de kevésbé stabilak lehetnek",
   "Stable": "Stabil",
-  "Beta": "Béta"
+  "Beta": "Béta",
+  "OSC": "OSC",
+  "What OSC is and how to configure it": "Mi az OSC, és hogyan kell beállítani",
+  "Supported messages": "Támogatott üzenetek",
+  "Addresses to control the app, receive its events and read its state": "Címek az alkalmazás vezérléséhez, eseményeinek fogadásához és állapotának lekérdezéséhez",
+  "Events": "Események"
 }

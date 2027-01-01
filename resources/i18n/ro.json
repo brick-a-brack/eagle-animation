@@ -532,15 +532,12 @@
   "Sent to the target host and port. Frame and scene indexes start at 0.": "Trimise către gazda și portul țintă. Indexurile cadrelor și scenelor încep de la 0.",
   "State": "Stare",
   "Send {{address}} to receive the current state. The reply is sent back to the sender as a bundle containing these messages:": "Trimiteți {{address}} pentru a primi starea curentă. Răspunsul este trimis înapoi expeditorului ca pachet ce conține aceste mesaje:",
-  "Full documentation": "Documentație completă",
   "Starting…": "Pornire…",
   "Listening on {{addresses}}": "Ascultare pe {{addresses}}",
   "Error: {{message}}": "Eroare: {{message}}",
-  "Remote control (OSC)": "Control de la distanță (OSC)",
   "Enable OSC": "Activează OSC",
   "Control the app and receive its events from OSC tools such as TouchOSC, Companion or QLC+": "Controlați aplicația și primiți evenimentele ei din instrumente OSC precum TouchOSC, Companion sau QLC+",
   "How does it work?": "Cum funcționează?",
-  "Configuration, supported actions and events": "Configurare, acțiuni și evenimente acceptate",
   "Show help": "Afișează ajutorul",
   "Status": "Stare",
   "Protocol": "Protocol",
@@ -561,5 +558,10 @@
   "Update channel": "Canal de actualizare",
   "Beta versions give early access to new features but may be less stable": "Versiunile beta oferă acces timpuriu la funcții noi, dar pot fi mai puțin stabile",
   "Stable": "Stabilă",
-  "Beta": "Beta"
+  "Beta": "Beta",
+  "OSC": "OSC",
+  "What OSC is and how to configure it": "Ce este OSC și cum se configurează",
+  "Supported messages": "Mesaje acceptate",
+  "Addresses to control the app, receive its events and read its state": "Adrese pentru a controla aplicația, a primi evenimentele sale și a citi starea sa",
+  "Events": "Evenimente"
 }

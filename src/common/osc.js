@@ -1,8 +1,6 @@
 // Single source of truth for the OSC integration: used by the Electron backend, the help window and docs/OSC.md.
 // Descriptions are functions so i18next-scanner extracts them, the backend never calls them.
 
-export const OSC_DOC_LINK = 'https://github.com/brick-a-brack/eagle-animation/blob/master/docs/OSC.md';
-
 export const OSC_DEFAULT_SETTINGS = {
   OSC_ENABLED: false,
   OSC_PROTOCOL: 'udp', // udp | tcp
