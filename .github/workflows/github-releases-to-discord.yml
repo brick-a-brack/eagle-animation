@@ -6,15 +6,27 @@ jobs:
   github-releases-to-discord:
     runs-on: ubuntu-26.04
     steps:
-      - name: Checkout
+      - name: Checkout the Discord action
         uses: actions/checkout@v7
-      - name: GitHub Releases to Discord
-        uses: SethCohen/github-releases-to-discord@v1
         with:
-          webhook_url: ${{ secrets.WEBHOOK_URL }}
-          color: "4746981"
-          username: "Release Changelog"
-          avatar_url: "https://cdn.discordapp.com/avatars/1534611703713763410/52d2722d52e0b2e0b4c418408c90a51b.png"
-          content: "||@everyone||"
-          footer_title: "Changelog"
-          reduce_headings: true
+          repository: SethCohen/github-releases-to-discord
+          ref: v1
+      # Discord renders neither HTML nor images in embeds, so strip them from the release notes
+      - name: Clean release notes
+        run: |
+          jq '.release.body |= ((. // "")
+            | gsub("<!--(.|\\n)*?-->"; "")
+            | gsub("</?[a-zA-Z][a-zA-Z0-9-]*(\\s[^>]*)?/?>"; "")
+            | gsub("!\\[[^\\]]*\\]\\([^)]*\\)"; ""))' "$GITHUB_EVENT_PATH" > "$RUNNER_TEMP/release-event.json"
+      # Run as a script: with `uses`, the action always reads the original release body
+      - name: GitHub Releases to Discord
+        run: GITHUB_EVENT_PATH="$RUNNER_TEMP/release-event.json" node index.js
+        env:
+          INPUT_WEBHOOK_URL: ${{ secrets.WEBHOOK_URL }}
+          INPUT_COLOR: "4746981"
+          INPUT_USERNAME: "Release Changelog"
+          INPUT_AVATAR_URL: "https://cdn.discordapp.com/avatars/1534611703713763410/52d2722d52e0b2e0b4c418408c90a51b.png"
+          INPUT_CONTENT: "||@everyone||"
+          INPUT_FOOTER_TITLE: "Changelog"
+          INPUT_REDUCE_HEADINGS: "true"
+          INPUT_REMOVE_GITHUB_REFERENCE_LINKS: "false"
