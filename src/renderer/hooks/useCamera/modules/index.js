@@ -166,14 +166,18 @@ const reversePicture = async (picture, reverseX = false, reverseY = false) => {
   return outputCanvas;
 };
 
-const canvasToArrayBuffer = (canvas, mimeType = `image/png`) =>
+// A full-size PNG is far slower to encode and several times heavier than a JPEG
+const CAPTURE_MIME_TYPE = 'image/jpeg';
+const CAPTURE_JPEG_QUALITY = 0.95;
+
+const canvasToArrayBuffer = (canvas) =>
   new Promise((resolve) => {
     canvas?.toBlob(
       async (blob) => {
         return resolve(Buffer.from(await blob.arrayBuffer()));
       },
-      mimeType,
-      1
+      CAPTURE_MIME_TYPE,
+      CAPTURE_JPEG_QUALITY
     );
   });
 
@@ -209,17 +213,17 @@ export const takePicture = async (camera, nbFramesToTake = 1, reverseX = true, r
 
   // Merge frames
   if (bufferList.length > 1) {
-    finalCanvas = { type: 'image/png', buffer: await mergePictures(bufferList.map((e) => e?.buffer)) };
+    finalCanvas = { type: CAPTURE_MIME_TYPE, buffer: await mergePictures(bufferList.map((e) => e?.buffer)) };
   }
 
   // Reverse frame
   if (reverseX || reverseY) {
-    finalCanvas = { type: 'image/png', buffer: await reversePicture(finalCanvas.buffer, reverseX, reverseY) };
+    finalCanvas = { type: CAPTURE_MIME_TYPE, buffer: await reversePicture(finalCanvas.buffer, reverseX, reverseY) };
   }
 
   // Canvas to buffer
   if (finalCanvas?.buffer instanceof HTMLCanvasElement) {
-    finalCanvas.buffer = await canvasToArrayBuffer(finalCanvas.buffer, finalCanvas.type);
+    finalCanvas.buffer = await canvasToArrayBuffer(finalCanvas.buffer);
   }
 
   // Return data
