@@ -142,9 +142,6 @@
   "Other": "Iné",
   "Play / Pause": "Prehrať / Pauza",
   "Take picture": "Odfotiť obrázok",
-  "Take {{count}} picture_0": "Odfotiť {{count}} fotografií",
-  "Take {{count}} picture_1": "Odfotiť {{count}} fotografiu",
-  "Take {{count}} picture_2": "Odfotiť {{count}} fotografie",
   "Enable / Disable loop": "Aktivovať / Deaktivovať slučku",
   "Enable / Disable short play": "Aktivovať / Deaktivovať rýchle prehrávanie",
   "Delete frame": "Vymazať snímku",
@@ -227,7 +224,7 @@
   "Take {{count}} picture_one": "Odfotiť {{count}} fotografiu",
   "Take {{count}} picture_few": "Odfotiť {{count}} fotografie",
   "Take {{count}} picture_many": "Odfotiť {{count}} fotografie",
-  "Take {{count}} picture_other": "Odfotiť {{count}} fotografie",
+  "Take {{count}} picture_other": "Odfotiť {{count}} fotografií",
   "Sync list": "Zoznam synchronizácie",
   "Workshops features": "Funkcie pre dielne",
   "Enable workshop features": "Aktivovať funkcie pre dielne",
@@ -561,5 +558,11 @@
   "The target is on this computer: both ports must be different, two apps can not listen on the same port": "Cieľ je na tomto počítači: oba porty musia byť rôzne, dve aplikácie nemôžu počúvať na rovnakom porte",
   "Port on which events are sent": "Port, na ktorý sa odosielajú udalosti",
   "Send played frames": "Odosielať prehrávané snímky",
-  "Send an event for every frame displayed during playback, can generate a lot of traffic": "Odosielať udalosť pre každú snímku zobrazenú počas prehrávania, môže generovať veľkú prevádzku"
+  "Send an event for every frame displayed during playback, can generate a lot of traffic": "Odosielať udalosť pre každú snímku zobrazenú počas prehrávania, môže generovať veľkú prevádzku",
+  "Workshops": "Dielne",
+  "Saving...": "Ukladanie...",
+  "Update channel": "Kanál aktualizácií",
+  "Beta versions give early access to new features but may be less stable": "Beta verzie umožňujú skorší prístup k novým funkciám, ale môžu byť menej stabilné",
+  "Stable": "Stabilná",
+  "Beta": "Beta"
 }

@@ -142,8 +142,6 @@
   "Other": "Други",
   "Play / Pause": "Пускане / Пауза",
   "Take picture": "Заснемане на снимка",
-  "Take {{count}} picture": "Заснемане на {{count}} снимка",
-  "Take {{count}} picture_plural": "Заснемане на {{count}} снимки",
   "Enable / Disable loop": "Активиране / Деактивиране на цикъл",
   "Enable / Disable short play": "Активиране / Деактивиране на бързо възпроизвеждане",
   "Delete frame": "Изтриване на кадър",
@@ -223,8 +221,8 @@
   "Report on Github": "Докладвайте в Github",
   "Build: {{id}}": "Сборка: {{id}}",
   "Create new project": "Създай нов проект",
-  "Take {{count}} picture_one": "Запиши {{count}} снимка",
-  "Take {{count}} picture_other": "Запиши {{count}} снимки",
+  "Take {{count}} picture_one": "Заснемане на {{count}} снимка",
+  "Take {{count}} picture_other": "Заснемане на {{count}} снимки",
   "Sync list": "Списък за синхронизация",
   "Workshops features": "Функции за работилници",
   "Enable workshop features": "Активирайте функциите за работилници",
@@ -554,5 +552,11 @@
   "The target is on this computer: both ports must be different, two apps can not listen on the same port": "Целта е на този компютър: портовете трябва да са различни, две приложения не могат да слушат на един и същ порт",
   "Port on which events are sent": "Порт, към който се изпращат събитията",
   "Send played frames": "Изпращане на възпроизведените кадри",
-  "Send an event for every frame displayed during playback, can generate a lot of traffic": "Изпращане на събитие за всеки кадър, показан по време на възпроизвеждане, може да генерира голям трафик"
+  "Send an event for every frame displayed during playback, can generate a lot of traffic": "Изпращане на събитие за всеки кадър, показан по време на възпроизвеждане, може да генерира голям трафик",
+  "Workshops": "Работилници",
+  "Saving...": "Запазване...",
+  "Update channel": "Канал за актуализации",
+  "Beta versions give early access to new features but may be less stable": "Бета версиите дават ранен достъп до нови функции, но може да са по-малко стабилни",
+  "Stable": "Стабилна",
+  "Beta": "Бета"
 }

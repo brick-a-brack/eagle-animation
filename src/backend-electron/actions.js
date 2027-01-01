@@ -6,7 +6,6 @@ import { mkdirp } from 'mkdirp';
 import { join } from 'path-browserify';
 
 import { getEncodingProfile } from '../common/ffmpeg';
-import { CONTRIBUTE_REPOSITORY } from '../config';
 import { PROJECTS_PATH } from './config';
 import { uploadFile } from './core/api';
 import { clearCache, getCacheSize } from './core/cache';
@@ -14,6 +13,7 @@ import { setDiscordActivity } from './core/discord';
 import { exportProjectScene, exportSaveTemporaryBuffer, getSyncList, saveSyncList } from './core/export';
 import { applyOscSettings, getOscStatus, sendOscEvent, setOscState } from './core/osc';
 import { createProject, deleteProject, getProjectData, getProjectsList, projectSave, savePicture } from './core/projects';
+import { getLastVersions } from './core/releases';
 import { getCameraSettings, getSettings, saveCameraSettings, saveSettings } from './core/settings';
 import { getToucanCameraServerConfig, setToucanCameraServerConfig, stopToucanCameraServer } from './core/toucan';
 import { selectFile, selectFolder } from './core/utils';
@@ -91,12 +91,9 @@ const computeProject = (data) => {
 };
 
 const actions = {
-  GET_LAST_VERSION: async () => {
-    if (CONTRIBUTE_REPOSITORY) {
-      const res = await fetch(`https://raw.githubusercontent.com/${CONTRIBUTE_REPOSITORY}/master/package.json`).then((res) => res.json());
-      return { version: res?.version || null };
-    }
-    return { version: null };
+  GET_LAST_VERSIONS: async () => {
+    // The Store handles the updates itself
+    return process.windowsStore ? { stable: null, beta: null } : getLastVersions();
   },
   GET_PROJECTS: async () => {
     const projects = await getProjectsList(PROJECTS_PATH);
@@ -192,6 +189,7 @@ const actions = {
       'LOCAL_DATA_FOLDER',
       'CLEAR_CACHE',
       'OSC',
+      ...(process.windowsStore ? [] : ['UPDATE_CHANNEL']),
     ];
     return capabilities;
   },

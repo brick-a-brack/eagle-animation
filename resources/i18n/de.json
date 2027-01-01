@@ -142,8 +142,6 @@
   "Other": "Andere",
   "Play / Pause": "Abspielen / Pause",
   "Take picture": "Foto machen",
-  "Take {{count}} picture": "{{count}} Foto machen",
-  "Take {{count}} picture_plural": "{{count}} Fotos machen",
   "Enable / Disable loop": "Schleife aktivieren / deaktivieren",
   "Enable / Disable short play": "Schnelle Wiedergabe aktivieren / deaktivieren",
   "Delete frame": "Bild löschen",
@@ -238,8 +236,8 @@
   "Report on Github": "Auf Github melden",
   "Build: {{id}}": "Build: {{id}}",
   "Create new project": "Ein neues Projekt erstellen",
-  "Take {{count}} picture_one": "{{count}} Foto aufnehmen",
-  "Take {{count}} picture_other": "{{count}} Fotos aufnehmen",
+  "Take {{count}} picture_one": "{{count}} Foto machen",
+  "Take {{count}} picture_other": "{{count}} Fotos machen",
   "Sync list": "Sync-Liste",
   "Workshops features": "Funktionen für Workshops",
   "Enable workshop features": "Workshop-Funktionen aktivieren",
@@ -568,5 +566,11 @@
   "The target is on this computer: both ports must be different, two apps can not listen on the same port": "Das Ziel ist auf diesem Computer: Beide Ports müssen verschieden sein, zwei Apps können nicht auf demselben Port lauschen",
   "Port on which events are sent": "Port, an den Ereignisse gesendet werden",
   "Send played frames": "Abgespielte Bilder senden",
-  "Send an event for every frame displayed during playback, can generate a lot of traffic": "Sendet ein Ereignis für jedes während der Wiedergabe angezeigte Bild, kann viel Datenverkehr erzeugen"
+  "Send an event for every frame displayed during playback, can generate a lot of traffic": "Sendet ein Ereignis für jedes während der Wiedergabe angezeigte Bild, kann viel Datenverkehr erzeugen",
+  "Workshops": "Workshops",
+  "Saving...": "Speichern...",
+  "Update channel": "Update-Kanal",
+  "Beta versions give early access to new features but may be less stable": "Beta-Versionen bieten frühzeitigen Zugang zu neuen Funktionen, können aber weniger stabil sein",
+  "Stable": "Stabil",
+  "Beta": "Beta"
 }

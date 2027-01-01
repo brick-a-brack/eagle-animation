@@ -142,8 +142,6 @@
   "Other": "Άλλο",
   "Play / Pause": "Αναπαραγωγή / Παύση",
   "Take picture": "Λήψη φωτογραφίας",
-  "Take {{count}} picture": "Λήψη {{count}} φωτογραφίας",
-  "Take {{count}} picture_plural": "Λήψη {{count}} φωτογραφιών",
   "Enable / Disable loop": "Ενεργοποίηση / Απενεργοποίηση της επανάληψης",
   "Enable / Disable short play": "Ενεργοποίηση / Απενεργοποίηση της γρήγορης αναπαραγωγής",
   "Delete frame": "Διαγραφή καρέ",
@@ -223,8 +221,8 @@
   "Report on Github": "Αναφορά στο Github",
   "Build: {{id}}": "Δόμηση: {{id}}",
   "Create new project": "Δημιουργία νέου έργου",
-  "Take {{count}} picture_one": "Πάρε {{count}} φωτογραφία",
-  "Take {{count}} picture_other": "Πάρε {{count}} φωτογραφίες",
+  "Take {{count}} picture_one": "Λήψη {{count}} φωτογραφίας",
+  "Take {{count}} picture_other": "Λήψη {{count}} φωτογραφιών",
   "Sync list": "Λίστα συγχρονισμού",
   "Workshops features": "Χαρακτηριστικά για εργαστήρια",
   "Enable workshop features": "Ενεργοποίηση χαρακτηριστικών για τα εργαστήρια",
@@ -554,5 +552,11 @@
   "The target is on this computer: both ports must be different, two apps can not listen on the same port": "Ο προορισμός είναι σε αυτόν τον υπολογιστή: οι θύρες πρέπει να διαφέρουν, δύο εφαρμογές δεν μπορούν να ακούν στην ίδια θύρα",
   "Port on which events are sent": "Θύρα στην οποία αποστέλλονται τα συμβάντα",
   "Send played frames": "Αποστολή καρέ αναπαραγωγής",
-  "Send an event for every frame displayed during playback, can generate a lot of traffic": "Αποστολή συμβάντος για κάθε καρέ που εμφανίζεται κατά την αναπαραγωγή, μπορεί να δημιουργήσει πολλή κίνηση"
+  "Send an event for every frame displayed during playback, can generate a lot of traffic": "Αποστολή συμβάντος για κάθε καρέ που εμφανίζεται κατά την αναπαραγωγή, μπορεί να δημιουργήσει πολλή κίνηση",
+  "Workshops": "Εργαστήρια",
+  "Saving...": "Αποθήκευση...",
+  "Update channel": "Κανάλι ενημερώσεων",
+  "Beta versions give early access to new features but may be less stable": "Οι εκδόσεις beta προσφέρουν πρώιμη πρόσβαση σε νέες λειτουργίες, αλλά μπορεί να είναι λιγότερο σταθερές",
+  "Stable": "Σταθερή",
+  "Beta": "Beta"
 }

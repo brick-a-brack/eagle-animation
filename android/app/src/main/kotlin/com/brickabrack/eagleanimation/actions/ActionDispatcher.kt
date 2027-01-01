@@ -44,7 +44,7 @@ class ActionDispatcher(
         onEvent: (String, JSONObject) -> Unit = { _, _ -> },
     ): Any? {
         return when (action) {
-        "GET_LAST_VERSION" -> JSONObject().put("version", JSONObject.NULL)
+        "GET_LAST_VERSIONS" -> JSONObject().put("stable", JSONObject.NULL).put("beta", JSONObject.NULL)
 
         "GET_PROJECTS" -> {
             val arr = JSONArray()

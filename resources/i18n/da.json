@@ -142,8 +142,6 @@
   "Other": "Andet",
   "Play / Pause": "Afspil / Pause",
   "Take picture": "Tag et billede",
-  "Take {{count}} picture": "Tag {{count}} billede",
-  "Take {{count}} picture_plural": "Tag {{count}} billeder",
   "Enable / Disable loop": "Aktiver / Deaktiver loop",
   "Enable / Disable short play": "Aktiver / Deaktiver hurtig afspilning",
   "Delete frame": "Slet billede",
@@ -554,5 +552,11 @@
   "The target is on this computer: both ports must be different, two apps can not listen on the same port": "Målet er på denne computer: portene skal være forskellige, to apps kan ikke lytte på samme port",
   "Port on which events are sent": "Port, som hændelser sendes til",
   "Send played frames": "Send afspillede billeder",
-  "Send an event for every frame displayed during playback, can generate a lot of traffic": "Send en hændelse for hvert billede, der vises under afspilning, kan skabe meget trafik"
+  "Send an event for every frame displayed during playback, can generate a lot of traffic": "Send en hændelse for hvert billede, der vises under afspilning, kan skabe meget trafik",
+  "Workshops": "Workshops",
+  "Saving...": "Gemmer...",
+  "Update channel": "Opdateringskanal",
+  "Beta versions give early access to new features but may be less stable": "Betaversioner giver tidlig adgang til nye funktioner, men kan være mindre stabile",
+  "Stable": "Stabil",
+  "Beta": "Beta"
 }

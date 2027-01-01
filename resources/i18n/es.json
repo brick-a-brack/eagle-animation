@@ -142,8 +142,6 @@
   "Other": "Otro",
   "Play / Pause": "Reproducir / Pausar",
   "Take picture": "Tomar una foto",
-  "Take {{count}} picture": "Tomar {{count}} foto",
-  "Take {{count}} picture_plural": "Tomar {{count}} fotos",
   "Enable / Disable loop": "Activar / Desactivar bucle",
   "Enable / Disable short play": "Activar / Desactivar reproducción corta",
   "Delete frame": "Eliminar fotograma",
@@ -571,5 +569,11 @@
   "The target is on this computer: both ports must be different, two apps can not listen on the same port": "El destino está en este ordenador: los dos puertos deben ser diferentes, dos aplicaciones no pueden escuchar en el mismo puerto",
   "Port on which events are sent": "Puerto al que se envían los eventos",
   "Send played frames": "Enviar fotogramas reproducidos",
-  "Send an event for every frame displayed during playback, can generate a lot of traffic": "Envía un evento por cada fotograma mostrado durante la reproducción, puede generar mucho tráfico"
+  "Send an event for every frame displayed during playback, can generate a lot of traffic": "Envía un evento por cada fotograma mostrado durante la reproducción, puede generar mucho tráfico",
+  "Workshops": "Talleres",
+  "Saving...": "Guardando...",
+  "Update channel": "Canal de actualización",
+  "Beta versions give early access to new features but may be less stable": "Las versiones beta dan acceso anticipado a las nuevas funciones, pero pueden ser menos estables",
+  "Stable": "Estable",
+  "Beta": "Beta"
 }

@@ -142,8 +142,6 @@
   "Other": "Muu",
   "Play / Pause": "Toista / Tauko",
   "Take picture": "Ota kuva",
-  "Take {{count}} picture": "Ota {{count}} kuva",
-  "Take {{count}} picture_plural": "Ota {{count}} kuvaa",
   "Enable / Disable loop": "Aktivoi / Poista silmukka käytöstä",
   "Enable / Disable short play": "Aktivoi / Poista pikatoisto käytöstä",
   "Delete frame": "Poista ruutu",
@@ -554,5 +552,11 @@
   "The target is on this computer: both ports must be different, two apps can not listen on the same port": "Kohde on tällä tietokoneella: porttien on oltava eri, kaksi sovellusta ei voi kuunnella samaa porttia",
   "Port on which events are sent": "Portti, johon tapahtumat lähetetään",
   "Send played frames": "Lähetä toistetut kuvat",
-  "Send an event for every frame displayed during playback, can generate a lot of traffic": "Lähetä tapahtuma jokaisesta toiston aikana näytetystä kuvasta, voi tuottaa paljon liikennettä"
+  "Send an event for every frame displayed during playback, can generate a lot of traffic": "Lähetä tapahtuma jokaisesta toiston aikana näytetystä kuvasta, voi tuottaa paljon liikennettä",
+  "Workshops": "Työpajat",
+  "Saving...": "Tallennetaan...",
+  "Update channel": "Päivityskanava",
+  "Beta versions give early access to new features but may be less stable": "Beetaversiot tarjoavat uudet ominaisuudet ennakkoon, mutta voivat olla epävakaampia",
+  "Stable": "Vakaa",
+  "Beta": "Beeta"
 }

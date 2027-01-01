@@ -107,6 +107,13 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
+      # Unsigned: Microsoft signs it once submitted, so it only installs from the Store.
+      # Older tags do not have this script, hence --if-present.
+      - name: Packaging Windows (Microsoft Store)
+        run: npm run build:win:store --if-present
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
       - name: Upload files
         uses: actions/upload-artifact@v7
         with:

@@ -142,8 +142,6 @@
   "Other": "Övrigt",
   "Play / Pause": "Spela / Pausa",
   "Take picture": "Ta bild",
-  "Take {{count}} picture": "Ta {{count}} bild",
-  "Take {{count}} picture_plural": "Ta {{count}} bilder",
   "Enable / Disable loop": "Aktivera / Inaktivera loop",
   "Enable / Disable short play": "Aktivera / Inaktivera snabb uppspelning",
   "Delete frame": "Radera bildruta",
@@ -554,5 +552,11 @@
   "The target is on this computer: both ports must be different, two apps can not listen on the same port": "Målet finns på den här datorn: portarna måste vara olika, två appar kan inte lyssna på samma port",
   "Port on which events are sent": "Port som händelser skickas till",
   "Send played frames": "Skicka uppspelade bilder",
-  "Send an event for every frame displayed during playback, can generate a lot of traffic": "Skicka en händelse för varje bild som visas under uppspelning, kan generera mycket trafik"
+  "Send an event for every frame displayed during playback, can generate a lot of traffic": "Skicka en händelse för varje bild som visas under uppspelning, kan generera mycket trafik",
+  "Workshops": "Workshops",
+  "Saving...": "Sparar...",
+  "Update channel": "Uppdateringskanal",
+  "Beta versions give early access to new features but may be less stable": "Betaversioner ger tidig tillgång till nya funktioner men kan vara mindre stabila",
+  "Stable": "Stabil",
+  "Beta": "Beta"
 }

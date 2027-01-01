@@ -64,6 +64,21 @@
   width: 90px;
 }
 
+.errorContainer {
+  color: var(--color-white);
+  font-size: var(--font-size-4);
+  max-width: 100%;
+  text-align: center;
+}
+
+.errorDetails {
+  font-size: var(--font-size-6);
+  margin-top: var(--space-huge);
+  overflow-wrap: anywhere;
+  user-select: text;
+  white-space: pre-wrap;
+}
+
 .loader {
   animation: 1s linear infinite rotate;
   background: var(--color-primary);

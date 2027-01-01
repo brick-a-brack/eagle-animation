@@ -1,0 +1,31 @@
+# Microsoft Store build: an unsigned AppX, signed by Microsoft once submitted.
+# The appx target is set by the npm script: one listed here would be added to the inherited ones.
+extends: ./electron-builder.yaml
+
+directories:
+  # Tiles and icons are picked up from windows-store/appx
+  buildResources: windows-store
+
+# Leftovers of the other local builds, added to the inherited list
+files:
+  - "!out/web/**"
+  - "!out/promo/**"
+
+appx:
+  artifactName: Eagle-Animation-${version}-win-store.${ext}
+  # From Partner Center > Product identity, the Store rejects any other value.
+  identityName: BrickBrack.EagleAnimation
+  publisher: CN=0D38CC4F-3F82-4D05-9D40-88754C7230F5
+  publisherDisplayName: Brick à Brack
+  applicationId: EagleAnimation
+  displayName: Eagle Animation
+  backgroundColor: transparent
+  minVersion: 10.0.17763.0
+  maxVersionTested: 10.0.26100.0
+  capabilities:
+    - runFullTrust
+    - internetClient
+    - webcam
+    - microphone
+  # Same list as src/config.js, minus Esperanto which the Store does not support
+  languages: [en-US, fr-FR, de-DE, es-ES, it-IT, pl-PL, pt-PT, bg-BG, cs-CZ, da-DK, el-GR, hr-HR, lv-LV, lt-LT, hu-HU, nl-NL, ro-RO, sk-SK, sl-SI, fi-FI, sv-SE, ru-RU]

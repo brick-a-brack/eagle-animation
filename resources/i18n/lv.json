@@ -142,9 +142,6 @@
   "Other": "Cits",
   "Play / Pause": "Atskaņot / Pauze",
   "Take picture": "Uzņemt foto",
-  "Take {{count}} picture_0": "Uzņemt {{count}} fotogrāfijas",
-  "Take {{count}} picture_1": "Uzņemt {{count}} fotogrāfiju",
-  "Take {{count}} picture_2": "Uzņemt {{count}} fotogrāfijas",
   "Enable / Disable loop": "Iespējot / Atspējot ciklu",
   "Enable / Disable short play": "Iespējot / Atspējot īsu atskaņošanu",
   "Delete frame": "Dzēst kadru",
@@ -224,8 +221,8 @@
   "Report on Github": "Ziņot Github",
   "Build: {{id}}": "Būvēt: {{id}}",
   "Create new project": "Izveidot jaunu projektu",
-  "Take {{count}} picture_zero": "Uzņemt {{count}} foto",
-  "Take {{count}} picture_one": "Uzņemt {{count}} foto",
+  "Take {{count}} picture_zero": "Uzņemt {{count}} fotogrāfijas",
+  "Take {{count}} picture_one": "Uzņemt {{count}} fotogrāfiju",
   "Take {{count}} picture_other": "Uzņemt {{count}} fotogrāfijas",
   "Sync list": "Sinhrinizācijas saraksts",
   "Workshops features": "Darbnīcu funkcionalitāte",
@@ -558,5 +555,11 @@
   "The target is on this computer: both ports must be different, two apps can not listen on the same port": "Mērķis ir šajā datorā: abiem portiem jābūt atšķirīgiem, divas lietotnes nevar klausīties vienā portā",
   "Port on which events are sent": "Ports, uz kuru tiek sūtīti notikumi",
   "Send played frames": "Sūtīt atskaņotos kadrus",
-  "Send an event for every frame displayed during playback, can generate a lot of traffic": "Sūtīt notikumu par katru kadru, kas parādīts atskaņošanas laikā, var radīt lielu datplūsmu"
+  "Send an event for every frame displayed during playback, can generate a lot of traffic": "Sūtīt notikumu par katru kadru, kas parādīts atskaņošanas laikā, var radīt lielu datplūsmu",
+  "Workshops": "Darbnīcas",
+  "Saving...": "Saglabā...",
+  "Update channel": "Atjauninājumu kanāls",
+  "Beta versions give early access to new features but may be less stable": "Beta versijas sniedz agrīnu piekļuvi jaunām funkcijām, bet var būt mazāk stabilas",
+  "Stable": "Stabila",
+  "Beta": "Beta"
 }

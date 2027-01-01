@@ -141,8 +141,6 @@
   "Other": "Other",
   "Play / Pause": "Play / Pause",
   "Take picture": "Take picture",
-  "Take {{count}} picture": "Take {{count}} picture",
-  "Take {{count}} picture_plural": "Take {{count}} picture",
   "Enable / Disable loop": "Enable / Disable loop",
   "Enable / Disable short play": "Enable / Disable short play",
   "Delete frame": "Delete frame",
@@ -575,5 +573,11 @@
   "The target is on this computer: both ports must be different, two apps can not listen on the same port": "The target is on this computer: both ports must be different, two apps can not listen on the same port",
   "Port on which events are sent": "Port on which events are sent",
   "Send played frames": "Send played frames",
-  "Send an event for every frame displayed during playback, can generate a lot of traffic": "Send an event for every frame displayed during playback, can generate a lot of traffic"
+  "Send an event for every frame displayed during playback, can generate a lot of traffic": "Send an event for every frame displayed during playback, can generate a lot of traffic",
+  "Workshops": "Workshops",
+  "Saving...": "Saving...",
+  "Update channel": "Update channel",
+  "Beta versions give early access to new features but may be less stable": "Beta versions give early access to new features but may be less stable",
+  "Stable": "Stable",
+  "Beta": "Beta"
 }
