@@ -39,6 +39,10 @@ import kotlin.coroutines.resume
  */
 object ToucanCameraServer {
 
+    init {
+        CameraServerService.watchesOrientation = false
+    }
+
     private const val TAG = "ToucanCameraServer"
     private const val LOOPBACK = "127.0.0.1"
 
@@ -77,10 +81,6 @@ object ToucanCameraServer {
         val useService = expose && hasCameraPermission(context)
 
         if (useService) {
-            // The service watches the orientation itself, so the app's own watcher
-            // has to go first or the two would fight over the native value. A
-            // hand-over, not a stop: the orientation already reported stays in force.
-            DeviceOrientationWatcher.handOver()
             startAsService(context)
         } else {
             // Running in the service: stopping it releases the native server too, so
@@ -89,8 +89,9 @@ object ToucanCameraServer {
                 stopService(context)
             }
             startInProcess()
-            DeviceOrientationWatcher.start(context)
         }
+        // Either way the rotation follows the app's, never the accelerometer.
+        AppRotationWatcher.start()
 
         return getConfig()
     }
@@ -150,7 +151,7 @@ object ToucanCameraServer {
         } else {
             stopInProcess()
         }
-        DeviceOrientationWatcher.stop()
+        AppRotationWatcher.stop()
         return getConfig()
     }
 
@@ -180,7 +181,7 @@ object ToucanCameraServer {
             }
             else -> false
         }
-        DeviceOrientationWatcher.stop()
+        AppRotationWatcher.stop()
         return wasRunning
     }
 

@@ -169,6 +169,11 @@ class CameraServerService : Service() {
         var isServiceRunning = false
             private set
 
+        // Off when the host reports the rotation itself, so the two do not fight over it.
+        @Volatile
+        @JvmStatic
+        var watchesOrientation = true
+
         // Invoked once, on the main thread, when the matching call resolves. An
         // AtomicReference (not a list): a second start/stop before the first
         // resolves supersedes it, which is also what the caller would expect.
@@ -289,7 +294,7 @@ class CameraServerService : Service() {
     }
 
     private fun startWatchingOrientation() {
-        if (orientationListener != null) return
+        if (!watchesOrientation || orientationListener != null) return
         val listener = object : OrientationEventListener(this) {
             override fun onOrientationChanged(orientation: Int) {
                 val next = quantizeOrientation(orientation, reportedOrientation)
@@ -307,6 +312,8 @@ class CameraServerService : Service() {
     }
 
     private fun stopWatchingOrientation() {
+        // Nothing to undo when the host owns the rotation: it clears it itself.
+        if (orientationListener == null) return
         orientationListener?.disable()
         orientationListener = null
         reportedOrientation = OrientationEventListener.ORIENTATION_UNKNOWN
