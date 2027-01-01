@@ -371,7 +371,6 @@
   "Project name": "Название проекта",
   "Delete project": "Удалить проект",
   "General": "Общий",
-  "Playback and navigation": "Воспроизведение и навигация",
   "Grid and ratio": "Сетка и соотношение",
   "Preview of your grid and ratio settings": "Предварительный просмотр ваших настроек сетки и соотношения",
   "Grid will not display with current settings": "Сетка не будет отображаться с текущими настройками",
@@ -490,7 +489,7 @@
   "In queue (#{{position}})": "В очереди (№{{position}})",
   "In queue": "В очереди",
   "Waiting for next sync": "Ожидает следующей синхронизации",
-  "{{queued}} in queue": "В очереди: {{queued}}",
+  "{{queued}} in queue": "В очереди: {{queued}}",
   "View": "Вид",
   "Back to home": "На главную",
   "Capture started (count > 1 for multiple pictures)": "Съёмка начата (count > 1 для нескольких снимков)",

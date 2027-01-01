@@ -379,7 +379,6 @@
   "Frame actions": "Bildaktionen",
   "Project name": "Projektname",
   "General": "Allgemein",
-  "Playback and navigation": "Wiedergabe und Navigation",
   "Grid and ratio": "Raster und Verhältnis",
   "Preview of your grid and ratio settings": "Vorschau Ihrer Raster- und Verhältnis-Einstellungen",
   "Grid will not display with current settings": "Das Raster wird mit den aktuellen Einstellungen nicht angezeigt",
@@ -498,7 +497,7 @@
   "In queue (#{{position}})": "In Warteschlange (Nr. {{position}})",
   "In queue": "In Warteschlange",
   "Waiting for next sync": "Wartet auf nächste Synchronisierung",
-  "{{queued}} in queue": "{{queued}} in Warteschlange",
+  "{{queued}} in queue": "{{queued}} in Warteschlange",
   "View": "Ansicht",
   "Back to home": "Zurück zur Startseite",
   "Capture started (count > 1 for multiple pictures)": "Aufnahme gestartet (count > 1 für mehrere Bilder)",

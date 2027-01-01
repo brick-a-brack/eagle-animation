@@ -365,7 +365,6 @@
   "Project name": "Projektnamn",
   "Delete project": "Ta bort projekt",
   "General": "Allmänt",
-  "Playback and navigation": "Uppspelning och navigering",
   "Grid and ratio": "Rutnät och förhållande",
   "Preview of your grid and ratio settings": "Förhandsgranskning av dina inställningar för rutnät och förhållande",
   "Grid will not display with current settings": "Rutnätet kommer inte att visas med nuvarande inställningar",
@@ -484,7 +483,7 @@
   "In queue (#{{position}})": "I kö (nr {{position}})",
   "In queue": "I kö",
   "Waiting for next sync": "Väntar på nästa synkronisering",
-  "{{queued}} in queue": "{{queued}} i kö",
+  "{{queued}} in queue": "{{queued}} i kö",
   "View": "Visa",
   "Back to home": "Tillbaka till startsidan",
   "Capture started (count > 1 for multiple pictures)": "Tagning startad (antal > 1 för flera bilder)",

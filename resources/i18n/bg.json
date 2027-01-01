@@ -365,7 +365,6 @@
   "Project name": "Име на проекта",
   "Delete project": "Изтриване на проекта",
   "General": "Общо",
-  "Playback and navigation": "Възпроизвеждане и навигация",
   "Grid and ratio": "Мрежа и съотношение",
   "Preview of your grid and ratio settings": "Преглед на настройките на вашата мрежа и съотношение",
   "Grid will not display with current settings": "Мрежата няма да се показва с текущите настройки",
@@ -484,7 +483,7 @@
   "In queue (#{{position}})": "На опашка (№{{position}})",
   "In queue": "На опашка",
   "Waiting for next sync": "Изчаква следващата синхронизация",
-  "{{queued}} in queue": "{{queued}} на опашка",
+  "{{queued}} in queue": "{{queued}} на опашка",
   "View": "Изглед",
   "Back to home": "Към началото",
   "Capture started (count > 1 for multiple pictures)": "Заснемането започна (count > 1 за няколко снимки)",

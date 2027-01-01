@@ -368,7 +368,6 @@
   "Project name": "Naziv projekta",
   "Delete project": "Izbriši projekt",
   "General": "Općenito",
-  "Playback and navigation": "Reprodukcija i navigacija",
   "Grid and ratio": "Mreža i omjer",
   "Preview of your grid and ratio settings": "Pregled vaših postavki mreže i omjera",
   "Grid will not display with current settings": "Mreža se neće prikazati s trenutnim postavkama",
@@ -487,7 +486,7 @@
   "In queue (#{{position}})": "U redu čekanja (br. {{position}})",
   "In queue": "U redu čekanja",
   "Waiting for next sync": "Čeka sljedeću sinkronizaciju",
-  "{{queued}} in queue": "U redu čekanja: {{queued}}",
+  "{{queued}} in queue": "U redu čekanja: {{queued}}",
   "View": "Prikaz",
   "Back to home": "Natrag na početnu",
   "Capture started (count > 1 for multiple pictures)": "Snimanje započeto (count > 1 za više slika)",

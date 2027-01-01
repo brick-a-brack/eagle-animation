@@ -390,7 +390,6 @@
   "Frame actions": "Kadrų veiksmai",
   "Project name": "Projekto pavadinimas",
   "General": "Bendras",
-  "Playback and navigation": "Atlikimas ir naršymas",
   "Grid and ratio": "Tinklelis ir santykis",
   "Preview of your grid and ratio settings": "Jūsų tinklelio ir santykio nustatymų peržiūra",
   "Grid will not display with current settings": "Tinklelis nesirodys su dabartiniais nustatymais",
@@ -509,7 +508,7 @@
   "In queue (#{{position}})": "Eilėje (Nr. {{position}})",
   "In queue": "Eilėje",
   "Waiting for next sync": "Laukiama kito sinchronizavimo",
-  "{{queued}} in queue": "Eilėje: {{queued}}",
+  "{{queued}} in queue": "Eilėje: {{queued}}",
   "View": "Rodinys",
   "Back to home": "Grįžti į pradžią",
   "Capture started (count > 1 for multiple pictures)": "Fotografavimas pradėtas (count > 1 keliems kadrams)",

@@ -382,7 +382,6 @@
   "Frame actions": "Azioni sul fotogramma",
   "Project name": "Nome del progetto",
   "General": "Generale",
-  "Playback and navigation": "Riproduzione e navigazione",
   "Grid and ratio": "Griglia e rapporto",
   "Preview of your grid and ratio settings": "Anteprima delle impostazioni di griglia e rapporto",
   "Grid will not display with current settings": "La griglia non verrà visualizzata con le impostazioni attuali",
@@ -501,7 +500,7 @@
   "In queue (#{{position}})": "In coda (n. {{position}})",
   "In queue": "In coda",
   "Waiting for next sync": "In attesa della prossima sincronizzazione",
-  "{{queued}} in queue": "{{queued}} in coda",
+  "{{queued}} in queue": "{{queued}} in coda",
   "View": "Visualizzazione",
   "Back to home": "Torna alla home",
   "Capture started (count > 1 for multiple pictures)": "Acquisizione avviata (count > 1 per più foto)",

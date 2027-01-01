@@ -382,7 +382,6 @@
   "Frame actions": "Acciones en el fotograma",
   "Project name": "Nombre del proyecto",
   "General": "General",
-  "Playback and navigation": "Reproducción y navegación",
   "Grid and ratio": "Cuadrícula y proporción",
   "Preview of your grid and ratio settings": "Vista previa de tus configuraciones de cuadrícula y proporción",
   "Grid will not display with current settings": "La cuadrícula no se mostrará con la configuración actual",
@@ -501,7 +500,7 @@
   "In queue (#{{position}})": "En cola (n.º {{position}})",
   "In queue": "En cola",
   "Waiting for next sync": "Esperando la próxima sincronización",
-  "{{queued}} in queue": "{{queued}} en cola",
+  "{{queued}} in queue": "{{queued}} en cola",
   "View": "Vista",
   "Back to home": "Volver al inicio",
   "Capture started (count > 1 for multiple pictures)": "Captura iniciada (count > 1 para varias fotos)",

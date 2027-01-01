@@ -368,7 +368,6 @@
   "Project name": "Projekta nosaukums",
   "Delete project": "Dzēst projektu",
   "General": "Vispārējais",
-  "Playback and navigation": "Atskaņošana un navigācija",
   "Grid and ratio": "Tīkls un attiecība",
   "Preview of your grid and ratio settings": "Jūsu tīkla un attiecību iestatījumu priekšskatījums",
   "Grid will not display with current settings": "Tīkls netiks rādīts ar pašreizējiem iestatījumiem",
@@ -487,7 +486,7 @@
   "In queue (#{{position}})": "Rindā (Nr. {{position}})",
   "In queue": "Rindā",
   "Waiting for next sync": "Gaida nākamo sinhronizāciju",
-  "{{queued}} in queue": "Rindā: {{queued}}",
+  "{{queued}} in queue": "Rindā: {{queued}}",
   "View": "Skats",
   "Back to home": "Atpakaļ uz sākumu",
   "Capture started (count > 1 for multiple pictures)": "Uzņemšana sākta (skaits > 1 vairākiem attēliem)",

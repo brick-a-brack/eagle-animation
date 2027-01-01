@@ -399,7 +399,6 @@
   "Onion blending": "Onion blending",
   "Project name": "Project name",
   "General": "General",
-  "Playback and navigation": "Playback and navigation",
   "Grid and ratio": "Grid and ratio",
   "Preview of your grid and ratio settings": "Preview of your grid and ratio settings",
   "Grid will not display with current settings": "Grid will not display with current settings",
@@ -505,7 +504,7 @@
   "In queue (#{{position}})": "In queue (#{{position}})",
   "In queue": "In queue",
   "Waiting for next sync": "Waiting for next sync",
-  "{{queued}} in queue": "{{queued}} in queue",
+  "{{queued}} in queue": "{{queued}} in queue",
   "View": "View",
   "Back to home": "Back to home",
   "Capture started (count > 1 for multiple pictures)": "Capture started (count > 1 for multiple pictures)",

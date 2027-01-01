@@ -371,7 +371,6 @@
   "Project name": "Názov projektu",
   "Delete project": "Odstrániť projekt",
   "General": "Všeobecné",
-  "Playback and navigation": "Prehrávanie a navigácia",
   "Grid and ratio": "Mriežka a pomer",
   "Preview of your grid and ratio settings": "Náhľad vašich nastavení mriežky a pomeru",
   "Grid will not display with current settings": "Mriežka sa s aktuálnymi nastaveniami nezobrazí",
@@ -490,7 +489,7 @@
   "In queue (#{{position}})": "V poradí (č. {{position}})",
   "In queue": "V poradí",
   "Waiting for next sync": "Čaká na ďalšiu synchronizáciu",
-  "{{queued}} in queue": "V poradí: {{queued}}",
+  "{{queued}} in queue": "V poradí: {{queued}}",
   "View": "Zobrazenie",
   "Back to home": "Späť na úvod",
   "Capture started (count > 1 for multiple pictures)": "Snímanie spustené (count > 1 pre viac snímok)",

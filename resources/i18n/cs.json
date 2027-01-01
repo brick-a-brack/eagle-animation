@@ -371,7 +371,6 @@
   "Project name": "Název projektu",
   "Delete project": "Smazat projekt",
   "General": "Obecné",
-  "Playback and navigation": "Přehrávání a navigace",
   "Grid and ratio": "Mřížka a poměr",
   "Preview of your grid and ratio settings": "Náhled vašich nastavení mřížky a poměru",
   "Grid will not display with current settings": "Mřížka se s aktuálními nastaveními nezobrazí",
@@ -490,7 +489,7 @@
   "In queue (#{{position}})": "Ve frontě (č. {{position}})",
   "In queue": "Ve frontě",
   "Waiting for next sync": "Čeká na další synchronizaci",
-  "{{queued}} in queue": "Ve frontě: {{queued}}",
+  "{{queued}} in queue": "Ve frontě: {{queued}}",
   "View": "Zobrazení",
   "Back to home": "Zpět na úvod",
   "Capture started (count > 1 for multiple pictures)": "Snímání zahájeno (count > 1 pro více snímků)",

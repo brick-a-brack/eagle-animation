@@ -365,7 +365,6 @@
   "Project name": "Όνομα έργου",
   "Delete project": "Διαγραφή έργου",
   "General": "Γενικά",
-  "Playback and navigation": "Αναπαραγωγή και πλοήγηση",
   "Grid and ratio": "Πλέγμα και αναλογία",
   "Preview of your grid and ratio settings": "Προεπισκόπηση των ρυθμίσεων πλέγματος και αναλογίας σας",
   "Grid will not display with current settings": "Το πλέγμα δεν θα εμφανιστεί με τις τρέχουσες ρυθμίσεις",
@@ -484,7 +483,7 @@
   "In queue (#{{position}})": "Σε αναμονή (#{{position}})",
   "In queue": "Σε αναμονή",
   "Waiting for next sync": "Αναμονή για τον επόμενο συγχρονισμό",
-  "{{queued}} in queue": "{{queued}} σε αναμονή",
+  "{{queued}} in queue": "{{queued}} σε αναμονή",
   "View": "Προβολή",
   "Back to home": "Επιστροφή στην αρχική",
   "Capture started (count > 1 for multiple pictures)": "Η λήψη ξεκίνησε (count > 1 για πολλές φωτογραφίες)",

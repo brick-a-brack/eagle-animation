@@ -379,7 +379,6 @@
   "Frame actions": "Kadroagadoj",
   "Project name": "Projekto-nomo",
   "General": "Ĝenerala",
-  "Playback and navigation": "Ludado kaj navigado",
   "Grid and ratio": "Grido kaj proporcio",
   "Preview of your grid and ratio settings": "Antaŭvido de viaj grido kaj proporciaj agordoj",
   "Grid will not display with current settings": "Grido ne montros kun nunaj agordoj",
@@ -498,7 +497,7 @@
   "In queue (#{{position}})": "En vico (n-ro {{position}})",
   "In queue": "En vico",
   "Waiting for next sync": "Atendante la sekvan sinkronigon",
-  "{{queued}} in queue": "{{queued}} en vico",
+  "{{queued}} in queue": "{{queued}} en vico",
   "View": "Vido",
   "Back to home": "Reen al la hejmpaĝo",
   "Capture started (count > 1 for multiple pictures)": "Kaptado komenciĝis (nombro > 1 por pluraj bildoj)",

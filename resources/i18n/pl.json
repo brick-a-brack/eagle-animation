@@ -385,7 +385,6 @@
   "Frame actions": "Akcje na klatce",
   "Project name": "Nazwa projektu",
   "General": "Ogólny",
-  "Playback and navigation": "Odtwarzanie i nawigacja",
   "Grid and ratio": "Siatka i proporcje",
   "Preview of your grid and ratio settings": "Podgląd ustawień siatki i proporcji",
   "Grid will not display with current settings": "Siatka nie będzie wyświetlana z aktualnymi ustawieniami",
@@ -504,7 +503,7 @@
   "In queue (#{{position}})": "W kolejce (nr {{position}})",
   "In queue": "W kolejce",
   "Waiting for next sync": "Oczekuje na następną synchronizację",
-  "{{queued}} in queue": "W kolejce: {{queued}}",
+  "{{queued}} in queue": "W kolejce: {{queued}}",
   "View": "Widok",
   "Back to home": "Powrót do strony głównej",
   "Capture started (count > 1 for multiple pictures)": "Rozpoczęto przechwytywanie (count > 1 dla wielu zdjęć)",

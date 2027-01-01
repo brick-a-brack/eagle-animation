@@ -365,7 +365,6 @@
   "Project name": "Projektin nimi",
   "Delete project": "Poista projekti",
   "General": "Yleinen",
-  "Playback and navigation": "Toisto ja navigointi",
   "Grid and ratio": "Ruudukko ja suhde",
   "Preview of your grid and ratio settings": "Esikatselu ruudukko- ja suhdeasetuksistasi",
   "Grid will not display with current settings": "Ruudukko ei näy nykyisillä asetuksilla",
@@ -484,7 +483,7 @@
   "In queue (#{{position}})": "Jonossa (nro {{position}})",
   "In queue": "Jonossa",
   "Waiting for next sync": "Odottaa seuraavaa synkronointia",
-  "{{queued}} in queue": "Jonossa: {{queued}}",
+  "{{queued}} in queue": "Jonossa: {{queued}}",
   "View": "Näkymä",
   "Back to home": "Takaisin etusivulle",
   "Capture started (count > 1 for multiple pictures)": "Kuvaus aloitettu (määrä > 1 useille kuville)",

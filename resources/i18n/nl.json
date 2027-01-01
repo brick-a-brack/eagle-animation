@@ -365,7 +365,6 @@
   "Project name": "Projectnaam",
   "Delete project": "Verwijder project",
   "General": "Algemeen",
-  "Playback and navigation": "Afspelen en navigatie",
   "Grid and ratio": "Raster en verhouding",
   "Preview of your grid and ratio settings": "Voorbeeld van uw raster- en verhoudingsinstellingen",
   "Grid will not display with current settings": "Raster wordt niet weergegeven met de huidige instellingen",
@@ -484,7 +483,7 @@
   "In queue (#{{position}})": "In wachtrij (#{{position}})",
   "In queue": "In wachtrij",
   "Waiting for next sync": "Wacht op volgende synchronisatie",
-  "{{queued}} in queue": "{{queued}} in wachtrij",
+  "{{queued}} in queue": "{{queued}} in wachtrij",
   "View": "Weergave",
   "Back to home": "Terug naar start",
   "Capture started (count > 1 for multiple pictures)": "Opname gestart (count > 1 voor meerdere foto's)",

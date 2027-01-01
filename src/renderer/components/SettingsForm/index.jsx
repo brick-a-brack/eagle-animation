@@ -142,7 +142,7 @@ const SettingsForm = ({ settings = {}, onUpdate = () => {}, section = null, onSe
     },
     {
       id: 'playback',
-      label: t('Playback and navigation'),
+      label: t('Playback'),
       icon: faPlay,
       content: (
         <>

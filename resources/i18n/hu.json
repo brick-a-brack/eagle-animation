@@ -365,7 +365,6 @@
   "Project name": "Projekt neve",
   "Delete project": "Projekt törlése",
   "General": "Általános",
-  "Playback and navigation": "Lejátszás és navigáció",
   "Grid and ratio": "Rács és arány",
   "Preview of your grid and ratio settings": "A rács és arány beállításainak előnézete",
   "Grid will not display with current settings": "A rács a jelenlegi beállításokkal nem jelenik meg",
@@ -484,7 +483,7 @@
   "In queue (#{{position}})": "Sorban ({{position}}.)",
   "In queue": "Sorban",
   "Waiting for next sync": "Várakozás a következő szinkronizálásra",
-  "{{queued}} in queue": "{{queued}} sorban",
+  "{{queued}} in queue": "{{queued}} sorban",
   "View": "Nézet",
   "Back to home": "Vissza a kezdőlapra",
   "Capture started (count > 1 for multiple pictures)": "Felvétel elindult (count > 1 több képhez)",

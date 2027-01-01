@@ -365,7 +365,6 @@
   "Project name": "Projekt navn",
   "Delete project": "Slet projekt",
   "General": "Generelt",
-  "Playback and navigation": "Afspilning og navigation",
   "Grid and ratio": "Gitter og forhold",
   "Preview of your grid and ratio settings": "Forhåndsvisning af dine gitter- og forholdsindstillinger",
   "Grid will not display with current settings": "Gitteret vises ikke med de nuværende indstillinger",
@@ -484,7 +483,7 @@
   "In queue (#{{position}})": "I kø (nr. {{position}})",
   "In queue": "I kø",
   "Waiting for next sync": "Venter på næste synkronisering",
-  "{{queued}} in queue": "{{queued}} i kø",
+  "{{queued}} in queue": "{{queued}} i kø",
   "View": "Vis",
   "Back to home": "Tilbage til forsiden",
   "Capture started (count > 1 for multiple pictures)": "Optagelse startet (antal > 1 for flere billeder)",
