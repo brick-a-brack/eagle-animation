@@ -475,5 +475,9 @@
   "Automatic rotation": "Automatikus elfordulás",
   "Rotation": "Elfordulás",
   "Workshops": "Műhelyek",
-  "Saving...": "Mentés..."
+  "Saving...": "Mentés...",
+  "Update channel": "Frissítési csatorna",
+  "Beta versions give early access to new features but may be less stable": "A béta verziók korai hozzáférést adnak az új funkciókhoz, de kevésbé stabilak lehetnek",
+  "Stable": "Stabil",
+  "Beta": "Béta"
 }

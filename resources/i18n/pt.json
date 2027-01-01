@@ -492,5 +492,9 @@
   "Automatic rotation": "Rotação automática",
   "Rotation": "Rotação",
   "Workshops": "Oficinas",
-  "Saving...": "A guardar..."
+  "Saving...": "A guardar...",
+  "Update channel": "Canal de atualização",
+  "Beta versions give early access to new features but may be less stable": "As versões beta dão acesso antecipado a novas funcionalidades, mas podem ser menos estáveis",
+  "Stable": "Estável",
+  "Beta": "Beta"
 }

@@ -482,5 +482,9 @@
   "Automatic rotation": "Samodejno vrtenje",
   "Rotation": "Vrtenje",
   "Workshops": "Delavnice",
-  "Saving...": "Shranjevanje..."
+  "Saving...": "Shranjevanje...",
+  "Update channel": "Kanal posodobitev",
+  "Beta versions give early access to new features but may be less stable": "Različice beta omogočajo zgodnji dostop do novih funkcij, vendar so lahko manj stabilne",
+  "Stable": "Stabilna",
+  "Beta": "Beta"
 }

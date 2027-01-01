@@ -478,5 +478,9 @@
   "Automatic rotation": "Rotire automată",
   "Rotation": "Rotire",
   "Workshops": "Ateliere",
-  "Saving...": "Se salvează..."
+  "Saving...": "Se salvează...",
+  "Update channel": "Canal de actualizare",
+  "Beta versions give early access to new features but may be less stable": "Versiunile beta oferă acces timpuriu la funcții noi, dar pot fi mai puțin stabile",
+  "Stable": "Stabilă",
+  "Beta": "Beta"
 }

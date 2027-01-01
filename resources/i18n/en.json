@@ -496,5 +496,9 @@
   "Automatic rotation": "Automatic rotation",
   "Rotation": "Rotation",
   "Workshops": "Workshops",
-  "Saving...": "Saving..."
+  "Saving...": "Saving...",
+  "Update channel": "Update channel",
+  "Beta versions give early access to new features but may be less stable": "Beta versions give early access to new features but may be less stable",
+  "Stable": "Stable",
+  "Beta": "Beta"
 }
