@@ -22,6 +22,7 @@ import androidx.webkit.WebViewCompat
 import androidx.webkit.WebViewFeature
 import com.brickabrack.eagleanimation.actions.ActionDispatcher
 import com.brickabrack.eagleanimation.bridge.EAJSBridge
+import com.brickabrack.eagleanimation.camera.AppRotationWatcher
 import com.brickabrack.eagleanimation.camera.ToucanCameraServer
 import com.brickabrack.eagleanimation.storage.ProjectStorage
 import com.brickabrack.eagleanimation.storage.SettingsStorage
@@ -222,10 +223,16 @@ class MainActivity : AppCompatActivity() {
 
     override fun onStart() {
         super.onStart()
+        AppRotationWatcher.attach(this)
         // Nothing stops the server from outside the app any more, but it can still
         // have died on its own (a crash, the camera claimed by another app): coming
         // back to the app is where that gets put right.
         scope.launch { ToucanCameraServer.restoreIfStopped(this@MainActivity) }
+    }
+
+    override fun onStop() {
+        AppRotationWatcher.detach(this)
+        super.onStop()
     }
 
     override fun onWindowFocusChanged(hasFocus: Boolean) {

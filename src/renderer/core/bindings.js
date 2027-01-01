@@ -18,17 +18,18 @@ export const EA = async (action, data) => {
 export const EAEvents = (name, callback = () => {}) => {
   // IPC (Electron backend)
   if (typeof window.IPC !== 'undefined') {
-    const unsubscribe = window.IPC.stream(name, callback);
-    return typeof unsubscribe === 'function' ? unsubscribe : () => {};
+    return window.IPC.stream(name, callback) || (() => {});
   }
 
-  // Web (Web browser backend)
+  // Web (Web browser backend), the module loads asynchronously so an early unsubscribe must cancel the registration
   let unsubscribed = false;
   let unsubscribe = () => {
     unsubscribed = true;
   };
   import('../../backend-web/actions').then(({ addEventListener, removeEventListener }) => {
-    if (unsubscribed) return;
+    if (unsubscribed) {
+      return;
+    }
     addEventListener(name, callback);
     unsubscribe = () => removeEventListener(name, callback);
   });

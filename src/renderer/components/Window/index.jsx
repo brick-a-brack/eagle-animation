@@ -5,7 +5,7 @@ import { createPortal } from 'react-dom';
 
 import * as style from './style.module.css';
 
-const Window = ({ children, onClose = () => {}, isOpened = false, isFullScreen = false, zIndex = 0 }) => {
+const Window = ({ children, onClose = () => {}, isOpened = false, isFullScreen = false, isPage = false, showCloseButton = true, zIndex = 0 }) => {
   const ref = useRef();
   const mouseDownTarget = useRef();
 
@@ -38,18 +38,20 @@ const Window = ({ children, onClose = () => {}, isOpened = false, isFullScreen =
         mouseDownTarget.current = event.target;
       }}
     >
-      <div className={`${style.window} ${isFullScreen ? style.fullscreen : ''}`} ref={ref} data-window-root="true">
-        <div>
-          <div
-            className={style.close}
-            onClick={(event) => {
-              event.stopPropagation();
-              onClose(event);
-            }}
-          >
-            <FontAwesomeIcon icon={faXmark} />
+      <div className={`${style.window} ${isFullScreen ? style.fullscreen : ''} ${isPage ? style.page : ''}`} ref={ref} data-window-root="true">
+        {showCloseButton && (
+          <div>
+            <div
+              className={style.close}
+              onClick={(event) => {
+                event.stopPropagation();
+                onClose(event);
+              }}
+            >
+              <FontAwesomeIcon icon={faXmark} />
+            </div>
           </div>
-        </div>
+        )}
         <div className={style.content}>{children}</div>
       </div>
     </div>,

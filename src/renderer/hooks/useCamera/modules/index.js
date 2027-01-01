@@ -1,5 +1,5 @@
 import { isBlink } from '@common/isBlink';
-import { DEVICE, TOUCAN_CAMERA_SERVER_AVAILABLE } from '@config-web';
+import { CAPTURE_MIME_TYPE, CAPTURE_QUALITY, DEVICE, TOUCAN_CAMERA_SERVER_AVAILABLE } from '@config-web';
 
 import { Camera as DisabledCamera, CameraBrowser as DisabledCameraBrowser } from './Disabled';
 import { Camera as ToucanCameraServerCamera, CameraBrowser as ToucanCameraServerBrowser } from './ToucanCameraServer';
@@ -166,14 +166,14 @@ const reversePicture = async (picture, reverseX = false, reverseY = false) => {
   return outputCanvas;
 };
 
-const canvasToArrayBuffer = (canvas, mimeType = `image/png`) =>
+const canvasToArrayBuffer = (canvas) =>
   new Promise((resolve) => {
     canvas?.toBlob(
       async (blob) => {
         return resolve(Buffer.from(await blob.arrayBuffer()));
       },
-      mimeType,
-      1
+      CAPTURE_MIME_TYPE,
+      CAPTURE_QUALITY
     );
   });
 
@@ -209,17 +209,17 @@ export const takePicture = async (camera, nbFramesToTake = 1, reverseX = true, r
 
   // Merge frames
   if (bufferList.length > 1) {
-    finalCanvas = { type: 'image/png', buffer: await mergePictures(bufferList.map((e) => e?.buffer)) };
+    finalCanvas = { type: CAPTURE_MIME_TYPE, buffer: await mergePictures(bufferList.map((e) => e?.buffer)) };
   }
 
   // Reverse frame
   if (reverseX || reverseY) {
-    finalCanvas = { type: 'image/png', buffer: await reversePicture(finalCanvas.buffer, reverseX, reverseY) };
+    finalCanvas = { type: CAPTURE_MIME_TYPE, buffer: await reversePicture(finalCanvas.buffer, reverseX, reverseY) };
   }
 
   // Canvas to buffer
   if (finalCanvas?.buffer instanceof HTMLCanvasElement) {
-    finalCanvas.buffer = await canvasToArrayBuffer(finalCanvas.buffer, finalCanvas.type);
+    finalCanvas.buffer = await canvasToArrayBuffer(finalCanvas.buffer);
   }
 
   // Return data

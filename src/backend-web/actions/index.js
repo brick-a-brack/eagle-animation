@@ -103,8 +103,8 @@ const computeProject = async (data) => {
 };
 
 export const Actions = {
-  GET_LAST_VERSION: async () => {
-    return { version: null }; // Web version is always up-to-date, ignore update detection
+  GET_LAST_VERSIONS: async () => {
+    return { stable: null, beta: null }; // Web version is always up-to-date, ignore update detection
   },
   GET_PROJECTS: async () => {
     const projects = await getAllProjects();
@@ -196,6 +196,16 @@ export const Actions = {
       capabilities.push('FULLSCREEN');
     }
     return capabilities;
+  },
+  // OSC needs UDP/TCP sockets, which browsers can't open
+  EVENT: async () => {
+    return null;
+  },
+  OSC_SET_STATE: async () => {
+    return null;
+  },
+  OSC_GET_STATUS: async () => {
+    return { state: 'DISABLED', message: null, addresses: [] };
   },
   EXPORT_SELECT_PATH: async (evt, { compress_as_zip = false }) => {
     currentDirectory = null;

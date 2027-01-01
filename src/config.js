@@ -19,6 +19,11 @@ export const PROJECT_FILE = `${PROJECT_FILE_NAME}.${PROJECT_FILE_EXTENSION}`;
 // Default values
 export const DEFAULT_FPS = 12;
 
+// Format of the captures encoded by the app (flipped, averaged or grabbed from a stream)
+// A full-size PNG is far slower to encode and several times heavier than a JPEG
+export const CAPTURE_MIME_TYPE = 'image/jpeg';
+export const CAPTURE_QUALITY = 0.95;
+
 // Maximum number of times a single frame can be duplicated
 export const MAX_FRAME_DUPLICATION = 3000;
 
