@@ -110,6 +110,7 @@ export const getCapabilityLabel = (id, t) => {
     gamma: t('Gamma'),
     white_balance_auto: t('Automatic white balance'),
     white_balance: t('White balance'),
+    color_temperature: t('Color Temperature'),
     hue_auto: t('Automatic hue'),
     hue: t('Hue'),
     exposure_auto: t('Automatic exposure'),

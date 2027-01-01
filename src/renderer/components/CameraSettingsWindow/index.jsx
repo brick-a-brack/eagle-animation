@@ -24,6 +24,7 @@ import faIso from '@icons/faIso';
 import faLightbulbOn from '@icons/faLightbulbOn';
 import faMagnifyingGlass from '@icons/faMagnifyingGlass';
 import faMobileSignalOut from '@icons/faMobileSignalOut';
+import faPalette from '@icons/faPalette';
 import faQuestion from '@icons/faQuestion';
 import faRotate from '@icons/faRotate';
 import faShutterSpeed from '@icons/faShutterSpeed';
@@ -111,12 +112,17 @@ const getCapabilitiesTabs = (capabilities, t = (v) => v) => {
     {
       title: t('Hue'),
       properties: ['hue_auto', 'hue'],
-      icon: faTemperatureHalf,
+      icon: faPalette,
     },
     {
       title: t('White Balance'),
       properties: ['white_balance_auto', 'white_balance'],
       icon: faLightbulbOn,
+    },
+    {
+      title: t('Color Temperature'),
+      properties: ['color_temperature'],
+      icon: faTemperatureHalf,
     },
     {
       title: t('Focus'),
