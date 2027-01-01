@@ -99,6 +99,62 @@ jobs:
           releaseFiles: binaries/Eagle-Animation-*-android.aab
           track: production
 
+  # Sends the package to certification: the Store releases it once Microsoft approves it.
+  publish-microsoft-store:
+    name: Publish (Microsoft Store)
+    runs-on: windows-latest
+    needs: target
+
+    permissions:
+      contents: read
+
+    defaults:
+      run:
+        shell: bash
+
+    env:
+      STORE_PRODUCT_ID: ${{ secrets.MS_STORE_PRODUCT_ID }}
+
+    steps:
+      # The first version is published by hand: the API only updates an existing product.
+      - name: Check if the Microsoft Store is configured
+        id: store
+        run: |
+          if [ -n "$STORE_PRODUCT_ID" ]; then
+            echo "submit=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "submit=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::MS_STORE_PRODUCT_ID is not set, skipping the Microsoft Store."
+          fi
+
+      - name: Download the Store package from the release
+        if: ${{ steps.store.outputs.submit == 'true' }}
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+          tag: ${{ needs.target.outputs.tag }}
+        run: gh release download "$tag" --pattern 'Eagle-Animation-*-win-store.appx' --dir store
+
+      # Pinned: the options used below changed between versions of the CLI.
+      - name: Install the Microsoft Store CLI
+        if: ${{ steps.store.outputs.submit == 'true' }}
+        uses: microsoft/microsoft-store-apppublisher@v1.4
+        with:
+          version: v0.4.5
+
+      # The CLI only takes an .appx from an Electron project, hence the empty package.json.
+      - name: Submit the package to the Microsoft Store
+        if: ${{ steps.store.outputs.submit == 'true' }}
+        env:
+          TENANT_ID: ${{ secrets.MS_STORE_TENANT_ID }}
+          SELLER_ID: ${{ secrets.MS_STORE_SELLER_ID }}
+          CLIENT_ID: ${{ secrets.MS_STORE_CLIENT_ID }}
+          CLIENT_SECRET: ${{ secrets.MS_STORE_CLIENT_SECRET }}
+        run: |
+          echo '{ "private": true }' > store/package.json
+          msstore reconfigure --tenantId "$TENANT_ID" --sellerId "$SELLER_ID" --clientId "$CLIENT_ID" --clientSecret "$CLIENT_SECRET"
+          msstore publish store --inputDirectory store --appId "$STORE_PRODUCT_ID" --uploadTimeout 1800
+
   # Opens a PR on microsoft/winget-pkgs from the brick-a-brack fork.
   publish-winget:
     name: Publish (WinGet)

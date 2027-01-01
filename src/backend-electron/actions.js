@@ -91,7 +91,8 @@ const computeProject = (data) => {
 
 const actions = {
   GET_LAST_VERSIONS: async () => {
-    return getLastVersions();
+    // The Store handles the updates itself
+    return process.windowsStore ? { stable: null, beta: null } : getLastVersions();
   },
   GET_PROJECTS: async () => {
     const projects = await getProjectsList(PROJECTS_PATH);
@@ -184,7 +185,7 @@ const actions = {
       'SHORTCUTS',
       'LOCAL_DATA_FOLDER',
       'CLEAR_CACHE',
-      'UPDATE_CHANNEL',
+      ...(process.windowsStore ? [] : ['UPDATE_CHANNEL']),
     ];
     return capabilities;
   },

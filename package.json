@@ -28,6 +28,7 @@
     "build:android": "vite build && node scripts/copy-web-to-android.js",
     "build:unpack": "electron-vite build && electron-builder --dir",
     "build:win": "electron-vite build && electron-builder --win -p never",
+    "build:win:store": "electron-vite build && electron-builder --win appx --x64 -c electron-builder.store.yaml -p never",
     "build:mac": "electron-vite build && electron-builder --mac --universal -p never",
     "build:mac:legacy": "node scripts/install-toucan-camera-server.js --legacy && electron-vite build && electron-builder --mac --universal -c electron-builder.legacy.yaml -p never",
     "build:linux": "electron-vite build && electron-builder --linux -p never",
