@@ -37,15 +37,13 @@ const getReleases = () => {
   return cache.promise;
 };
 
-export const getLastVersion = async (channel = 'stable') => {
+const getVersion = (release) => release?.tag_name.replace(/^v/, '') || null;
+
+export const getLastVersions = async () => {
   const releases = await getReleases();
-  // A beta is only offered while it is newer than the latest stable release
-  const release = channel === 'beta' ? releases[0] : releases.find((e) => !e.prerelease);
-  if (!release) {
-    return { version: null };
-  }
   return {
-    version: release.tag_name.replace(/^v/, ''),
-    isBeta: release.prerelease,
+    stable: getVersion(releases.find((release) => !release.prerelease)),
+    // A beta only matters while it is newer than the latest stable release
+    beta: releases[0]?.prerelease ? getVersion(releases[0]) : null,
   };
 };

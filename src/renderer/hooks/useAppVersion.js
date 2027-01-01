@@ -7,29 +7,21 @@ import useSettings from './useSettings';
 
 function useAppVersion() {
   const { settings } = useSettings();
-  const [latestRelease, setLatestRelease] = useState(null);
+  const [latestVersions, setLatestVersions] = useState({ stable: null, beta: null });
 
-  const channel = settings?.UPDATE_CHANNEL;
-  const latestVersion = latestRelease?.version || null;
-  // The download page opens on the stable version unless told otherwise
-  const updateLink = latestRelease?.isBeta ? `${DOWNLOAD_LINK}?channel=beta` : DOWNLOAD_LINK;
-
-  // Load once the settings are ready, and again when the channel changes
+  // Initial load
   useEffect(() => {
-    if (!channel) {
-      return;
-    }
-    let isCancelled = false;
-    (async () => {
-      const release = await window.EA('GET_LAST_VERSION', { channel }).catch(() => null);
-      if (!isCancelled) {
-        setLatestRelease(release);
-      }
-    })();
-    return () => {
-      isCancelled = true;
-    };
-  }, [channel]);
+    window
+      .EA('GET_LAST_VERSIONS')
+      .then(setLatestVersions)
+      .catch(() => {});
+  }, []);
+
+  // Without a newer beta, the beta channel falls back to the stable version
+  const isBeta = settings?.UPDATE_CHANNEL === 'beta' && !!latestVersions.beta;
+  const latestVersion = settings ? latestVersions[isBeta ? 'beta' : 'stable'] : null;
+  // The download page opens on the stable version unless told otherwise
+  const updateLink = isBeta ? `${DOWNLOAD_LINK}?channel=beta` : DOWNLOAD_LINK;
 
   // Action open update page
   const actionOpenUpdatePage = useCallback(() => {
@@ -44,12 +36,13 @@ function useAppVersion() {
   // Prepare variables
   const canBeUpdated = !IS_DEV && !!latestVersion && compareVersions(latestVersion, VERSION || '0.0.0') === 1;
   const currentVersionLabel = `v${VERSION}${IS_DEV ? '-dev' : ''}`;
-  const latestVersionLabel = IS_DEV ? currentVersionLabel : `v${latestVersion}${latestRelease?.isBeta ? '-beta' : ''}`;
+  const latestVersionLabel = IS_DEV ? currentVersionLabel : `v${latestVersion}${isBeta ? '-beta' : ''}`;
 
   return {
     build: BUILD,
     currentVersion: currentVersionLabel,
     latestVersion: latestVersionLabel,
+    latestVersions,
     canBeUpdated,
     actions: {
       openUpdatePage: actionOpenUpdatePage,

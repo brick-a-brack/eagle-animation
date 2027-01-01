@@ -103,8 +103,8 @@ const computeProject = async (data) => {
 };
 
 export const Actions = {
-  GET_LAST_VERSION: async () => {
-    return { version: null }; // Web version is always up-to-date, ignore update detection
+  GET_LAST_VERSIONS: async () => {
+    return { stable: null, beta: null }; // Web version is always up-to-date, ignore update detection
   },
   GET_PROJECTS: async () => {
     const projects = await getAllProjects();
