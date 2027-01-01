@@ -63,6 +63,7 @@ const Export = ({ t }) => {
 
   const [isInfosOpened, setIsInfosOpened] = useState(false);
   const [isExporting, setIsExporting] = useState(false);
+  const [exportError, setExportError] = useState(null);
   const [publicCode, setPublicCode] = useState(null);
   const [resolutions, setResolutions] = useState(null);
   const [frameRenderingProgress, setFrameRenderingProgress] = useState(0);
@@ -217,7 +218,7 @@ const Export = ({ t }) => {
 
   const progress = watch('mode') === 'frames' ? Math.min(frameRenderingProgress, 1) : Math.min(frameRenderingProgress / 2, 0.5) + Math.min(videoRenderingProgress / 2, 0.5);
 
-  const handleExport = async (data) => {
+  const runExport = async (data) => {
     const files = project.scenes[Number(track)].pictures;
 
     // Define output resolution
@@ -245,6 +246,7 @@ const Export = ({ t }) => {
 
     setIsInfosOpened(true);
     setIsExporting(true);
+    setExportError(null);
     setFrameRenderingProgress(0);
     setVideoRenderingProgress(0);
 
@@ -340,6 +342,18 @@ const Export = ({ t }) => {
     });
 
     setIsExporting(false);
+  };
+
+  // Without this, a failing backend leaves the progress bar frozen forever
+  const handleExport = async (data) => {
+    try {
+      await runExport(data);
+    } catch (err) {
+      console.error(err);
+      window.trackException(err);
+      setExportError(err?.message || `${err}`);
+      setIsExporting(false);
+    }
   };
 
   const handleModeChange = (v) => () => {
@@ -472,6 +486,7 @@ const Export = ({ t }) => {
           showNewProjectButton={watch('mode') === 'send'}
           publicCode={watch('sendMethod') === 'code' ? publicCode : null}
           isExporting={isExporting}
+          error={exportError}
           progress={progress}
           onCancel={() => {
             setIsInfosOpened(false);

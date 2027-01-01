@@ -66,22 +66,22 @@ class VideoExporter(
         private const val I_FRAME_INTERVAL = 0
         private const val MAX_SIDE = 1920
 
-        // Give up on a frame rather than spinning forever if the encoder never
-        // frees an input buffer.
-        private const val MAX_INPUT_RETRIES = 500
+        // An encoder that neither takes nor returns anything for this long is stuck
+        private const val STALL_TIMEOUT_NS = 10_000_000_000L
 
         fun formatOf(key: String?): VideoFormat =
             VideoFormat.entries.firstOrNull { it.key.equals(key, ignoreCase = true) } ?: VideoFormat.H264
 
         /** Formats this device can actually encode — a codec may decode HEVC without encoding it. */
-        fun supportedFormats(): List<VideoFormat> = VideoFormat.entries.filter { findEncoder(it.mime) != null }
+        fun supportedFormats(): List<VideoFormat> = VideoFormat.entries.filter { findEncoders(it.mime).isNotEmpty() }
 
-        fun findEncoder(mime: String): MediaCodecInfo? {
-            val encoders = MediaCodecList(MediaCodecList.REGULAR_CODECS).codecInfos
-                .filter { info -> info.isEncoder && info.supportedTypes.any { it.equals(mime, ignoreCase = true) } }
-            // Prefer a hardware encoder, but keep a software one as a fallback
-            return encoders.firstOrNull { it.isHardwareAcceleratedCompat() } ?: encoders.firstOrNull()
-        }
+        // Hardware encoders first, software ones after them as a fallback
+        fun findEncoders(mime: String): List<MediaCodecInfo> =
+            MediaCodecList(MediaCodecList.REGULAR_CODECS).codecInfos
+                .filter { info -> info.isEncoder && !info.isAliasCompat() && info.supportedTypes.any { it.equals(mime, ignoreCase = true) } }
+                .sortedByDescending { it.isHardwareAcceleratedCompat() }
+
+        private fun MediaCodecInfo.isAliasCompat(): Boolean = Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q && isAlias
 
         private fun MediaCodecInfo.isHardwareAcceleratedCompat(): Boolean =
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) isHardwareAccelerated
@@ -99,12 +99,36 @@ class VideoExporter(
         require(frames.isNotEmpty()) { "No frames to export" }
         require(fps > 0 && outputFps >= fps) { "Invalid framerates: $fps -> $outputFps" }
 
+        // Being listed does not mean an encoder works: some reject a valid
+        // configuration or stall, so move on to the next one instead of giving up.
+        val encoders = findEncoders(format.mime)
+        check(encoders.isNotEmpty()) { "No ${format.key} encoder available on this device" }
+        val failures = mutableListOf<String>()
+        for (encoder in encoders) {
+            try {
+                return exportWith(encoder, frames, fps, outputFps, targetWidth, targetHeight, format)
+            } catch (e: Exception) {
+                Log.e(TAG, "Export failed with ${encoder.name}", e)
+                failures += "${encoder.name}: ${e.message ?: e.javaClass.simpleName}"
+            }
+        }
+        error(failures.joinToString("\n"))
+    }
+
+    private fun exportWith(
+        encoder: MediaCodecInfo,
+        frames: List<FrameEntry>,
+        fps: Int,
+        outputFps: Int,
+        targetWidth: Int?,
+        targetHeight: Int?,
+        format: VideoFormat,
+    ): String {
         val firstFile = frameFile(frames[0])
         val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
         BitmapFactory.decodeFile(firstFile.absolutePath, bounds)
         val (requestedWidth, requestedHeight) = computeSize(bounds.outWidth, bounds.outHeight, targetWidth, targetHeight)
 
-        val encoder = findEncoder(format.mime) ?: error("No ${format.key} encoder available on this device")
         val capabilities = encoder.getCapabilitiesForType(format.mime)
         val videoCapabilities = capabilities.videoCapabilities
         val (width, height) = fitToEncoder(videoCapabilities, requestedWidth, requestedHeight)
@@ -131,9 +155,25 @@ class VideoExporter(
         }
 
         val codec = MediaCodec.createByCodecName(encoder.name)
-        codec.configure(mediaFormat, null, null, MediaCodec.CONFIGURE_FLAG_ENCODE)
-        codec.start()
+        try {
+            codec.configure(mediaFormat, null, null, MediaCodec.CONFIGURE_FLAG_ENCODE)
+            codec.start()
+            return encode(codec, frames, fps, outputFps, width, height, colorFormat)
+        } finally {
+            // An encoder left open would starve the next attempt
+            runCatching { codec.release() }
+        }
+    }
 
+    private fun encode(
+        codec: MediaCodec,
+        frames: List<FrameEntry>,
+        fps: Int,
+        outputFps: Int,
+        width: Int,
+        height: Int,
+        colorFormat: Int,
+    ): String {
         // The encoder reads its input plane in aligned blocks: a row is `stride`
         // bytes wide and the chroma plane starts at `stride * sliceHeight`, not at
         // `width * height`. Writing a tightly packed buffer only lined up when the
@@ -142,7 +182,6 @@ class VideoExporter(
         val inputFormat = codec.inputFormat
         val stride = inputFormat.optInteger(MediaFormat.KEY_STRIDE, width)
         val sliceHeight = inputFormat.optInteger(MediaFormat.KEY_SLICE_HEIGHT, height)
-        val frameSize = stride * sliceHeight * 3 / 2
 
         val ts = System.currentTimeMillis()
         val cv = ContentValues().apply {
@@ -151,10 +190,43 @@ class VideoExporter(
             put(MediaStore.Video.Media.RELATIVE_PATH, Environment.DIRECTORY_MOVIES)
             put(MediaStore.Video.Media.IS_PENDING, 1)
         }
-        val videoUri = context.contentResolver.insert(MediaStore.Video.Media.EXTERNAL_CONTENT_URI, cv)!!
-        val pfd = context.contentResolver.openFileDescriptor(videoUri, "rw")!!
+        val videoUri = context.contentResolver.insert(MediaStore.Video.Media.EXTERNAL_CONTENT_URI, cv)
+            ?: error("Cannot create the video file")
+        try {
+            context.contentResolver.openFileDescriptor(videoUri, "rw").use { pfd ->
+                val muxer = MediaMuxer(checkNotNull(pfd).fileDescriptor, MediaMuxer.OutputFormat.MUXER_OUTPUT_MPEG_4)
+                try {
+                    writeSamples(codec, muxer, frames, fps, outputFps, width, height, stride, sliceHeight, colorFormat)
+                } finally {
+                    runCatching { muxer.release() }
+                }
+            }
+            cv.clear()
+            cv.put(MediaStore.Video.Media.IS_PENDING, 0)
+            context.contentResolver.update(videoUri, cv, null, null)
+        } catch (e: Exception) {
+            // Never leave a truncated video in the gallery
+            runCatching { context.contentResolver.delete(videoUri, null, null) }
+            throw e
+        }
 
-        val muxer = MediaMuxer(pfd.fileDescriptor, MediaMuxer.OutputFormat.MUXER_OUTPUT_MPEG_4)
+        Log.d(TAG, "export done -> $videoUri")
+        return videoUri.toString()
+    }
+
+    private fun writeSamples(
+        codec: MediaCodec,
+        muxer: MediaMuxer,
+        frames: List<FrameEntry>,
+        fps: Int,
+        outputFps: Int,
+        width: Int,
+        height: Int,
+        stride: Int,
+        sliceHeight: Int,
+        colorFormat: Int,
+    ) {
+        val frameSize = stride * sliceHeight * 3 / 2
         var trackIndex = -1
         var muxerStarted = false
         val info = MediaCodec.BufferInfo()
@@ -166,8 +238,12 @@ class VideoExporter(
         fun sampleAt(frameIndex: Int): Int = Math.round(frameIndex.toDouble() * outputFps / fps).toInt()
         val totalSamples = sampleAt(frames.size)
 
+        var lastActivity = System.nanoTime()
+        fun checkStalled(step: String) {
+            check(System.nanoTime() - lastActivity < STALL_TIMEOUT_NS) { "Encoder stalled at $step" }
+        }
+
         fun drain(endOfStream: Boolean = false) {
-            var retries = 0
             while (true) {
                 val idx = codec.dequeueOutputBuffer(info, if (endOfStream) EOS_TIMEOUT_US else TIMEOUT_US)
                 when {
@@ -177,6 +253,7 @@ class VideoExporter(
                         muxerStarted = true
                     }
                     idx >= 0 -> {
+                        lastActivity = System.nanoTime()
                         val buf = codec.getOutputBuffer(idx)!!
                         val isConfig = info.flags and MediaCodec.BUFFER_FLAG_CODEC_CONFIG != 0
                         if (!isConfig && muxerStarted && info.size > 0) {
@@ -187,7 +264,7 @@ class VideoExporter(
                     }
                     idx == MediaCodec.INFO_TRY_AGAIN_LATER -> {
                         if (!endOfStream) return
-                        if (retries++ > 200) { Log.w(TAG, "drain: EOS timeout"); return }
+                        checkStalled("end of stream")
                     }
                 }
             }
@@ -196,66 +273,54 @@ class VideoExporter(
         // Reused across frames: at full resolution this array is tens of megabytes
         val pixels = IntArray(width * height)
 
-        // Queues one sample out of the pixels already unpacked above, waiting for a
-        // free input buffer instead of skipping it: at high resolution the encoder is
-        // slower than the decode loop, and silently dropped frames shortened and
-        // stuttered the video.
-        fun queueSample(sampleIndex: Int, label: String) {
-            var attempts = 0
+        // Waits for a free input buffer instead of skipping the sample: dropped frames
+        // shortened and stuttered the video.
+        fun awaitInputBuffer(step: String): Int {
             while (true) {
                 val inputIdx = codec.dequeueInputBuffer(TIMEOUT_US)
-                if (inputIdx >= 0) {
-                    val image = codec.getInputImage(inputIdx)
-                    if (image != null) {
-                        fillImage(image, width, height, pixels)
-                    } else {
-                        fillBuffer(codec.getInputBuffer(inputIdx)!!, width, height, stride, sliceHeight, colorFormat, pixels)
-                    }
-                    codec.queueInputBuffer(inputIdx, 0, frameSize, sampleIndex * frameDurationUs, 0)
-                    return
-                }
-                if (attempts++ > MAX_INPUT_RETRIES) {
-                    Log.w(TAG, "No input buffer for $label, dropping it")
-                    return
-                }
+                if (inputIdx >= 0) return inputIdx
+                drain()
+                checkStalled(step)
+            }
+        }
+
+        fun queueSample(sampleIndex: Int, step: String) {
+            val inputIdx = awaitInputBuffer(step)
+            // Read before getInputImage, which invalidates the buffer. The codec rejects
+            // a size above its capacity, and the advertised stride can lead there.
+            val size = minOf(frameSize, codec.getInputBuffer(inputIdx)?.capacity() ?: frameSize)
+            val image = codec.getInputImage(inputIdx)
+            if (image != null) {
+                fillImage(image, width, height, pixels)
+            } else {
+                fillBuffer(codec.getInputBuffer(inputIdx)!!, width, height, stride, sliceHeight, colorFormat, pixels)
+            }
+            codec.queueInputBuffer(inputIdx, 0, size, sampleIndex * frameDurationUs, 0)
+            lastActivity = System.nanoTime()
+        }
+
+        for ((i, frame) in frames.withIndex()) {
+            val bitmap = loadFrame(frameFile(frame), width, height)
+            // Unpacked once per source frame, then reused for each of its samples
+            bitmap.getPixels(pixels, 0, width, 0, 0, width, height)
+            bitmap.recycle()
+
+            for (sample in sampleAt(i) until sampleAt(i + 1)) {
+                queueSample(sample, "frame $i (sample $sample)")
                 drain()
             }
+
+            sendEvent("FFMPEG_PROGRESS", JSONObject().put("progress", (i + 1).toDouble() / frames.size))
         }
 
-        try {
-            for ((i, frame) in frames.withIndex()) {
-                val bitmap = loadFrame(frameFile(frame), width, height)
-                // Unpacked once per source frame, then reused for each of its samples
-                bitmap.getPixels(pixels, 0, width, 0, 0, width, height)
-                bitmap.recycle()
+        // Signal end of stream
+        val eosIdx = awaitInputBuffer("end of stream")
+        codec.queueInputBuffer(eosIdx, 0, 0, totalSamples * frameDurationUs, MediaCodec.BUFFER_FLAG_END_OF_STREAM)
+        lastActivity = System.nanoTime()
+        drain(endOfStream = true)
 
-                for (sample in sampleAt(i) until sampleAt(i + 1)) {
-                    queueSample(sample, "frame $i (sample $sample)")
-                    drain()
-                }
-
-                sendEvent("FFMPEG_PROGRESS", JSONObject().put("progress", (i + 1).toDouble() / frames.size))
-            }
-
-            // Signal end of stream
-            val eosIdx = codec.dequeueInputBuffer(TIMEOUT_US)
-            if (eosIdx >= 0) {
-                codec.queueInputBuffer(eosIdx, 0, 0, totalSamples * frameDurationUs, MediaCodec.BUFFER_FLAG_END_OF_STREAM)
-            }
-            drain(endOfStream = true)
-        } finally {
-            runCatching { codec.stop() }
-            runCatching { codec.release() }
-            runCatching { if (muxerStarted) muxer.stop() }
-            runCatching { muxer.release() }
-            runCatching { pfd.close() }
-            cv.clear()
-            cv.put(MediaStore.Video.Media.IS_PENDING, 0)
-            context.contentResolver.update(videoUri, cv, null, null)
-        }
-
-        Log.d(TAG, "export done -> $videoUri")
-        return videoUri.toString()
+        check(muxerStarted) { "Encoder produced no video" }
+        muxer.stop()
     }
 
     // Each plane announces its own row and pixel stride, which covers both NV12

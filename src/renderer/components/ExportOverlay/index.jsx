@@ -9,7 +9,7 @@ import IconQuit from './assets/quit.svg?jsx';
 
 import * as style from './style.module.css';
 
-const ExportOverlay = ({ t, showNewProjectButton = false, publicCode = null, onCancel = null, isExporting = false, progress = 0 }) => {
+const ExportOverlay = ({ t, showNewProjectButton = false, publicCode = null, onCancel = null, isExporting = false, error = null, progress = 0 }) => {
   const { actions: projectsActions } = useProjects();
   const navigate = useNavigate();
 
@@ -33,7 +33,7 @@ const ExportOverlay = ({ t, showNewProjectButton = false, publicCode = null, onC
           <IconQuit />
         </div>
       )}
-      {publicCode && (
+      {publicCode && !error && (
         <div className={style.code}>
           {t("You'll be able to get your film using this code:")}
           <div className={style.codeValue}>
@@ -50,7 +50,13 @@ const ExportOverlay = ({ t, showNewProjectButton = false, publicCode = null, onC
           <div className={style.progress}>{Math.min(100, Math.max(0, Math.round(progress * 100)))}%</div>
         </div>
       )}
-      {!isExporting && (
+      {error && (
+        <div className={`${style.errorContainer} ${style.containerCenter}`}>
+          {t('Something wrong happened...')}
+          <pre className={style.errorDetails}>{error}</pre>
+        </div>
+      )}
+      {!isExporting && !error && (
         <div className={`${style.doneContainer} ${!publicCode && style.containerCenter}`}>
           <div className={style.done}>
             <IconDone />
@@ -59,7 +65,7 @@ const ExportOverlay = ({ t, showNewProjectButton = false, publicCode = null, onC
         </div>
       )}
       {isExporting && <div className={style.info}>{t('Export will take a while, please be patient')}</div>}
-      {!isExporting && <div className={style.info}>{t('The export is finished, you can close this page')}</div>}
+      {!isExporting && !error && <div className={style.info}>{t('The export is finished, you can close this page')}</div>}
     </div>
   );
 };
