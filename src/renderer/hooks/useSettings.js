@@ -9,6 +9,8 @@ const DEFAULT_SETTINGS = {
   SKIP_HIDDEN_FRAMES: false,
   CAMERA_ID: null,
   CAPTURE_FRAMES: 1,
+  CAPTURE_DELAY: 0, // Seconds
+  AUTO_CAPTURE: false,
   AVERAGING_ENABLED: false,
   AVERAGING_VALUE: 3,
   LANGUAGE: currentLanguage(),

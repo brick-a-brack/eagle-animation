@@ -571,5 +571,12 @@
   "What OSC is and how to configure it": "Hvad OSC er, og hvordan det konfigureres",
   "Supported messages": "Understøttede beskeder",
   "Addresses to control the app, receive its events and read its state": "Adresser til at styre appen, modtage dens hændelser og læse dens tilstand",
-  "Events": "Hændelser"
+  "Events": "Hændelser",
+  "Capture delay": "Optagelsesforsinkelse",
+  "Number of seconds to wait before taking a picture": "Antal sekunder der ventes, før der tages et billede",
+  "Automatic capture": "Automatisk optagelse",
+  "Keep taking pictures after each delay until you press the capture button again": "Bliver ved med at tage billeder efter hver forsinkelse, indtil du trykker på optageknappen igen",
+  "Stop automatic capture": "Stop automatisk optagelse",
+  "Cancel capture": "Annuller optagelse",
+  "Start automatic capture": "Start automatisk optagelse"
 }

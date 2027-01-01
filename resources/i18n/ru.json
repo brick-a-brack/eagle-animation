@@ -577,5 +577,12 @@
   "What OSC is and how to configure it": "Что такое OSC и как его настроить",
   "Supported messages": "Поддерживаемые сообщения",
   "Addresses to control the app, receive its events and read its state": "Адреса для управления приложением, получения его событий и чтения его состояния",
-  "Events": "События"
+  "Events": "События",
+  "Capture delay": "Задержка съемки",
+  "Number of seconds to wait before taking a picture": "Количество секунд ожидания перед съемкой",
+  "Automatic capture": "Автоматическая съемка",
+  "Keep taking pictures after each delay until you press the capture button again": "Продолжает делать снимки после каждой задержки, пока вы снова не нажмете кнопку съемки",
+  "Stop automatic capture": "Остановить автоматическую съемку",
+  "Cancel capture": "Отменить съемку",
+  "Start automatic capture": "Начать автоматическую съемку"
 }

@@ -2,9 +2,9 @@ import SHORTCUTS from '@core/shortcuts';
 import KeyboardEventHandler from 'react-keyboard-event-handler';
 
 const KeyboardHandler = ({ onAction = null, disabled = false }) => {
-  const handleAction = (action) => () => {
+  const handleAction = (action) => (key, evt) => {
     if (onAction) {
-      onAction(action);
+      onAction(action, !!evt?.repeat);
     }
   };
 

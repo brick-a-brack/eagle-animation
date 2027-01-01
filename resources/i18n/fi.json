@@ -571,5 +571,12 @@
   "What OSC is and how to configure it": "Mikä OSC on ja miten se määritetään",
   "Supported messages": "Tuetut viestit",
   "Addresses to control the app, receive its events and read its state": "Osoitteet sovelluksen ohjaamiseen, sen tapahtumien vastaanottamiseen ja sen tilan lukemiseen",
-  "Events": "Tapahtumat"
+  "Events": "Tapahtumat",
+  "Capture delay": "Kuvausviive",
+  "Number of seconds to wait before taking a picture": "Odotusaika sekunteina ennen kuvan ottamista",
+  "Automatic capture": "Automaattinen kuvaus",
+  "Keep taking pictures after each delay until you press the capture button again": "Ottaa kuvia jokaisen viiveen jälkeen, kunnes painat kuvauspainiketta uudelleen",
+  "Stop automatic capture": "Pysäytä automaattinen kuvaus",
+  "Cancel capture": "Peruuta kuvaus",
+  "Start automatic capture": "Aloita automaattinen kuvaus"
 }
