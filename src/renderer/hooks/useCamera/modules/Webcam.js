@@ -1,4 +1,5 @@
 import isFirefox from '@braintree/browser-detection/is-firefox';
+import { CAPTURE_MIME_TYPE } from '@config-web';
 
 class Webcam {
   constructor(deviceId = null) {
@@ -411,14 +412,14 @@ class Webcam {
       canvas.height = bitmap.height;
       const context = canvas.getContext('2d', { alpha: false });
       context.drawImage(bitmap, 0, 0, bitmap.width, bitmap.height);
-      return { type: 'image/jpeg', buffer: canvas };
+      return { type: CAPTURE_MIME_TYPE, buffer: canvas };
     } else {
       const canvas = document.createElement('canvas');
       canvas.width = this._captureVideo.videoWidth;
       canvas.height = this._captureVideo.videoHeight;
       const context = canvas.getContext('2d', { alpha: false });
       context.drawImage(this._captureVideo, 0, 0, canvas.width, canvas.height);
-      return { type: 'image/jpeg', buffer: canvas };
+      return { type: CAPTURE_MIME_TYPE, buffer: canvas };
     }
   }
 

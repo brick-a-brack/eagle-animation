@@ -1,5 +1,5 @@
 import { isBlink } from '@common/isBlink';
-import { DEVICE, TOUCAN_CAMERA_SERVER_AVAILABLE } from '@config-web';
+import { CAPTURE_MIME_TYPE, CAPTURE_QUALITY, DEVICE, TOUCAN_CAMERA_SERVER_AVAILABLE } from '@config-web';
 
 import { Camera as DisabledCamera, CameraBrowser as DisabledCameraBrowser } from './Disabled';
 import { Camera as ToucanCameraServerCamera, CameraBrowser as ToucanCameraServerBrowser } from './ToucanCameraServer';
@@ -166,10 +166,6 @@ const reversePicture = async (picture, reverseX = false, reverseY = false) => {
   return outputCanvas;
 };
 
-// A full-size PNG is far slower to encode and several times heavier than a JPEG
-const CAPTURE_MIME_TYPE = 'image/jpeg';
-const CAPTURE_JPEG_QUALITY = 0.95;
-
 const canvasToArrayBuffer = (canvas) =>
   new Promise((resolve) => {
     canvas?.toBlob(
@@ -177,7 +173,7 @@ const canvasToArrayBuffer = (canvas) =>
         return resolve(Buffer.from(await blob.arrayBuffer()));
       },
       CAPTURE_MIME_TYPE,
-      CAPTURE_JPEG_QUALITY
+      CAPTURE_QUALITY
     );
   });
 
