@@ -181,7 +181,7 @@
   transition: width 0.2s linear;
 }
 
-@media (width <= 768px) {
+@media (width <= 480px) {
   .item {
     align-items: flex-start;
     flex-direction: column;
