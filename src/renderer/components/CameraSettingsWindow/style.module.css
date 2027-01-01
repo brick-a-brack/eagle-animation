@@ -3,6 +3,11 @@
   width: calc(100% - 2 * var(--space-huge));
 }
 
+/* Fits a label, its description and a slider, so the window keeps its height between tabs */
+.actions > div {
+  min-height: max(42px, calc(var(--line-size-6) + var(--space-tiny) + var(--line-size-8)));
+}
+
 @media screen and (width <=768px) {
   .actions {
     margin: 0 var(--space-big);

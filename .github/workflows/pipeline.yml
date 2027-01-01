@@ -13,7 +13,6 @@ on:
     branches:
       - 'master'
       - 'dev'
-      - 'feature/pipeline'
 
 jobs:
   web:
@@ -104,6 +103,13 @@ jobs:
         run: |
           echo "VITE_COMMIT_HASH=${{ github.sha }}" >> .env
           npm run build:win
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      # Unsigned: Microsoft signs it once submitted, so it only installs from the Store.
+      # Older tags do not have this script, hence --if-present.
+      - name: Packaging Windows (Microsoft Store)
+        run: npm run build:win:store --if-present
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 

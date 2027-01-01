@@ -7,7 +7,10 @@ import { app, BrowserWindow, ipcMain, protocol, shell } from 'electron';
 
 import icon from '../../resources/icon.png?asset';
 import actions from './actions';
+import { PROJECTS_PATH } from './config';
+import { applyOscSettings, setOscHandlers, stopOsc } from './core/osc';
 import { ImageRoute } from './core/routes';
+import { getSettings } from './core/settings';
 import { shutdownToucanCameraServer } from './core/toucan';
 
 let sendToRenderer = () => null;
@@ -60,8 +63,10 @@ function createWindow() {
 // initialization and is ready to create browser windows.
 // Some APIs can only be used after this event occurs.
 app.whenReady().then(() => {
-  // Set app user model id for windows
-  electronApp.setAppUserModelId('com.electron');
+  // Set app user model id for windows, Store apps already get theirs from the package
+  if (!process.windowsStore) {
+    electronApp.setAppUserModelId('com.electron');
+  }
 
   // Default open or close DevTools by F12 in development
   // and ignore CommandOrControl + R in production.
@@ -74,6 +79,13 @@ app.whenReady().then(() => {
   protocol.handle('ea', ImageRoute);
 
   createWindow();
+
+  // sendToRenderer is replaced when the window is recreated, so it is resolved at call time
+  setOscHandlers({
+    onAction: (action) => sendToRenderer('OSC_ACTION', { action }),
+    onStatus: (status) => sendToRenderer('OSC_STATUS', status),
+  });
+  getSettings(PROJECTS_PATH).then(applyOscSettings);
 
   app.on('activate', function () {
     // On macOS it's common to re-create a window in the app when the
@@ -96,6 +108,7 @@ app.on('window-all-closed', () => {
 // camera indicator in the parent terminal / VS Code).
 app.on('before-quit', () => {
   shutdownToucanCameraServer();
+  stopOsc();
 });
 
 const handleTerminationSignal = (signal) => {

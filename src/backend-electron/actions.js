@@ -6,14 +6,15 @@ import { mkdirp } from 'mkdirp';
 import { join } from 'path-browserify';
 
 import { getEncodingProfile } from '../common/ffmpeg';
-import { CONTRIBUTE_REPOSITORY } from '../config';
 import { PROJECTS_PATH } from './config';
-import { uploadFile } from './core/api';
 import { clearCache, getCacheSize } from './core/cache';
 import { setDiscordActivity } from './core/discord';
 import { exportProjectScene, exportSaveTemporaryBuffer, getSyncList, saveSyncList } from './core/export';
+import { applyOscSettings, getOscStatus, sendOscEvent, setOscState } from './core/osc';
 import { createProject, deleteProject, getProjectData, getProjectsList, projectSave, savePicture } from './core/projects';
+import { getLastVersions } from './core/releases';
 import { getCameraSettings, getSettings, saveCameraSettings, saveSettings } from './core/settings';
+import { getSyncListWithState, runSync } from './core/sync';
 import { getToucanCameraServerConfig, setToucanCameraServerConfig, stopToucanCameraServer } from './core/toucan';
 import { selectFile, selectFolder } from './core/utils';
 
@@ -90,12 +91,9 @@ const computeProject = (data) => {
 };
 
 const actions = {
-  GET_LAST_VERSION: async () => {
-    if (CONTRIBUTE_REPOSITORY) {
-      const res = await fetch(`https://raw.githubusercontent.com/${CONTRIBUTE_REPOSITORY}/master/package.json`).then((res) => res.json());
-      return { version: res?.version || null };
-    }
-    return { version: null };
+  GET_LAST_VERSIONS: async () => {
+    // The Store handles the updates itself
+    return process.windowsStore ? { stable: null, beta: null } : getLastVersions();
   },
   GET_PROJECTS: async () => {
     const projects = await getProjectsList(PROJECTS_PATH);
@@ -136,7 +134,9 @@ const actions = {
     return getSettings(PROJECTS_PATH);
   },
   SAVE_SETTINGS: async (evt, { settings }) => {
-    return saveSettings(PROJECTS_PATH, settings);
+    const savedSettings = await saveSettings(PROJECTS_PATH, settings);
+    applyOscSettings(savedSettings);
+    return savedSettings;
   },
   GET_CAMERA_SETTINGS: async (evt, { cameraId }) => {
     return getCameraSettings(PROJECTS_PATH, cameraId);
@@ -144,34 +144,12 @@ const actions = {
   SAVE_CAMERA_SETTINGS: async (evt, { cameraId, settings }) => {
     return saveCameraSettings(PROJECTS_PATH, cameraId, settings);
   },
-  SYNC: async () => {
-    let syncList = await getSyncList(PROJECTS_PATH);
-    for (let i = 0; i < syncList.length; i++) {
-      const syncElement = syncList[i];
-      try {
-        if (!syncElement.isUploaded) {
-          console.log(`☁️ Sync start ${syncElement.publicCode} (${syncElement.apiKey})`);
-          await uploadFile({
-            sendMethod: syncElement.sendMethod,
-            endpoint: syncElement.apiEndpoint,
-            apiKey: syncElement.apiKey,
-            code: syncElement.publicCode,
-            email: syncElement.email,
-            fileExtension: syncElement.fileExtension,
-            filePath: join(PROJECTS_PATH, '/.sync/', syncElement.fileName),
-          });
-          syncList[i].isUploaded = true;
-          await saveSyncList(PROJECTS_PATH, syncList);
-          console.log(`✅ Sync finished ${syncElement.publicCode} (${syncElement.apiKey})`);
-        }
-      } catch (err) {
-        console.log(`❌ Sync failed ${syncElement.publicCode} (${syncElement.apiKey})`, err);
-      }
-    }
+  SYNC: async (evt, args, sendToRenderer) => {
+    runSync(PROJECTS_PATH, (channel, value) => sendToRenderer?.(channel, value));
+    return true;
   },
   GET_SYNC_LIST: async () => {
-    const syncList = await getSyncList(PROJECTS_PATH);
-    return syncList;
+    return getSyncListWithState(PROJECTS_PATH);
   },
   APP_CAPABILITIES: async () => {
     const capabilities = [
@@ -188,6 +166,8 @@ const actions = {
       'SHORTCUTS',
       'LOCAL_DATA_FOLDER',
       'CLEAR_CACHE',
+      'OSC',
+      ...(process.windowsStore ? [] : ['UPDATE_CHANNEL']),
     ];
     return capabilities;
   },
@@ -299,8 +279,9 @@ const actions = {
           apiEndpoint: endpoint,
         },
       ]);
+      sendToRenderer?.('SYNC_LIST_UPDATED', {});
 
-      actions.SYNC();
+      actions.SYNC(evt, {}, sendToRenderer);
     }
 
     return true;
@@ -312,6 +293,17 @@ const actions = {
       smallImageText: actionTitle || null,
       largeImageText: applicationTitle || null,
     });
+  },
+  EVENT: async (evt, { name, ...payload } = {}) => {
+    sendOscEvent(name, payload);
+    return null;
+  },
+  OSC_SET_STATE: async (evt, state) => {
+    setOscState(state);
+    return null;
+  },
+  OSC_GET_STATUS: async () => {
+    return getOscStatus();
   },
   TOUCAN_CAMERA_SERVER_GET_CONFIG: async () => {
     return getToucanCameraServerConfig();

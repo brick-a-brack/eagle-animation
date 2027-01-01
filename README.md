@@ -23,6 +23,7 @@ without ads!_ 🎥
 - ⚙️ **Adjust camera settings** - Control and adjust your camera settings.
 - 🪄 **Frame averaging** - Capture several frames and merge them to reduce picture noise automatically.
 - ✂️ **Masking** - Capture two shots and paint away what you want to hide, no green screen needed.
+- 🎛️ **Remote control** - Drive the app from TouchOSC, a Stream Deck or QLC+ and sync your lights with captures using [OSC](docs/OSC.md) (desktop app).
 - 🥖 **Oui-Oui-Baguette** - The software is available in several languages to allow everyone to use it.
 
 ## Get started
@@ -55,6 +56,17 @@ Eagle Animation is compatible webcams and some DSLR cameras. The list of support
 ### Is there a mobile version of Eagle Animation?
 
 An Android version is available, it's not available on iOS yet but you can use [the Web hosted version](https://app.eagle-animation.com/).
+
+### Can I control Eagle Animation from a tablet, a Stream Deck or a lighting software?
+
+Yes, the desktop app supports [OSC (Open Sound Control)](https://opensoundcontrol.stanford.edu/) over UDP and TCP, so it works with tools such as TouchOSC, Bitfocus Companion (Stream Deck), QLC+ or
+Arduino boards:
+
+- **Control the app**: take pictures, navigate the timeline, start the playback, adjust the onion skin...
+- **React to events**: trigger a light, a sound or a motion control rig when a picture is taken, for example.
+- **Read the current state**: opened project, current frame, selected camera, framerate...
+
+OSC is disabled by default, turn it on in **Settings → OSC**. The setup guide, with examples for each tool and the full list of messages, is available in [docs/OSC.md](docs/OSC.md).
 
 ## Contribute
 
@@ -121,6 +133,7 @@ Some features are device-dependent or platform-limited. Here's a summary table.
 | DSLR support          | 🟢³         | 🔴          | 🟡⁴           | 🔴                     |
 | Remote camera support | 🟢          | 🟢          | 🔴            | 🔴                     |
 | Workshop features     | 🟢          | 🔴          | 🔴            | 🔴                     |
+| OSC remote control    | 🟢          | 🔴          | 🔴            | 🔴                     |
 
 1. Including Chromium-based browsers (Edge, Brave, Opera, Arc, etc.).
 2. Webcam settings are only supported on Windows and Linux.

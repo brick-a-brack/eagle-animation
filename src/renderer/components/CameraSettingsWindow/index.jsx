@@ -24,6 +24,7 @@ import faIso from '@icons/faIso';
 import faLightbulbOn from '@icons/faLightbulbOn';
 import faMagnifyingGlass from '@icons/faMagnifyingGlass';
 import faMobileSignalOut from '@icons/faMobileSignalOut';
+import faPalette from '@icons/faPalette';
 import faQuestion from '@icons/faQuestion';
 import faRotate from '@icons/faRotate';
 import faShutterSpeed from '@icons/faShutterSpeed';
@@ -111,12 +112,17 @@ const getCapabilitiesTabs = (capabilities, t = (v) => v) => {
     {
       title: t('Hue'),
       properties: ['hue_auto', 'hue'],
-      icon: faTemperatureHalf,
+      icon: faPalette,
     },
     {
       title: t('White Balance'),
       properties: ['white_balance_auto', 'white_balance'],
       icon: faLightbulbOn,
+    },
+    {
+      title: t('Color Temperature'),
+      properties: ['color_temperature'],
+      icon: faTemperatureHalf,
     },
     {
       title: t('Focus'),
@@ -231,7 +237,7 @@ const RemoteCameraSettingsWindow = withTranslation()(({ onDevicesListRefresh }) 
   return <PeersList peers={peers} onConnect={handleConnect} onDelete={handleDelete} />;
 });
 
-const BasicCameraSettingsTab = withTranslation()(({ t, onDevicesListRefresh = () => { }, onSettingsChange = () => { }, devices = [], settings = {}, currentCameraId = null }) => {
+const BasicCameraSettingsTab = withTranslation()(({ t, onDevicesListRefresh = () => {}, onSettingsChange = () => {}, devices = [], settings = {}, currentCameraId = null }) => {
   // Only seed the fields this form actually edits. Spreading the whole settings
   // object would make the form re-emit unrelated keys (e.g. TOURS_COMPLETED) on
   // every change, overwriting values owned by other code paths with a stale
@@ -320,7 +326,7 @@ const BasicCameraSettingsTab = withTranslation()(({ t, onDevicesListRefresh = ()
   );
 });
 
-const CameraSettingsWindow = ({ t, cameraCapabilities, onCapabilityChange, onDevicesListRefresh = () => { }, onSettingsChange = () => { }, devices = [], settings = {}, currentCameraId = null }) => {
+const CameraSettingsWindow = ({ t, cameraCapabilities, onCapabilityChange, onDevicesListRefresh = () => {}, onSettingsChange = () => {}, devices = [], settings = {}, currentCameraId = null }) => {
   const [selectedTab, setSelectedTab] = useState('CAMERAS');
 
   const tabs = getCapabilitiesTabs(cameraCapabilities, t);
