@@ -1,23 +1,28 @@
 .container {
-  display: flex;
-  flex-direction: column;
-  height: calc(100vh - 3px);
-  place-content: center space-between;
+  color: var(--color-white);
 }
 
-.actions {
-  margin: 0 var(--space-huge);
-  width: calc(100% - 2 * var(--space-huge));
+.editor {
+  box-sizing: border-box;
+  flex: 1;
+  min-height: 0;
+  padding: var(--space-big);
+}
+
+.band {
+  background: var(--color-theme-extra-dark);
+  border-top: 2px solid var(--color-theme-medium);
+  box-sizing: border-box;
+  flex-shrink: 0;
+  padding: 5px calc(5px + var(--ea-should-apply-right-bar-padding) * var(--safe-area-right)) calc(5px + var(--safe-area-bottom))
+    calc(5px + var(--ea-should-apply-left-bar-padding) * var(--safe-area-left));
+  width: 100%;
 }
 
 .navbar {
-  background: rgb(0 0 0 / 50%);
-  border-radius: 30px;
   display: flex;
   height: 52px;
   justify-content: space-evenly;
-  margin: 0 auto;
-  max-width: 1000px;
   width: 100%;
 }
 
@@ -80,6 +85,20 @@
   transform: scale(0.95);
 }
 
+@media (width <=500px) {
+  .navbarItemSmall {
+    flex-shrink: 0;
+    width: 52px;
+  }
+
+  .roundSize1,
+  .roundSize2,
+  .roundBlur1,
+  .roundBlur2 {
+    margin: 0 6px;
+  }
+}
+
 .savingOverlay {
   align-items: center;
   animation: fade-in 0.2s ease-out;
@@ -90,7 +109,7 @@
   inset: 0;
   justify-content: center;
   position: fixed;
-  z-index: 10;
+  z-index: 100;
 }
 
 .loader {

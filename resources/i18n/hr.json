@@ -581,5 +581,6 @@
   "Keep taking pictures after each delay until you press the capture button again": "Nastavlja snimati fotografije nakon svake odgode dok ponovno ne pritisnete gumb za snimanje",
   "Stop automatic capture": "Zaustavi automatsko snimanje",
   "Cancel capture": "Otkaži snimanje",
-  "Start automatic capture": "Pokreni automatsko snimanje"
+  "Start automatic capture": "Pokreni automatsko snimanje",
+  "Masking editor": "Uređivač maski"
 }

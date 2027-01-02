@@ -969,12 +969,13 @@ const Animator = ({ t }) => {
               onSceneDelete={() => handleAction('DELETE_SCENE')}
             />
           </Window>
-          <Window isOpened={activeWindow === 'masking' && !isPlaying} onClose={handleCloseMaskingEditor} isFullScreen={true}>
+          <Window isOpened={activeWindow === 'masking' && !isPlaying} isPage showCloseButton={false} onClose={handleCloseMaskingEditor}>
             {activeWindow === 'masking' && currentFrame?.masking && (
               <MaskingWindow
                 key={currentFrame.id}
                 ref={maskingEditorRef}
                 isSaving={isSavingMask}
+                onClose={handleCloseMaskingEditor}
                 backgroundLayer={currentFrame?.masking?.background?.link || null}
                 foregroundLayer={currentFrame?.masking?.foreground?.link || null}
                 transparentLayer={currentFrame?.masking?.transparent?.link || null}

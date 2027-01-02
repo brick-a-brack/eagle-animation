@@ -592,5 +592,6 @@
   "Keep taking pictures after each delay until you press the capture button again": "Nimmt nach jeder Verzögerung weiter Fotos auf, bis die Aufnahmetaste erneut gedrückt wird",
   "Stop automatic capture": "Automatische Aufnahme stoppen",
   "Cancel capture": "Aufnahme abbrechen",
-  "Start automatic capture": "Automatische Aufnahme starten"
+  "Start automatic capture": "Automatische Aufnahme starten",
+  "Masking editor": "Maskierungseditor"
 }

@@ -585,5 +585,6 @@
   "Keep taking pictures after each delay until you press the capture button again": "Po vsaki zakasnitvi zajame novo fotografijo, dokler znova ne pritisnete gumba za zajem",
   "Stop automatic capture": "Ustavi samodejni zajem",
   "Cancel capture": "Prekliči zajem",
-  "Start automatic capture": "Začni samodejni zajem"
+  "Start automatic capture": "Začni samodejni zajem",
+  "Masking editor": "Urejevalnik maske"
 }

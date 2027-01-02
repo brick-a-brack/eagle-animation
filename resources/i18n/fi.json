@@ -578,5 +578,6 @@
   "Keep taking pictures after each delay until you press the capture button again": "Ottaa kuvia jokaisen viiveen jälkeen, kunnes painat kuvauspainiketta uudelleen",
   "Stop automatic capture": "Pysäytä automaattinen kuvaus",
   "Cancel capture": "Peruuta kuvaus",
-  "Start automatic capture": "Aloita automaattinen kuvaus"
+  "Start automatic capture": "Aloita automaattinen kuvaus",
+  "Masking editor": "Maskin muokkaaja"
 }
