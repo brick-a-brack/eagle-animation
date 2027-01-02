@@ -578,5 +578,6 @@
   "Keep taking pictures after each delay until you press the capture button again": "Blijft na elke vertraging foto's maken totdat je opnieuw op de opnameknop drukt",
   "Stop automatic capture": "Automatische opname stoppen",
   "Cancel capture": "Opname annuleren",
-  "Start automatic capture": "Automatische opname starten"
+  "Start automatic capture": "Automatische opname starten",
+  "Masking editor": "Maskeringseditor"
 }

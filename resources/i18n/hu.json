@@ -578,5 +578,6 @@
   "Keep taking pictures after each delay until you press the capture button again": "Minden késleltetés után újabb képet készít, amíg újra meg nem nyomja a felvétel gombot",
   "Stop automatic capture": "Automatikus felvétel leállítása",
   "Cancel capture": "Felvétel megszakítása",
-  "Start automatic capture": "Automatikus felvétel indítása"
+  "Start automatic capture": "Automatikus felvétel indítása",
+  "Masking editor": "Maszkszerkesztő"
 }

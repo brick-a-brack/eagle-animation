@@ -584,5 +584,6 @@
   "Keep taking pictures after each delay until you press the capture button again": "Pořizuje fotografie po každém zpoždění, dokud znovu nestisknete tlačítko snímání",
   "Stop automatic capture": "Zastavit automatické snímání",
   "Cancel capture": "Zrušit snímání",
-  "Start automatic capture": "Spustit automatické snímání"
+  "Start automatic capture": "Spustit automatické snímání",
+  "Masking editor": "Editor maskování"
 }

@@ -8,7 +8,7 @@ import * as style from './style.module.css';
 // Shared by all windows, a closed or nested one must not unlock the page under an opened one
 let openedWindows = 0;
 
-const Window = ({ children, onClose = () => {}, isOpened = false, isFullScreen = false, isPage = false, showCloseButton = true, zIndex = 0 }) => {
+const Window = ({ children, onClose = () => {}, isOpened = false, isPage = false, showCloseButton = true, zIndex = 0 }) => {
   const ref = useRef();
   const mouseDownTarget = useRef();
 
@@ -48,7 +48,7 @@ const Window = ({ children, onClose = () => {}, isOpened = false, isFullScreen =
         mouseDownTarget.current = event.target;
       }}
     >
-      <div className={`${style.window} ${isFullScreen ? style.fullscreen : ''} ${isPage ? style.page : ''}`} ref={ref} data-window-root="true">
+      <div className={`${style.window} ${isPage ? style.page : ''}`} ref={ref} data-window-root="true">
         {showCloseButton && (
           <div>
             <div

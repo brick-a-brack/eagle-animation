@@ -584,5 +584,6 @@
   "Keep taking pictures after each delay until you press the capture button again": "Продолжает делать снимки после каждой задержки, пока вы снова не нажмете кнопку съемки",
   "Stop automatic capture": "Остановить автоматическую съемку",
   "Cancel capture": "Отменить съемку",
-  "Start automatic capture": "Начать автоматическую съемку"
+  "Start automatic capture": "Начать автоматическую съемку",
+  "Masking editor": "Редактор маскирования"
 }

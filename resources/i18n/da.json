@@ -578,5 +578,6 @@
   "Keep taking pictures after each delay until you press the capture button again": "Bliver ved med at tage billeder efter hver forsinkelse, indtil du trykker på optageknappen igen",
   "Stop automatic capture": "Stop automatisk optagelse",
   "Cancel capture": "Annuller optagelse",
-  "Start automatic capture": "Start automatisk optagelse"
+  "Start automatic capture": "Start automatisk optagelse",
+  "Masking editor": "Maskeringseditor"
 }
