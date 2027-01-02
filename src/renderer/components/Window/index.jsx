@@ -5,6 +5,9 @@ import { createPortal } from 'react-dom';
 
 import * as style from './style.module.css';
 
+// Shared by all windows, a closed or nested one must not unlock the page under an opened one
+let openedWindows = 0;
+
 const Window = ({ children, onClose = () => {}, isOpened = false, isFullScreen = false, isPage = false, showCloseButton = true, zIndex = 0 }) => {
   const ref = useRef();
   const mouseDownTarget = useRef();
@@ -15,9 +18,16 @@ const Window = ({ children, onClose = () => {}, isOpened = false, isFullScreen =
   };
 
   useLayoutEffect(() => {
-    document.body.style.overflow = isOpened ? 'hidden' : '';
+    if (!isOpened) {
+      return;
+    }
+    openedWindows++;
+    document.body.style.overflow = 'hidden';
     return () => {
-      document.body.style.overflow = '';
+      openedWindows--;
+      if (openedWindows === 0) {
+        document.body.style.overflow = '';
+      }
     };
   }, [isOpened]);
 

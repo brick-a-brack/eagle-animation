@@ -358,7 +358,7 @@ const CameraSettingsWindow = ({ t, cameraCapabilities, onCapabilityChange, onDev
   const selectedCategory = categories.find((e) => Boolean(e.selected)) || categories[0] || null;
 
   return (
-    <>
+    <div className={style.container}>
       <IconTabs tabs={categories} onClick={(e) => setSelectedTab(e.id)} />
       <div className={style.actions}>
         {selectedCategory.id === 'CAMERAS' && (
@@ -373,7 +373,7 @@ const CameraSettingsWindow = ({ t, cameraCapabilities, onCapabilityChange, onDev
           )
         )}
       </div>
-    </>
+    </div>
   );
 };
 
