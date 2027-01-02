@@ -81,7 +81,7 @@ const getCapabilitiesTabs = (capabilities, t = (v) => v) => {
     },
     {
       title: t('Rotation'),
-      properties: ['rotate_auto', 'rotation'],
+      properties: ['rotate_auto', 'rotation', 'reverse_x', 'reverse_y'],
       icon: faRotate,
     },
     {
@@ -250,8 +250,6 @@ const BasicCameraSettingsTab = withTranslation()(({ t, onDevicesListRefresh = ()
       CAPTURE_FRAMES: settings?.CAPTURE_FRAMES,
       CAPTURE_DELAY: settings?.CAPTURE_DELAY,
       AUTO_CAPTURE: settings?.AUTO_CAPTURE,
-      REVERSE_X: settings?.REVERSE_X,
-      REVERSE_Y: settings?.REVERSE_Y,
       AVERAGING_ENABLED: settings?.AVERAGING_ENABLED,
       AVERAGING_VALUE: settings?.AVERAGING_VALUE,
     },
@@ -314,14 +312,6 @@ const BasicCameraSettingsTab = withTranslation()(({ t, onDevicesListRefresh = ()
 
       <FormGroup label={t('Automatic capture')} description={t('Keep taking pictures after each delay until you press the capture button again')}>
         <Switch register={register('AUTO_CAPTURE')} />
-      </FormGroup>
-
-      <FormGroup label={t('Reverse horizontally')} description={t('Reverse the camera horizontally')}>
-        <Switch register={register('REVERSE_X')} />
-      </FormGroup>
-
-      <FormGroup label={t('Reverse vertically')} description={t('Reverse the camera vertically')}>
-        <Switch register={register('REVERSE_Y')} />
       </FormGroup>
 
       <FormGroup label={t('Frame averaging')} description={t('Frame averaging will take several frames to remove picture noise, camera must be perfectly stable')}>

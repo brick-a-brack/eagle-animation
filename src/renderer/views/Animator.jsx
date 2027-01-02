@@ -184,7 +184,16 @@ const Animator = ({ t }) => {
           }),
   });
 
-  const { isCameraReady, devices, currentCameraCapabilities, currentCamera, currentCameraId, actions: cameraActions } = useCamera({ compatibilityMode: !!settings?.TOUCAN_CAMERA_SERVER_DISABLED });
+  const {
+    isCameraReady,
+    devices,
+    currentCameraCapabilities,
+    currentCamera,
+    currentCameraId,
+    reverseX,
+    reverseY,
+    actions: cameraActions,
+  } = useCamera({ compatibilityMode: !!settings?.TOUCAN_CAMERA_SERVER_DISABLED });
 
   const { countdown, isTimed: isCaptureTimed, actions: captureTimerActions } = useCaptureTimer({ delay: settings?.CAPTURE_DELAY, isLooping: !!settings?.AUTO_CAPTURE });
 
@@ -357,14 +366,14 @@ const Animator = ({ t }) => {
     for (let i = 0; i < numberOfFramesToTake && !isStopped(); i++) {
       const nbFramesToTakeForAvg = (settings.AVERAGING_ENABLED ? Number(settings.AVERAGING_VALUE) : 1) || 1;
       try {
-        const frame = await cameraActions.takePicture(nbFramesToTakeForAvg, settings.REVERSE_X, settings.REVERSE_Y);
+        const frame = await cameraActions.takePicture(nbFramesToTakeForAvg);
         const frameType = maskingMode === 'DISABLED' ? 'NORMAL' : pendingBackgroundFrame ? 'FOREGROUND' : 'BACKGROUND';
 
         window.track('frame_captured', {
           projectId: `${id}`,
           trackId: `${track}`,
-          reverseX: settings.REVERSE_X,
-          reverseY: settings.REVERSE_Y,
+          reverseX,
+          reverseY,
           nbFrames: nbFramesToTakeForAvg,
           maskingMode,
           frameType,
@@ -844,8 +853,8 @@ const Animator = ({ t }) => {
           ratioLayerOpacity={settings.RATIO_OPACITY}
           loopShowLive={settings.LOOP_SHOW_LIVE}
           videoRatio={ratio?.value || null}
-          reverseX={settings.REVERSE_X}
-          reverseY={settings.REVERSE_Y}
+          reverseX={reverseX}
+          reverseY={reverseY}
         />
         <div>
           {settings?.EVENT_MODE_ENABLED && (

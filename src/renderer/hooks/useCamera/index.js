@@ -7,6 +7,9 @@ const applyCameraLabel = (e, i) => ({ ...e, label: `[${i + 1}] ${e.label || ''}`
 // Delay between devices list refreshes in ms
 const DEVICES_POLL_INTERVAL = 3000;
 
+// Handled by the app, but exposed and stored like the capabilities of the camera
+const REVERSE_CAPABILITIES = ['reverse_x', 'reverse_y'];
+
 const applyCameraSettings = async (camera, settings = {}) => {
   const capabilities = await camera.getCapabilities();
   for (const [id, value] of Object.entries(settings)) {
@@ -28,6 +31,7 @@ function useCamera(options = {}) {
   const [currentCameraId, setCurrentCameraId] = useState(null);
   const [isReady, setIsReady] = useState(false);
   const [cameraCapabilities, setCameraCapabilities] = useState([]);
+  const [reverse, setReverse] = useState({ cameraId: null, values: {} });
   const setStreamRef = useRef(null);
   const activeCameraIdRef = useRef(null);
   const cameraSettingsRef = useRef({ cameraId: null, settings: {} });
@@ -150,6 +154,13 @@ function useCamera(options = {}) {
         return;
       }
       activeCameraIdRef.current = cameraId;
+      loadCameraSettings(cameraId)
+        .then((settings) => {
+          if (activeCameraIdRef.current === cameraId) {
+            setReverse({ cameraId, values: settings });
+          }
+        })
+        .catch(console.error);
       await camera.connect({ setStream: setStreamRef.current });
       // Refresh device list after getUserMedia so real deviceIds become available
       // (browsers return empty deviceIds before permission is granted).
@@ -167,7 +178,7 @@ function useCamera(options = {}) {
         });
       });
     },
-    [triggerEvent, compatibilityMode, restoreCameraSettings]
+    [triggerEvent, compatibilityMode, loadCameraSettings, restoreCameraSettings]
   );
 
   // Action to set stream callback
@@ -214,15 +225,19 @@ function useCamera(options = {}) {
     [currentCameraId, currentCamera, triggerEvent, compatibilityMode, connectCamera]
   );
 
+  const isReverseLoaded = !!currentCameraId && reverse.cameraId === currentCameraId;
+  const reverseX = isReverseLoaded && reverse.values.reverse_x === true;
+  const reverseY = isReverseLoaded && reverse.values.reverse_y === true;
+
   // Action take picture
   const actionTakePicture = useCallback(
-    async (nbFramesToTake = 1, reverseX = false, reverseY = false) => {
+    async (nbFramesToTake = 1) => {
       if (currentCamera) {
         return takePicture(currentCamera, nbFramesToTake, reverseX, reverseY);
       }
       return null;
     },
-    [currentCamera]
+    [currentCamera, reverseX, reverseY]
   );
 
   // Add event listener
@@ -240,6 +255,10 @@ function useCamera(options = {}) {
     async (id, value) => {
       if (currentCamera) {
         saveCameraSetting(currentCameraId, id, value).catch(console.error);
+        if (REVERSE_CAPABILITIES.includes(id)) {
+          setReverse((old) => ({ cameraId: currentCameraId, values: { ...(old.cameraId === currentCameraId ? old.values : {}), [id]: value } }));
+          return;
+        }
         await currentCamera?.applyCapability(id, value);
         const newState = await currentCamera?.getCapabilities();
         setCameraCapabilities(newState);
@@ -269,11 +288,15 @@ function useCamera(options = {}) {
 
   const isCurrentCameraConnected = currentCameraId && devices && devices.some((e) => `${e.id}` === `${currentCameraId}`);
 
+  const reverseCapabilities = isReverseLoaded ? REVERSE_CAPABILITIES.map((id) => ({ id, type: 'BOOLEAN', value: reverse.values[id] === true })) : [];
+
   return {
     isCameraReady: isCurrentCameraConnected && isReady,
     devices,
     currentCameraId: isCurrentCameraConnected ? currentCameraId : null,
-    currentCameraCapabilities: isCurrentCameraConnected ? cameraCapabilities || [] : [],
+    currentCameraCapabilities: isCurrentCameraConnected ? [...(cameraCapabilities || []), ...reverseCapabilities] : [],
+    reverseX,
+    reverseY,
     currentCamera: (isCurrentCameraConnected && isReady ? currentCamera : null) || null,
     actions: {
       setStream: actionSetStream,
