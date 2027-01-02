@@ -142,6 +142,8 @@ export const getCapabilityLabel = (id, t) => {
     aperture_auto: t('Automatic aperture'),
     aperture: t('Aperture'),
     rotate_auto: t('Automatic rotation'),
+    reverse_x: t('Reverse horizontally'),
+    reverse_y: t('Reverse vertically'),
   };
   return map?.[properId] || id || t('Unknown');
 };
