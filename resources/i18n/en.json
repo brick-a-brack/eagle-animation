@@ -592,5 +592,12 @@
   "What OSC is and how to configure it": "What OSC is and how to configure it",
   "Supported messages": "Supported messages",
   "Addresses to control the app, receive its events and read its state": "Addresses to control the app, receive its events and read its state",
-  "Events": "Events"
+  "Events": "Events",
+  "Capture delay": "Capture delay",
+  "Number of seconds to wait before taking a picture": "Number of seconds to wait before taking a picture",
+  "Automatic capture": "Automatic capture",
+  "Keep taking pictures after each delay until you press the capture button again": "Keep taking pictures after each delay until you press the capture button again",
+  "Stop automatic capture": "Stop automatic capture",
+  "Cancel capture": "Cancel capture",
+  "Start automatic capture": "Start automatic capture"
 }

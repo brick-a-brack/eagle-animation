@@ -6,7 +6,6 @@ import PreviewIndicator from '@components/PreviewIndicator';
 import Tooltip from '@components/Tooltip';
 import { DEFAULT_FPS } from '@config-web';
 import faArrowsRepeat from '@icons/faArrowsRepeat';
-import faCamera from '@icons/faCamera';
 import faDiamondHalfStroke from '@icons/faDiamondHalfStroke';
 import faEllipsisVertical from '@icons/faEllipsisVertical';
 import faEraser from '@icons/faEraser';
@@ -42,8 +41,7 @@ const ControlBar = ({
   differenceStatus = false,
   onionValue = 1,
   isPlaying = false,
-  isTakingPicture = false,
-  isCameraReady = false,
+  captureAction = {},
   shortPlayStatus = false,
   loopStatus = false,
   maskingMode = 'DISABLED',
@@ -174,7 +172,7 @@ const ControlBar = ({
           disabled={isPlaying}
           dataTour="camera-settings"
         />
-        <Button disabled={isTakingPicture || !isCameraReady} onClick={handleAction('TAKE_PICTURE')} color="primary" icon={faCamera} title={t('Take a picture')} dataTour="capture" />
+        <Button {...captureAction} dataTour="capture" />
 
         <Button
           title={t('Masking mode ({{status}})', { status: (MASKING_MODES[maskingMode] || MASKING_MODES.DISABLED)(t) })}

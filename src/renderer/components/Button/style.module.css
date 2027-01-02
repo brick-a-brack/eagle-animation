@@ -154,6 +154,41 @@
   z-index: 9;
 }
 
+.countdown {
+  inset: -4px;
+  pointer-events: none;
+  position: absolute;
+}
+
+.countdown > svg {
+  display: block;
+  height: 100%;
+  transform: rotate(-90deg);
+  width: 100%;
+}
+
+.countdown circle {
+  fill: none;
+  stroke-width: 3;
+}
+
+.countdownTrack {
+  stroke: var(--color-theme-light);
+}
+
+.countdownValue {
+  animation: countdown-fill linear forwards;
+  stroke: var(--color-white);
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+}
+
+@keyframes countdown-fill {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
 .button > svg path {
   fill: var(--color-white);
 }

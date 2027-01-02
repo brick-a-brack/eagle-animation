@@ -248,6 +248,8 @@ const BasicCameraSettingsTab = withTranslation()(({ t, onDevicesListRefresh = ()
     defaultValues: {
       CAMERA_ID: currentCameraId || settings?.CAMERA_ID || null,
       CAPTURE_FRAMES: settings?.CAPTURE_FRAMES,
+      CAPTURE_DELAY: settings?.CAPTURE_DELAY,
+      AUTO_CAPTURE: settings?.AUTO_CAPTURE,
       REVERSE_X: settings?.REVERSE_X,
       REVERSE_Y: settings?.REVERSE_Y,
       AVERAGING_ENABLED: settings?.AVERAGING_ENABLED,
@@ -269,6 +271,14 @@ const BasicCameraSettingsTab = withTranslation()(({ t, onDevicesListRefresh = ()
       setValue('CAMERA_ID', currentCameraId);
     }
   }, [currentCameraId, getValues, setValue]);
+
+  // Automatic capture needs a delay between two pictures
+  const isAutoCapture = !!formValues.AUTO_CAPTURE;
+  useEffect(() => {
+    if (isAutoCapture && !(Number(getValues('CAPTURE_DELAY')) >= 1)) {
+      setValue('CAPTURE_DELAY', 1);
+    }
+  }, [isAutoCapture, getValues, setValue]);
 
   useEffect(() => {
     const values = getValues();
@@ -296,6 +306,14 @@ const BasicCameraSettingsTab = withTranslation()(({ t, onDevicesListRefresh = ()
       </FormGroup>
       <FormGroup label={t('Frames to capture')} description={t('Number of frames to capture')}>
         <NumberInput register={register('CAPTURE_FRAMES')} min={1} />
+      </FormGroup>
+
+      <FormGroup label={t('Capture delay')} description={t('Number of seconds to wait before taking a picture')}>
+        <NumberInput register={register('CAPTURE_DELAY')} min={isAutoCapture ? 1 : 0} max={3600} />
+      </FormGroup>
+
+      <FormGroup label={t('Automatic capture')} description={t('Keep taking pictures after each delay until you press the capture button again')}>
+        <Switch register={register('AUTO_CAPTURE')} />
       </FormGroup>
 
       <FormGroup label={t('Reverse horizontally')} description={t('Reverse the camera horizontally')}>
@@ -340,7 +358,7 @@ const CameraSettingsWindow = ({ t, cameraCapabilities, onCapabilityChange, onDev
   const selectedCategory = categories.find((e) => Boolean(e.selected)) || categories[0] || null;
 
   return (
-    <>
+    <div className={style.container}>
       <IconTabs tabs={categories} onClick={(e) => setSelectedTab(e.id)} />
       <div className={style.actions}>
         {selectedCategory.id === 'CAMERAS' && (
@@ -355,7 +373,7 @@ const CameraSettingsWindow = ({ t, cameraCapabilities, onCapabilityChange, onDev
           )
         )}
       </div>
-    </>
+    </div>
   );
 };
 

@@ -596,5 +596,12 @@
   "What OSC is and how to configure it": "Kas yra OSC ir kaip jį sukonfigūruoti",
   "Supported messages": "Palaikomi pranešimai",
   "Addresses to control the app, receive its events and read its state": "Adresai programai valdyti, jos įvykiams gauti ir jos būsenai nuskaityti",
-  "Events": "Įvykiai"
+  "Events": "Įvykiai",
+  "Capture delay": "Fiksavimo delsa",
+  "Number of seconds to wait before taking a picture": "Kiek sekundžių laukti prieš darant nuotrauką",
+  "Automatic capture": "Automatinis fiksavimas",
+  "Keep taking pictures after each delay until you press the capture button again": "Daro nuotraukas po kiekvienos delsos, kol vėl paspausite fiksavimo mygtuką",
+  "Stop automatic capture": "Sustabdyti automatinį fiksavimą",
+  "Cancel capture": "Atšaukti fiksavimą",
+  "Start automatic capture": "Pradėti automatinį fiksavimą"
 }

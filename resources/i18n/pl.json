@@ -591,5 +591,12 @@
   "What OSC is and how to configure it": "Czym jest OSC i jak go skonfigurować",
   "Supported messages": "Obsługiwane wiadomości",
   "Addresses to control the app, receive its events and read its state": "Adresy do sterowania aplikacją, odbierania jej zdarzeń i odczytu jej stanu",
-  "Events": "Zdarzenia"
+  "Events": "Zdarzenia",
+  "Capture delay": "Opóźnienie przechwytywania",
+  "Number of seconds to wait before taking a picture": "Liczba sekund oczekiwania przed zrobieniem zdjęcia",
+  "Automatic capture": "Automatyczne przechwytywanie",
+  "Keep taking pictures after each delay until you press the capture button again": "Robi zdjęcia po każdym opóźnieniu, aż do ponownego naciśnięcia przycisku przechwytywania",
+  "Stop automatic capture": "Zatrzymaj automatyczne przechwytywanie",
+  "Cancel capture": "Anuluj przechwytywanie",
+  "Start automatic capture": "Rozpocznij automatyczne przechwytywanie"
 }
