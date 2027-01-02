@@ -12,4 +12,6 @@ electronVersion: 37.10.3
 
 mac:
   minimumSystemVersion: '11.0'
+  # These systems cannot render Liquid Glass, keep the static icon.
+  icon: out/renderer/icon-mac.icns
   artifactName: Eagle-Animation-${version}-mac-legacy.${ext}

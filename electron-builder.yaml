@@ -59,7 +59,9 @@ mac:
   artifactName: Eagle-Animation-${version}-mac.${ext}
   executableName: Eagle Animation
   category: public.app-category.photography
-  icon: out/renderer/icon-mac.icns
+  # Liquid Glass icon, compiled by actool: building for macOS requires Xcode 26+.
+  # An .icns fallback for macOS 15 and older is generated from it.
+  icon: logo/apple.icon
   extendInfo:
     NSMicrophoneUsageDescription: Please give us access to your microphone
     NSCameraUsageDescription: Please give us access to your camera
