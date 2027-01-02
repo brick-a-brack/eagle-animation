@@ -485,9 +485,11 @@ class MaskingEditor extends Component {
 
   render() {
     const isEditable = this.props.mode === 'REMOVE' || this.props.mode === 'RESTORE';
+    // Until the layers are loaded, the canvas is an empty box at the browser default size
+    const isLoaded = this.state.dimensions.width > 0;
     return (
       <div className={style.container}>
-        <canvas ref={this.dom.output} className={`${style.layout} ${isEditable ? style.isEditable : ''}`} />
+        <canvas ref={this.dom.output} className={`${style.layout} ${isEditable ? style.isEditable : ''} ${isLoaded ? '' : style.isLoading}`} />
         {this.state.error && (
           <div className={style.error}>
             <FontAwesomeIcon icon={faTriangleExclamation} />

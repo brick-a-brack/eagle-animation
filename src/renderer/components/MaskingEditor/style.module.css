@@ -26,6 +26,10 @@
   user-select: none;
 }
 
+.isLoading {
+  visibility: hidden;
+}
+
 .error {
   align-items: center;
   color: var(--color-white);
