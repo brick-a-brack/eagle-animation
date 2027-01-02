@@ -413,7 +413,9 @@ const Animator = ({ t }) => {
         return;
       }
       if (isCaptureTimed) {
-        captureTimerActions.start((isStopped) => capturePicturesRef.current(nbPicturesToTake, isStopped));
+        // A specific number of pictures is taken one by one, waiting for the delay before each, then stops
+        const nbPicturesByCycle = nbPicturesToTake === null ? null : 1;
+        captureTimerActions.start((isStopped) => capturePicturesRef.current(nbPicturesByCycle, isStopped), { count: nbPicturesToTake });
       } else {
         capturePictures(nbPicturesToTake);
       }
@@ -754,7 +756,7 @@ const Animator = ({ t }) => {
     color: 'primary',
     selectedColor: 'warning',
     ...(countdown
-      ? { title: settings.AUTO_CAPTURE ? t('Stop automatic capture') : t('Cancel capture'), icon: faStop, selected: true, countdown }
+      ? { title: countdown.isLooping ? t('Stop automatic capture') : t('Cancel capture'), icon: faStop, selected: true, countdown }
       : { title: settings.AUTO_CAPTURE ? t('Start automatic capture') : t('Take a picture'), icon: faCamera, disabled: isTakingPicture || !currentCamera }),
   };
 

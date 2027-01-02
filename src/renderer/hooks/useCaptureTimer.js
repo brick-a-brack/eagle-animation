@@ -7,7 +7,7 @@ const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
 const getEffectiveDelay = (delay, isLooping) => Math.min(MAX_DELAY, Math.max(isLooping ? MIN_LOOP_DELAY : 0, Number(delay) || 0));
 
-// Triggers a capture after a delay, and again after each delay when looping.
+// Triggers a capture after a delay, and again after each delay when looping or until count is reached.
 // onTrigger receives a function telling if the timer was stopped, and returns false to end the loop.
 function useCaptureTimer({ delay = 0, isLooping = false }) {
   const [countdown, setCountdown] = useState(null);
@@ -28,20 +28,21 @@ function useCaptureTimer({ delay = 0, isLooping = false }) {
   }, []);
 
   const actionStart = useCallback(
-    async (onTrigger) => {
+    async (onTrigger, { count = null } = {}) => {
       const session = {};
       sessionRef.current = session;
       const isStopped = () => sessionRef.current !== session;
+      const hasNext = (cycle) => (count === null ? optionsRef.current.isLooping : cycle + 1 < count);
 
       for (let cycle = 0; ; cycle++) {
         const duration = getEffectiveDelay(optionsRef.current.delay, optionsRef.current.isLooping);
-        setCountdown({ id: cycle, duration });
+        setCountdown({ id: cycle, duration, isLooping: count === null && optionsRef.current.isLooping });
         await sleep(duration * 1000);
         if (isStopped()) {
           return;
         }
 
-        if (!optionsRef.current.isLooping) {
+        if (!hasNext(cycle)) {
           actionStop();
           await onTrigger();
           return;
@@ -51,7 +52,7 @@ function useCaptureTimer({ delay = 0, isLooping = false }) {
         if (isStopped()) {
           return;
         }
-        if (!canContinue || !optionsRef.current.isLooping) {
+        if (!canContinue || !hasNext(cycle)) {
           actionStop();
           return;
         }
