@@ -571,5 +571,13 @@
   "What OSC is and how to configure it": "Τι είναι το OSC και πώς να το ρυθμίσετε",
   "Supported messages": "Υποστηριζόμενα μηνύματα",
   "Addresses to control the app, receive its events and read its state": "Διευθύνσεις για τον έλεγχο της εφαρμογής, τη λήψη των συμβάντων της και την ανάγνωση της κατάστασής της",
-  "Events": "Συμβάντα"
+  "Events": "Συμβάντα",
+  "Capture delay": "Καθυστέρηση λήψης",
+  "Number of seconds to wait before taking a picture": "Αριθμός δευτερολέπτων αναμονής πριν από τη λήψη φωτογραφίας",
+  "Automatic capture": "Αυτόματη λήψη",
+  "Keep taking pictures after each delay until you press the capture button again": "Συνεχίζει τη λήψη φωτογραφιών μετά από κάθε καθυστέρηση μέχρι να πατήσετε ξανά το κουμπί λήψης",
+  "Stop automatic capture": "Διακοπή αυτόματης λήψης",
+  "Cancel capture": "Ακύρωση λήψης",
+  "Start automatic capture": "Έναρξη αυτόματης λήψης",
+  "Masking editor": "Επεξεργαστής μάσκας"
 }

@@ -577,5 +577,13 @@
   "What OSC is and how to configure it": "Čo je OSC a ako ho nastaviť",
   "Supported messages": "Podporované správy",
   "Addresses to control the app, receive its events and read its state": "Adresy na ovládanie aplikácie, prijímanie jej udalostí a čítanie jej stavu",
-  "Events": "Udalosti"
+  "Events": "Udalosti",
+  "Capture delay": "Oneskorenie snímania",
+  "Number of seconds to wait before taking a picture": "Počet sekúnd čakania pred odfotením",
+  "Automatic capture": "Automatické snímanie",
+  "Keep taking pictures after each delay until you press the capture button again": "Fotí po každom oneskorení, kým znova nestlačíte tlačidlo snímania",
+  "Stop automatic capture": "Zastaviť automatické snímanie",
+  "Cancel capture": "Zrušiť snímanie",
+  "Start automatic capture": "Spustiť automatické snímanie",
+  "Masking editor": "Editor maskovania"
 }

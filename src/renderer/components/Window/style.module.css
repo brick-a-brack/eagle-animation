@@ -32,10 +32,6 @@
   will-change: transform, opacity;
 }
 
-.window.fullscreen {
-  min-height: 100vh;
-}
-
 .window.page {
   border-top: none;
   height: 100vh;

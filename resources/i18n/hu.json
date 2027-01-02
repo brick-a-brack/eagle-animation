@@ -571,5 +571,13 @@
   "What OSC is and how to configure it": "Mi az OSC, és hogyan kell beállítani",
   "Supported messages": "Támogatott üzenetek",
   "Addresses to control the app, receive its events and read its state": "Címek az alkalmazás vezérléséhez, eseményeinek fogadásához és állapotának lekérdezéséhez",
-  "Events": "Események"
+  "Events": "Események",
+  "Capture delay": "Felvétel késleltetése",
+  "Number of seconds to wait before taking a picture": "A fénykép készítése előtti várakozás másodpercben",
+  "Automatic capture": "Automatikus felvétel",
+  "Keep taking pictures after each delay until you press the capture button again": "Minden késleltetés után újabb képet készít, amíg újra meg nem nyomja a felvétel gombot",
+  "Stop automatic capture": "Automatikus felvétel leállítása",
+  "Cancel capture": "Felvétel megszakítása",
+  "Start automatic capture": "Automatikus felvétel indítása",
+  "Masking editor": "Maszkszerkesztő"
 }

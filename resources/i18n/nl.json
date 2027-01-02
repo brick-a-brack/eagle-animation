@@ -571,5 +571,13 @@
   "What OSC is and how to configure it": "Wat OSC is en hoe je het instelt",
   "Supported messages": "Ondersteunde berichten",
   "Addresses to control the app, receive its events and read its state": "Adressen om de app te bedienen, de gebeurtenissen te ontvangen en de status op te vragen",
-  "Events": "Gebeurtenissen"
+  "Events": "Gebeurtenissen",
+  "Capture delay": "Opnamevertraging",
+  "Number of seconds to wait before taking a picture": "Aantal seconden wachten voordat een foto wordt gemaakt",
+  "Automatic capture": "Automatische opname",
+  "Keep taking pictures after each delay until you press the capture button again": "Blijft na elke vertraging foto's maken totdat je opnieuw op de opnameknop drukt",
+  "Stop automatic capture": "Automatische opname stoppen",
+  "Cancel capture": "Opname annuleren",
+  "Start automatic capture": "Automatische opname starten",
+  "Masking editor": "Maskeringseditor"
 }

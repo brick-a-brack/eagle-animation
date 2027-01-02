@@ -571,5 +571,13 @@
   "What OSC is and how to configure it": "Vad OSC är och hur man konfigurerar det",
   "Supported messages": "Meddelanden som stöds",
   "Addresses to control the app, receive its events and read its state": "Adresser för att styra appen, ta emot dess händelser och läsa dess tillstånd",
-  "Events": "Händelser"
+  "Events": "Händelser",
+  "Capture delay": "Fördröjning",
+  "Number of seconds to wait before taking a picture": "Antal sekunder att vänta innan ett foto tas",
+  "Automatic capture": "Automatisk fotografering",
+  "Keep taking pictures after each delay until you press the capture button again": "Fortsätter att ta bilder efter varje fördröjning tills du trycker på fotoknappen igen",
+  "Stop automatic capture": "Stoppa automatisk fotografering",
+  "Cancel capture": "Avbryt fotografering",
+  "Start automatic capture": "Starta automatisk fotografering",
+  "Masking editor": "Maskeringsredigerare"
 }

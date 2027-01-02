@@ -585,5 +585,13 @@
   "What OSC is and how to configure it": "Kio estas OSC kaj kiel agordi ĝin",
   "Supported messages": "Subtenataj mesaĝoj",
   "Addresses to control the app, receive its events and read its state": "Adresoj por regi la aplikaĵon, ricevi ĝiajn eventojn kaj legi ĝian staton",
-  "Events": "Eventoj"
+  "Events": "Eventoj",
+  "Capture delay": "Prokrasto de kapto",
+  "Number of seconds to wait before taking a picture": "Nombro de sekundoj por atendi antaŭ ol preni foton",
+  "Automatic capture": "Aŭtomata kapto",
+  "Keep taking pictures after each delay until you press the capture button again": "Daŭre prenas fotojn post ĉiu prokrasto, ĝis vi denove premas la kaptobutonon",
+  "Stop automatic capture": "Haltigi aŭtomatan kapton",
+  "Cancel capture": "Nuligi kapton",
+  "Start automatic capture": "Komenci aŭtomatan kapton",
+  "Masking editor": "Maska redaktilo"
 }

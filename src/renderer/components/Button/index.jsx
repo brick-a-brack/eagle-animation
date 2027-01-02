@@ -22,6 +22,7 @@ const Button = ({
   selectedColor = 'normal',
   tooltipPosition = 'TOP',
   warning = '',
+  countdown = null,
   dataTour = undefined,
   ...rest
 }) => {
@@ -45,6 +46,14 @@ const Button = ({
       <div id={`button-${uid}`} data-tooltip-id={`button-${uid}`} data-tour={dataTour} role="button" tabIndex={0} onClick={() => onClick && !disabled && onClick()} className={classNames}>
         {icon && (typeof icon === 'string' ? <img src={icon} /> : <FontAwesomeIcon icon={icon} />)}
         {hasLabel && <span className={style.label}>{label}</span>}
+        {countdown && (
+          <span key={countdown.id} className={style.countdown}>
+            <svg viewBox="0 0 50 50">
+              <circle className={style.countdownTrack} cx="25" cy="25" r="23.5" />
+              <circle className={style.countdownValue} cx="25" cy="25" r="23.5" pathLength="100" style={{ animationDuration: `${countdown.duration}s` }} />
+            </svg>
+          </span>
+        )}
         {(warning || tag) && (
           <span className={`${style.tag} ${warning ? style.warning : ''}`} title={warning || ''}>
             {warning ? '!' : tag}

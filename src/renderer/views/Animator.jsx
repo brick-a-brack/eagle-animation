@@ -21,6 +21,7 @@ import { DEFAULT_FPS, MAX_FRAME_DUPLICATION } from '@config-web';
 import { parseRatio } from '@core/ratio';
 import useAppCapabilities from '@hooks/useAppCapabilities';
 import useCamera from '@hooks/useCamera';
+import useCaptureTimer from '@hooks/useCaptureTimer';
 import useDiscordActivity from '@hooks/useDiscordActivity';
 import useOscBridge from '@hooks/useOscBridge';
 import useProject from '@hooks/useProject';
@@ -183,7 +184,18 @@ const Animator = ({ t }) => {
           }),
   });
 
-  const { isCameraReady, devices, currentCameraCapabilities, currentCamera, currentCameraId, actions: cameraActions } = useCamera({ compatibilityMode: !!settings?.TOUCAN_CAMERA_SERVER_DISABLED });
+  const {
+    isCameraReady,
+    devices,
+    currentCameraCapabilities,
+    currentCamera,
+    currentCameraId,
+    reverseX,
+    reverseY,
+    actions: cameraActions,
+  } = useCamera({ compatibilityMode: !!settings?.TOUCAN_CAMERA_SERVER_DISABLED });
+
+  const { countdown, isTimed: isCaptureTimed, actions: captureTimerActions } = useCaptureTimer({ delay: settings?.CAPTURE_DELAY, isLooping: !!settings?.AUTO_CAPTURE });
 
   // Redirect to first available scene if current scene no longer exists (e.g. after undo or scene deletion)
   useEffect(() => {
@@ -206,13 +218,14 @@ const Animator = ({ t }) => {
 
   // Reset per-scene local state when switching scenes
   useEffect(() => {
+    captureTimerActions.stop();
     setCurrentFrameId(false);
     setPendingBackgroundFrame(false);
     setDeleteOnLiveViewConfirmation(false);
     if (playerRef.current) {
       playerRef.current.showFrame(false);
     }
-  }, [track]);
+  }, [id, track, captureTimerActions.stop]);
 
   // Select default camera
   useEffect(() => {
@@ -270,6 +283,8 @@ const Animator = ({ t }) => {
 
   // Updated on every render with the latest handleAction closure
   const oscActionRef = useRef(null);
+  // Updated on every render, the capture timer must use the state at the time it fires
+  const capturePicturesRef = useRef(null);
   const { emitEvent } = useOscBridge({
     enabled: appCapabilities.includes('OSC') && !!settings?.OSC_ENABLED,
     state: oscState,
@@ -330,72 +345,89 @@ const Animator = ({ t }) => {
     window.track('frame_moved', { projectId: `${id}`, trackId: `${track}`, frameId: `${frameId}` });
   };
 
+  // Returns false when the capture can't be done
+  const capturePictures = async (nbPicturesToTake = null, isStopped = () => false) => {
+    if (isTakingPicture || !currentCamera) {
+      return false;
+    }
+    flushSync(() => {
+      setIsTakingPicture(true);
+    });
+
+    setStartedAt((oldValue) => (oldValue ? oldValue : new Date().getTime() / 1000));
+
+    const numberOfFramesToTake = Number(nbPicturesToTake !== null ? nbPicturesToTake : settings.CAPTURE_FRAMES) || 1;
+    emitEvent('capture_started', { count: numberOfFramesToTake });
+
+    // New frames go before the selected frame, or at the end on live view / during playback
+    const selectedIndex = pictures.findIndex((p) => p.id === currentFrameId);
+    const insertionIndex = isPlaying || selectedIndex === -1 ? pictures.length : selectedIndex;
+    let addedFrames = 0;
+    for (let i = 0; i < numberOfFramesToTake && !isStopped(); i++) {
+      const nbFramesToTakeForAvg = (settings.AVERAGING_ENABLED ? Number(settings.AVERAGING_VALUE) : 1) || 1;
+      try {
+        const frame = await cameraActions.takePicture(nbFramesToTakeForAvg);
+        const frameType = maskingMode === 'DISABLED' ? 'NORMAL' : pendingBackgroundFrame ? 'FOREGROUND' : 'BACKGROUND';
+
+        window.track('frame_captured', {
+          projectId: `${id}`,
+          trackId: `${track}`,
+          reverseX,
+          reverseY,
+          nbFrames: nbFramesToTakeForAvg,
+          maskingMode,
+          frameType,
+        });
+
+        if (settings.SOUNDS) {
+          const isAprilFoolsDay = new Date().getDate() === 1 && new Date().getMonth() === 3;
+          playSound(isAprilFoolsDay ? soundEagle : soundShutter);
+        }
+
+        // Save frame
+        if (pendingBackgroundFrame || maskingMode === 'DISABLED') {
+          await projectActions.addFrame(track, frame, isPlaying ? false : currentFrameId, pendingBackgroundFrame || null);
+          emitEvent('picture_taken', { frameIndex: insertionIndex + addedFrames, totalFrames: pictures.length + addedFrames + 1 });
+          addedFrames++;
+        } else if (maskingMode === 'UNIQUE' || !pendingBackgroundFrame) {
+          setPendingBackgroundFrame(await projectActions.savePicture(track, frame));
+        }
+
+        // Clean background
+        if (maskingMode === 'DISABLED' || (maskingMode === 'UNIQUE' && pendingBackgroundFrame)) {
+          setPendingBackgroundFrame(null);
+        }
+      } catch (err) {
+        if (settings.SOUNDS) {
+          playSound(soundError);
+        }
+        console.error('Failed to take a picture', err);
+        emitEvent('capture_error', { message: err?.message || `${err}` });
+      }
+    }
+    emitEvent('capture_finished', { count: addedFrames });
+
+    flushSync(() => {
+      setIsTakingPicture(false);
+    });
+    return true;
+  };
+  capturePicturesRef.current = capturePictures;
+
   const takePictures =
     (nbPicturesToTake = null) =>
-    async () => {
-      if (isTakingPicture || !currentCamera) {
+    () => {
+      // A press while the timer runs stops it instead of taking a picture
+      if (captureTimerActions.stop() || isTakingPicture || !currentCamera) {
         return;
       }
-      flushSync(() => {
-        setIsTakingPicture(true);
-      });
-
-      setStartedAt((oldValue) => (oldValue ? oldValue : new Date().getTime() / 1000));
-
-      const numberOfFramesToTake = Number(nbPicturesToTake !== null ? nbPicturesToTake : settings.CAPTURE_FRAMES) || 1;
-      emitEvent('capture_started', { count: numberOfFramesToTake });
-
-      // New frames go before the selected frame, or at the end on live view / during playback
-      const selectedIndex = pictures.findIndex((p) => p.id === currentFrameId);
-      const insertionIndex = isPlaying || selectedIndex === -1 ? pictures.length : selectedIndex;
-      let addedFrames = 0;
-      for (let i = 0; i < numberOfFramesToTake; i++) {
-        const nbFramesToTakeForAvg = (settings.AVERAGING_ENABLED ? Number(settings.AVERAGING_VALUE) : 1) || 1;
-        try {
-          const frame = await cameraActions.takePicture(nbFramesToTakeForAvg, settings.REVERSE_X, settings.REVERSE_Y);
-          const frameType = maskingMode === 'DISABLED' ? 'NORMAL' : pendingBackgroundFrame ? 'FOREGROUND' : 'BACKGROUND';
-
-          window.track('frame_captured', {
-            projectId: `${id}`,
-            trackId: `${track}`,
-            reverseX: settings.REVERSE_X,
-            reverseY: settings.REVERSE_Y,
-            nbFrames: nbFramesToTakeForAvg,
-            maskingMode,
-            frameType,
-          });
-
-          if (settings.SOUNDS) {
-            const isAprilFoolsDay = new Date().getDate() === 1 && new Date().getMonth() === 3;
-            playSound(isAprilFoolsDay ? soundEagle : soundShutter);
-          }
-
-          // Save frame
-          if (pendingBackgroundFrame || maskingMode === 'DISABLED') {
-            await projectActions.addFrame(track, frame, isPlaying ? false : currentFrameId, pendingBackgroundFrame || null);
-            emitEvent('picture_taken', { frameIndex: insertionIndex + addedFrames, totalFrames: pictures.length + addedFrames + 1 });
-            addedFrames++;
-          } else if (maskingMode === 'UNIQUE' || !pendingBackgroundFrame) {
-            setPendingBackgroundFrame(await projectActions.savePicture(track, frame));
-          }
-
-          // Clean background
-          if (maskingMode === 'DISABLED' || (maskingMode === 'UNIQUE' && pendingBackgroundFrame)) {
-            setPendingBackgroundFrame(null);
-          }
-        } catch (err) {
-          if (settings.SOUNDS) {
-            playSound(soundError);
-          }
-          console.error('Failed to take a picture', err);
-          emitEvent('capture_error', { message: err?.message || `${err}` });
-        }
+      if (isCaptureTimed) {
+        // A specific number of pictures is taken one by one, waiting for the delay before each, then stops
+        const nbPicturesByCycle = nbPicturesToTake === null ? null : 1;
+        captureTimerActions.start((isStopped) => capturePicturesRef.current(nbPicturesByCycle, isStopped), { count: nbPicturesToTake });
+      } else {
+        capturePictures(nbPicturesToTake);
       }
-      emitEvent('capture_finished', { count: addedFrames });
-
-      flushSync(() => {
-        setIsTakingPicture(false);
-      });
     };
 
   const emitFrameDurationChange = (offset) => {
@@ -638,6 +670,7 @@ const Animator = ({ t }) => {
       window.track('animator_changed', { feature: 'masking', value: newMode });
     },
     MASKING_EDITOR: () => {
+      captureTimerActions.stop();
       setActiveWindow('masking');
     },
   };
@@ -647,6 +680,14 @@ const Animator = ({ t }) => {
     if (activeWindow !== 'masking') {
       handleAction(action);
     }
+  };
+
+  // Holding the key would start and stop the timer in a loop
+  const handleShortcut = (action, isRepeat) => {
+    if (isRepeat && isCaptureTimed && action.startsWith('TAKE_PICTURE')) {
+      return;
+    }
+    handleAction(action);
   };
 
   const handlePlayerInit = (setStream) => {
@@ -719,6 +760,15 @@ const Animator = ({ t }) => {
     },
   ];
 
+  const captureAction = {
+    onClick: handleAction.bind(null, 'TAKE_PICTURE'),
+    color: 'primary',
+    selectedColor: 'warning',
+    ...(countdown
+      ? { title: countdown.isLooping ? t('Stop automatic capture') : t('Cancel capture'), icon: faStop, selected: true, countdown }
+      : { title: settings.AUTO_CAPTURE ? t('Start automatic capture') : t('Take a picture'), icon: faCamera, disabled: isTakingPicture || !currentCamera }),
+  };
+
   const mobileActionsMiddle = [
     {
       title: t('Masking mode ({{status}})'),
@@ -728,7 +778,7 @@ const Animator = ({ t }) => {
       selected: maskingMode !== 'DISABLED',
       disabled: isPlaying,
     },
-    { title: t('Take a picture'), icon: faCamera, onClick: handleAction.bind(null, 'TAKE_PICTURE'), color: 'primary', disabled: isTakingPicture || !isCameraReady, dataTour: 'capture-mobile' },
+    { ...captureAction, key: 'capture', dataTour: 'capture-mobile' },
     { title: t('Camera settings'), icon: faSliders, onClick: handleAction.bind(null, 'CAMERA_SETTINGS'), disabled: isPlaying, dataTour: 'camera-settings-mobile' },
   ];
 
@@ -803,8 +853,8 @@ const Animator = ({ t }) => {
           ratioLayerOpacity={settings.RATIO_OPACITY}
           loopShowLive={settings.LOOP_SHOW_LIVE}
           videoRatio={ratio?.value || null}
-          reverseX={settings.REVERSE_X}
-          reverseY={settings.REVERSE_Y}
+          reverseX={reverseX}
+          reverseY={reverseY}
         />
         <div>
           {settings?.EVENT_MODE_ENABLED && (
@@ -820,8 +870,7 @@ const Animator = ({ t }) => {
             differenceStatus={differenceStatus}
             onionValue={onionValue}
             isPlaying={isPlaying}
-            isCameraReady={!!currentCamera}
-            isTakingPicture={isTakingPicture}
+            captureAction={captureAction}
             shortPlayStatus={shortPlayStatus}
             loopStatus={loopStatus}
             fps={fps}
@@ -847,7 +896,7 @@ const Animator = ({ t }) => {
         </div>
       </PageLayout>
       {activeWindow === null && !isPlaying && <ImportOverlay onPictureAdd={handleImportPicture} />}
-      {activeWindow === null && <KeyboardHandler onAction={handleAction} />}
+      {activeWindow === null && <KeyboardHandler onAction={handleShortcut} />}
       {!isPlaying && (
         <>
           <Window isOpened={activeWindow === 'camera'} onClose={() => setActiveWindow(null)}>
@@ -920,12 +969,13 @@ const Animator = ({ t }) => {
               onSceneDelete={() => handleAction('DELETE_SCENE')}
             />
           </Window>
-          <Window isOpened={activeWindow === 'masking' && !isPlaying} onClose={handleCloseMaskingEditor} isFullScreen={true}>
+          <Window isOpened={activeWindow === 'masking' && !isPlaying} isPage showCloseButton={false} onClose={handleCloseMaskingEditor}>
             {activeWindow === 'masking' && currentFrame?.masking && (
               <MaskingWindow
                 key={currentFrame.id}
                 ref={maskingEditorRef}
                 isSaving={isSavingMask}
+                onClose={handleCloseMaskingEditor}
                 backgroundLayer={currentFrame?.masking?.background?.link || null}
                 foregroundLayer={currentFrame?.masking?.foreground?.link || null}
                 transparentLayer={currentFrame?.masking?.transparent?.link || null}

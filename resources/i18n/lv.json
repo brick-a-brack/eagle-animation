@@ -574,5 +574,13 @@
   "What OSC is and how to configure it": "Kas ir OSC un kā to konfigurēt",
   "Supported messages": "Atbalstītie ziņojumi",
   "Addresses to control the app, receive its events and read its state": "Adreses lietotnes vadībai, tās notikumu saņemšanai un stāvokļa nolasīšanai",
-  "Events": "Notikumi"
+  "Events": "Notikumi",
+  "Capture delay": "Uzņemšanas aizkave",
+  "Number of seconds to wait before taking a picture": "Sekunžu skaits, cik jāgaida pirms fotogrāfijas uzņemšanas",
+  "Automatic capture": "Automātiskā uzņemšana",
+  "Keep taking pictures after each delay until you press the capture button again": "Turpina uzņemt fotogrāfijas pēc katras aizkaves, līdz vēlreiz nospiežat uzņemšanas pogu",
+  "Stop automatic capture": "Apturēt automātisko uzņemšanu",
+  "Cancel capture": "Atcelt uzņemšanu",
+  "Start automatic capture": "Sākt automātisko uzņemšanu",
+  "Masking editor": "Maskēšanas redaktors"
 }

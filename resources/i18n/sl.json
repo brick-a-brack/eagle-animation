@@ -578,5 +578,13 @@
   "What OSC is and how to configure it": "Kaj je OSC in kako ga nastaviti",
   "Supported messages": "Podprta sporočila",
   "Addresses to control the app, receive its events and read its state": "Naslovi za upravljanje aplikacije, prejemanje njenih dogodkov in branje njenega stanja",
-  "Events": "Dogodki"
+  "Events": "Dogodki",
+  "Capture delay": "Zakasnitev zajema",
+  "Number of seconds to wait before taking a picture": "Število sekund čakanja pred zajemom fotografije",
+  "Automatic capture": "Samodejni zajem",
+  "Keep taking pictures after each delay until you press the capture button again": "Po vsaki zakasnitvi zajame novo fotografijo, dokler znova ne pritisnete gumba za zajem",
+  "Stop automatic capture": "Ustavi samodejni zajem",
+  "Cancel capture": "Prekliči zajem",
+  "Start automatic capture": "Začni samodejni zajem",
+  "Masking editor": "Urejevalnik maske"
 }

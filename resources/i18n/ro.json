@@ -574,5 +574,13 @@
   "What OSC is and how to configure it": "Ce este OSC și cum se configurează",
   "Supported messages": "Mesaje acceptate",
   "Addresses to control the app, receive its events and read its state": "Adrese pentru a controla aplicația, a primi evenimentele sale și a citi starea sa",
-  "Events": "Evenimente"
+  "Events": "Evenimente",
+  "Capture delay": "Întârzierea capturii",
+  "Number of seconds to wait before taking a picture": "Numărul de secunde de așteptare înainte de a face o fotografie",
+  "Automatic capture": "Captură automată",
+  "Keep taking pictures after each delay until you press the capture button again": "Continuă să facă fotografii după fiecare întârziere până când apeși din nou butonul de captură",
+  "Stop automatic capture": "Oprește captura automată",
+  "Cancel capture": "Anulează captura",
+  "Start automatic capture": "Pornește captura automată",
+  "Masking editor": "Editor de mască"
 }
